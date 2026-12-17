@@ -1,0 +1,12 @@
+9097e2f90e66d2f6244209cb1c07f7120d17ec53
+∀ {x : ℚ}, x ∈ Set.Ioo 0 1 → Odd x.den → greedyUnitFractionRem {n | Odd n} x =ᶠ[atTop] 0 : Prop
+'OMA.OddGreedy.window_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.OddGreedy.window_deadline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.OddGreedy.frequent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.OddGreedy.terminates_of_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.OddGreedy.arbitrarily_long_at_sixteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.OddGreedy.bounded_of_limits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.OddGreedy.bounded_of_bounded_differences' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.OddGreedy.bounded_of_unit_rises' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.OddGreedy.terminates_of_monotone_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lean exit status 0

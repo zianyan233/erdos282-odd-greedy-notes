@@ -1,0 +1,263 @@
+Odd greedy, Session 2. Reproduce with bash verify_r2.sh
+Paper proofs, external preprint statements and asymptotics are outside these checks.
+
++ python3 --version
+Python 3.12.3
+exit status 0
+
++ python3 experiments/r2_critic_graph.py
+moduli (64, 27, 25, 7, 11, 13, 17, 19, 23, 29, 31) reachable (2706363, 3333505) recurrent (71569, 73292)
+moduli (49, 169, 243, 625) reachable (697843, 713630) recurrent (117838, 120007)
+moduli (1024, 289, 961) reachable (1052190, 1054924) recurrent (64312, 64312)
+moduli (2401, 729, 2197) reachable (551871, 545260) recurrent (11424, 11424)
+cycles 1150 ((8, 1), (11, 1), (16, 1), (13, 1), (16, 1), (11, 1), (8, 1), (13, 1))
+cycles 56 ((8, 1), (11, 1), (16, 1), (13, 1), (22, 1), (23, 1), (16, 1), (17, 1), (32, 3), (13, 1))
+cycles 18 ((16, 1), (19, 1), (32, 1), (29, 1), (26, 1), (23, 1), (34, 1), (29, 1))
+cycles 72 ((19, 1), (20, 1), (29, 1), (20, 1), (19, 1), (34, 1), (25, 1), (34, 1))
+W modulo 16384 surviving residues [684, 1368, 556, 704, 352, 1024, 512, 2048, 1024, 0]
+word (19, 20, 29, 20, 19, 34, 25, 34)
+p 5 start 2 end 3 regular [2, 3] critical []
+p 5 start 4 end 6 regular [2, 4] critical []
+p 5 start 7 end 1 regular [2, 4] critical []
+p 17 start 0 end 5 regular [1, 5, 9, 13] critical []
+p 17 start 6 end 7 regular [1, 16] critical []
+p 19 start 1 end 4 regular [1, 8, 13, 15] critical []
+p 19 start 5 end 0 regular [3, 4, 9, 10, 14, 18] critical []
+p 29 start 3 end 2 regular [14, 25] critical []
+word (16, 19, 32, 29, 26, 23, 34, 29)
+p 13 start 5 end 4 regular [6, 12] critical [9]
+D critical images at p 13 phase 5 residue 7
+p 17 start 7 end 6 regular [3, 15] critical [9]
+D critical images at p 17 phase 7 residue 9
+p 19 start 2 end 1 regular [3, 6, 11, 12, 13, 15, 16, 17] critical []
+p 23 start 6 end 5 regular [] critical [1, 2, 15, 16, 19, 21]
+D critical images at p 23 phase 6 residue 19
+p 29 start 0 end 3 regular [14, 25] critical [5]
+D critical images at p 29 phase 4 residue 14
+p 29 start 4 end 7 regular [9, 26] critical []
+C all odd phase-zero inputs admissible at 2
+D 637 mod 4096 -> 125 mod 512, congruence precisions [12, 8, 9, 4, 7, 6, 9, 8, 9]
+exit status 0
+
++ python3 experiments/r2_adelic_galois.py
+critical orbit equality at offsets 29 77 for all starting phases and primes (3, 19, 29, 37, 71, 89)
+nonsquare norm tests (linear, first quadratic, second quadratic) [607, 77, 77] first witnesses {3: 527, 19: 84, 29: 100, 37: 21, 71: 19, 89: 10}
+toy critical orbit and nonsquare norm factors mod 41 [(17, 13), (20, 22)]
+dyadic return from m=2, e=4 and both forced residues checked
+exit status 0
+
++ python3 experiments/r2_adelic_trees.py --deep
+joint N, sieved candidates, QT, Q, floor(1000*T) twice, centered hits
+1 sieved 3 158959232 83759104 1897 1897 [-505507, -94499, 121229]
+2 sieved 1 161885549953024 1753896875720704 92 92 [24292165005]
+3 sieved 4 96038619572409605292032 36726207704691380322304 2614 2614 [-268837648341667, -100643929479843, 509540867355661, 636908781027341]
+4 sieved 129 1426548586388815675268351918080 769038562665711653079853563904 1854 1854 [-33625112842402654835, -23224642133449246323, 11928032086596799197, 27241900084549248349]
+5 sieved 8081 9507573833852468639380968805542920192 16103495237581964896081843740951445504 590 590 [-749869446250329048859939]
+6 sieved 524039 305457574869943085424771627457975249430118400 337203583092033126563817085602525295729967104 905 905 [-53038907105702706505795487011, 28884359134893534944640755037]
+site 13 depth, QT, Q, floor(1000*T), floor(1000*T_without_known), centered hits without known
+1 14 13 1076 1076 [-2, 4]
+2 158 169 934 934 [-28, 17]
+3 1359 2197 618 618 [-197, 186, 271]
+4 0 28561 0 0 []
+5 360308 371293 970 970 [-11267, -6320, 6309, 11256]
+6 0 4826809 0 0 []
+7 9836618 62748517 156 156 [-451804, 451793]
+8 0 815730721 0 0 []
+9 0 10604499373 0 0 []
+10 10461984658 137858491849 75 75 [-129519048, 129519037]
+11 0 1792160394037 0 0 []
+12 11225538401122 23298085122481 481 481 [-4317704088, 4317704077]
+13 329809676200954 302875106592253 1088 1088 [-16842073796, 16842073785]
+14 4019179354676146 3937376385699289 1020 1020 [-117662762967, 117662762956]
+15 0 51185893014090757 0 0 []
+16 0 665416609183179841 0 0 []
+17 5416068211335454004 8650415919381337933 626 626 [-62137567900612, -49196643319911, 49196643319900, 62137567900601]
+18 103372364261396831698 112455406951957393129 919 919 [-231816195759813, 231816195759802]
+19 0 1461920290375446110677 0 0 []
+20 0 19004963774880799438801 0 0 []
+21 0 247064529073450392704413 0 0 []
+22 5461022459363430665905124 3211838877954855105157369 1700 1700 [-603125021833069433, -277394493735662572, 277394493735662561, 603125021833069422]
+23 36305295974960963663104330 41753905413413116367045797 869 869 [-2813489130250529597, 2813489130250529586]
+site 3 depth, QT, Q, floor(1000*T), floor(1000*T_without_known), centered hits without known
+1 4 3 1333 0 []
+2 15 9 1666 0 []
+3 60 27 2222 0 []
+4 228 81 2814 0 []
+5 780 243 3209 0 []
+6 2902 729 3980 507 [-9, 8]
+7 10584 2187 4839 1190 [-16, -9, 8, 15]
+8 39242 6561 5981 2215 [-25, -16, -9, 8, 15, 24]
+9 144321 19683 7332 3488 [-25, -16, -9, 8, 15, 24, 38]
+10 524268 59049 8878 4982 [-39, -25, -16, -9, 8, 15, 24, 38]
+11 1466318 177147 8277 4346 [-39, -25, -9, 8, 24, 38]
+12 3841928 531441 7229 3275 [-39, -9, 8, 38]
+13 8886002 1594323 5573 1604 [-39, 38]
+14 19033572 4782969 3979 0 []
+15 57199020 14348907 3986 0 []
+16 171793668 43046721 3990 0 []
+17 583082642 129140163 4515 521 [-729, 728]
+18 1941006262 387420489 5010 1014 [-729, 728]
+19 6206535458 1162261467 5340 1342 [-729, 728]
+20 20239670408 3486784401 5804 1806 [-2919, -729, 728, 2918]
+21 52414289304 10460353203 5010 1011 [-4534, -2919, 2918, 4533]
+22 163779039382 31381059609 5219 1219 [-2919, 2918]
+23 515844436418 94143178827 5479 1479 [-2919, 2918]
+24 1129617482628 282429536481 3999 0 []
+25 3508921499602 847288609443 4141 141 [-23464, 23463]
+26 13609678929736 2541865828329 5354 1354 [-26641, -23464, 23463, 26640]
+27 38601524837986 7625597484987 5062 1062 [-26641, 26640]
+28 122956634585894 22876792454961 5374 1374 [-26641, 26640]
+29 383174023901554 68630377364883 5583 1583 [-26641, 26640]
+30 823558085927652 205891132094649 3999 0 []
+31 2691575544839426 617673396283947 4357 357 [-236196, 236195]
+32 8312300603012870 1853020188851841 4485 485 [-326638, 326637]
+33 27742722339136786 5559060566555523 4990 990 [-326638, 326637]
+34 66708623719451172 16677181699666569 3999 0 []
+35 200125974237568620 50031545098999707 3999 0 []
+36 600378128871136068 150094635296999121 3999 0 []
+37 1801134798930268620 450283905890997363 3999 0 []
+38 6099720119108235286 1350851717672992089 4515 515 [-3647781, 3647780]
+39 16210217313541021740 4052555153018976267 3999 0 []
+40 48630655239157948548 12157665459056928801 3999 0 []
+41 145891972314543612300 36472996377170786403 3999 0 []
+42 437675930137770370212 109418989131512359209 3999 0 []
+43 1313027816801590177260 328256967394537077627 3999 0 []
+44 3939083503181328665028 984770902183611232881 3999 0 []
+45 11817250615097102261580 2954312706550833698643 3999 0 []
+46 35451752056397539317732 8862938119652501095929 3999 0 []
+fixed scan 13 17 10000000000 from depth 9
+depth 9 count 487 smallest 25414192
+depth 10 count 72 smallest 129519037
+depth 11 count 8 smallest 1387831014
+depth 12 count 1 smallest 4317704077
+empty at depth 13
+fixed scan 3 3 1000000 from depth 13
+depth 13 count 5100 smallest 38
+depth 14 count 3433 smallest 728
+depth 15 count 2265 smallest 728
+depth 16 count 1520 smallest 728
+depth 17 count 1015 smallest 728
+depth 18 count 668 smallest 728
+depth 19 count 462 smallest 728
+depth 20 count 317 smallest 728
+depth 21 count 198 smallest 2918
+depth 22 count 124 smallest 2918
+depth 23 count 77 smallest 2918
+depth 24 count 53 smallest 23463
+depth 25 count 35 smallest 23463
+depth 26 count 24 smallest 23463
+depth 27 count 16 smallest 26640
+depth 28 count 11 smallest 26640
+depth 29 count 10 smallest 26640
+depth 30 count 5 smallest 236195
+depth 31 count 4 smallest 236195
+depth 32 count 2 smallest 326637
+depth 33 count 1 smallest 326637
+empty at depth 34
+exit status 0
+
++ python3 experiments/r2_height.py
+Certified lower margin > 0.076 on ratio 2 and > 0.045 on ratio 3.
+Rational upper bounds rounded for display, Γ 2.41554515, pair 1.06723933, toy cost 0.46904500
+Critical values with a dividing reduced denominator for 3282 symbols through a=64, and five further integral-coefficient divisions.
+Dyadic spacing threshold lies in 1544727/1000000 193091/125000
+Conditional arithmetic check of (G8) under z>2H, cases 28329
+exit status 0
+
++ python3 experiments/r2_jump_graph.py
+Extra inverse test, discriminants [-2821959, -3918815316, 885822480] all nonsquares mod 41.
+A nonconstant closed walk passes all tests on triples: [441, 81, 63, 7, 147, 147, 441]
+B=39, J≤1680: 133 edges, 20 loops, 109 vertices incident to non-loop edges. Longest path without loops = 7.
+B=999, J≤1002000: 13883 edges, 500 loops, 12153 vertices incident to non-loop edges. Longest path without loops = 27.
+exit status 0
+
++ python3 experiments/r2_growth_checks.py
+D=2, eta=13/36, rho=8/13, finite descent steps=2
+D=3, eta=5/18, rho=4/5, finite descent steps=5
+D=4, eta=17/72, rho=16/17, finite descent steps=23
+D=22/5, eta=89/396, rho=88/89, finite descent steps=132
+D=449/100, eta=899/4041, rho=898/899, finite descent steps=1350
+sample cofactor inequalities 1966
+improved J,k,m,A 105 3 102 10815
+improved J,k,m,A 165 3 162 26895
+improved J,k,m,A 195 3 192 37635
+improved J,k,m,A 231 3 228 52899
+improved J,k,m,A 255 3 252 2805
+improved J,k,m,A 273 3 270 73983
+improved J,k,m,A 285 3 282 80655
+improved J,k,m,A 315 3 312 32865
+improved J,k,m,A 345 3 342 2415
+improved J,k,m,A 357 3 354 1785
+improved J,k,m,A 385 3 382 147455
+improved J,k,m,A 399 3 396 158403
+improved J,k,m,A 429 3 426 3003
+improved J,k,m,A 435 3 432 188355
+improved J,k,m,A 455 3 452 1365
+improved J,k,m,A 465 3 462 215295
+improved J,k,m,A 483 3 480 6279
+improved J,k,m,A 495 3 492 2805
+improved J,k,m,A 525 3 522 54915
+fixed-jump pairs and landing tests 433 642
+signed taper cases 66
+exit status 0
+
++ bash proofs/check_r2.sh
+Upstream commit 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
++ flock /tmp/math-sprint-lean-build.lock lake env lean ./proofs/r2_integral.lean
+∀ {x : ℚ}, x ∈ Set.Ioo 0 1 → Odd x.den → Erdos282.greedyUnitFractionRem {n | Odd n} x =ᶠ[Filter.atTop] 0 : Prop
+'OddGreedy.Integral.legal_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Integral.enters_lattice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Integral.integral_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Integral.wandering_integer_returns' depends on axioms: [propext, Classical.choice, Quot.sound]
+Standard axiom checks passed for 4 declarations.
++ flock /tmp/math-sprint-lean-build.lock lake env lean ./proofs/r2_barrier.lean
+∀ {x : ℚ}, x ∈ Set.Ioo 0 1 → Odd x.den → Erdos282.greedyUnitFractionRem {n | Odd n} x =ᶠ[Filter.atTop] 0 : Prop
+'OddGreedy.Barrier.Step.square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Barrier.no_first_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Barrier.bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Barrier.five_barrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+Standard axiom checks passed for 4 declarations.
++ flock /tmp/math-sprint-lean-build.lock lake env lean ./proofs/r2_mass.lean
+'OddGreedy.Mass.accumulated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Mass.intervening' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Mass.no_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Mass.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Mass.cofactor_contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Mass.finite_descent' depends on axioms: [propext, Classical.choice, Quot.sound]
+Standard axiom checks passed for 6 declarations.
+exit status 0
+
++ python3 experiments/r2_adelic_split.py
+A phase 7 return modulo 5 image [0]
+A phase 7 return modulo 7 image [0, 6]
+A split discriminant -391 possible leading ratios 22 or 11 / 2
+D phase 7 return modulo 79 image [0, 3, 5, 23, 24, 29, 33, 38, 41, 44, 45, 48, 52, 56, 61, 66]
+D split discriminant -1687 possible leading ratios 76 or 19 / 4
+C nonsquare tests [712, 0, 0] equal critical states at 74 90 modulo (13, 163, 89, 61, 167, 181, 7)
+D nonsquare tests [543, 69, 69] equal critical states at 61 69 modulo (53, 67, 151, 173, 71, 61, 31, 11)
+exit status 0
+
++ sha256sum experiments/r2_adelic_galois.py experiments/r2_adelic_split.py experiments/r2_adelic_trees.py experiments/r2_critic_graph.py experiments/r2_growth_checks.py experiments/r2_height.py experiments/r2_jump_graph.py experiments/symbol_graph.py experiments/cylinders.py experiments/diagonal.py experiments/root_growth.py proofs/r2_barrier.lean proofs/r2_integral.lean proofs/r2_mass.lean proofs/check_r2.sh verify_r2.sh atg-ref/atg.pdf atg-ref/sim-adelic.pdf atg-ref/spec-height.pdf
+96f2aa5941cb4ff8a2fc86baca6a8411620b7ee022694d21b80e51752d54db16  experiments/r2_adelic_galois.py
+d7101bf29f916b672d73eb173563bd9f5b140ba9c0edecd99a1e199a7be1b44d  experiments/r2_adelic_split.py
+98b043aa0d8717cd369790a27e7d4c3380611451437f86a8e6162cf2cfa1e700  experiments/r2_adelic_trees.py
+d0a76527bd04bd64f260253f23f520131b4695675086fc44fb153c583c4ea904  experiments/r2_critic_graph.py
+0743e23d17f00ce54b82a2547efdf825d3d547c1f74957ef672cfe5ae0b970f9  experiments/r2_growth_checks.py
+615ff40d81d1ee2c51892247fdecaa93e9dbb84085ef7558634039236945be1d  experiments/r2_height.py
+657b227b7db234ec53ce139a93e9f06e31b2a35dd579f521685106deff19df46  experiments/r2_jump_graph.py
+57b3ee70793f83900648dc08cdf9882a2376b632230e719534db4a64ea076a17  experiments/symbol_graph.py
+ad6b1481b6e1b351f3c0b826ade93ff5980c8d4b45db5766f9229e254aae91db  experiments/cylinders.py
+2f99de5fdce87824fa72824a19e5bfbdc451c20d10417d9a50302484246049a5  experiments/diagonal.py
+82151f582a2c78d5b6ca0fbd43f68cd54d8bf6391fab981ddc87dbca14f33af0  experiments/root_growth.py
+dad250eec192c39b176eac58dc9fdaa767bb67a5268676e01b322451f7348f3c  proofs/r2_barrier.lean
+5c0897774f6626a6cabbe99c68149093202529382c79e6bc5af28beafd8a63a2  proofs/r2_integral.lean
+559c1704b88098ccbd44acad7570fe2e4a9dadba3347e6cc80dee2516151a3b8  proofs/r2_mass.lean
+a6714c81e0d6fccf2497ea3c370859143a64f2db4055356a2131655084abbca4  proofs/check_r2.sh
+24877b839de91541c7aebfce88f6f3df24bcddb746ce9b4cb315aab25489738c  verify_r2.sh
+532b755b3da3966c6bcca40d8fc0ecbace19c87170c0ee0eb41456185f763a68  atg-ref/atg.pdf
+d400b721522aebdc2983d95606d46dbabc8948c830ad9e5718b8d01ff70caa02  atg-ref/sim-adelic.pdf
+ceb103a5340739235684658f612f1eeebae88ffa1ba492c72710cf0fd58598b1  atg-ref/spec-height.pdf
+exit status 0
+
+Round 2 checks passed. No verification of the unrestricted conjecture is claimed.

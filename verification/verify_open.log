@@ -1,0 +1,82 @@
+Formal Conjectures checkout 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+Checking the exact statement reduction and the local code.
+flock /tmp/math-sprint-lean-build.lock lake env lean ./proofs/Bridge.lean
+'OddTrace.replay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddTrace.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddTrace.reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddTrace.reduction_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+flock /tmp/math-sprint-lean-build.lock lake env lean ./proofs/Code13.lean
+'OddCode.gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddCode.thin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddCode.distinct_suffix' depends on axioms: [propext, Classical.choice, Quot.sound]
+Python 3.12.3
+python3 verify_windows.py
+length   locally feasible   after trimming   trimming rounds
+     1                514              514                 0
+     2               2070             1338                 4
+     3               2940             2258                 4
+     4               4221             3049                 7
+     5               4570             2940                11
+     6               4047             1776                35
+     7               2257             1298                23
+     8               1535              755                21
+     9                833              505                15
+    10                540              267                20
+    11                281              173                19
+    12                183               95                29
+    13                 98               85                 8
+    14                 86               54                10
+    15                 55               55                 0
+    16                 56               56                 0
+    17                 56               32                16
+    18                 32               32                 0
+    19                 32               32                 0
+    20                 32               32                 0
+    21                 32               32                 0
+    22                 31                8                12
+Loss per end = 234
+Only rotations of (8, 11, 16, 13, 16, 11, 8, 13) with all g = 1 survive.
+At phase 8, residues mod 13 are [4, 11]
+At phase 16, residues mod 13 are [6, 9]
+python3 verify_cycle.py
+One cycle: 2 16 classes mod 16384
+One cycle: 11 32 classes mod 14641
+One cycle: 13 4 classes mod 169
+8/30179984397 reproduces 8 transitions and returns to the prescribed residue classes.
+8/520861436139141517 reproduces 16 transitions and returns to the prescribed residue classes.
+8/454030788702420353028499824925359864205 reproduces 40 transitions and returns to the prescribed residue classes.
+8/426761651715699763517122969026804844239565727330325668571348042184801119537259315066535708462355286502348126863493808414791831678905190016280466965517 reproduces 160 transitions and returns to the prescribed residue classes.
+python3 verify_support.py
+Checked the crossing condition for levels 1..4096 and primes 5..997. Maximum run 8.
+Checked 209761 supported terms, 11046 returns in actual prefixes, b <= 501.
+python3 bounded/check_alternation.py
+Pair 43,26, depth 4, prime powers [13, 43], verified 8 actual greedy steps from 43/23502003362355
+Pair 49,26, depth 4, prime powers [49, 13], verified 8 actual greedy steps from 49/22345523886447
+Pair 62,37, depth 4, prime powers [31, 37], verified 8 actual greedy steps from 62/365160829918755
+python3 counter/check_digits.py
+Digit identities and carry bounds checked on 4498 transitions in bases 2, 3, 10.
+g++ -std=c++17 -Wall -Wextra -O2 -fsanitize=undefined -fno-sanitize-recover=undefined independent/defects.cpp
+Testing defects at most 19 and odd numerator modulus 120120
+  120120 states 706615 edges survive as 99341 states 587037 edges
+  4 rounds
+Denominator modulus factor 3
+  298023 states 1488142 edges survive as 194029 states 1045612 edges
+  6 rounds
+Denominator modulus factor 5
+  970145 states 4957747 edges survive as 526052 states 2484003 edges
+  16 rounds
+Denominator modulus factor 7
+  3682364 states 16842941 edges survive as 866580 states 3040066 edges
+  46 rounds
+Denominator modulus factor 11
+  9532380 states 33303655 edges survive as 160700 states 350745 edges
+  214 rounds
+Denominator modulus factor 13
+  2089100 states 4506778 edges survive as 3423 states 5745 edges
+  120 rounds
+Additional numerator and denominator residues modulo 17
+  989247 states 1599277 edges survive as 0 states 0 edges
+  57 rounds
+No directed cycles remain.
+Total rounds 463. At most 1852 steps without cancellation and with defects at most 19.
+All specified checks passed. No proof or disproof of the full conjecture is claimed.

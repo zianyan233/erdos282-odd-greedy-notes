@@ -1,0 +1,183 @@
+Odd greedy, Session 1. Reproduce from the workspace root with bash verify.sh
+Finite enumerations use assertions. Analytic asymptotics and the full growth theorems are paper proofs.
+
++ python3 --version
+Python 3.12.3
+exit status 0
+
++ python3 experiments/root_growth.py
+pairs tested, adjacent and separated 13695 [9152, 4543]
+general reversed CRT cases 1000
+exact potential and error-weight identities 12600
+valuation cases, ties, drops 2016 336 280
+exit status 0
+
++ python3 experiments/symbol_graph.py 16 25 30 31
+B=16   states/edges   core states/edges   left/right trimmed
+[32, 27, 25, 7, 11, 13] (1703, 2058) (64, 64) (17, 16)
+certified: discard 17 initial and 16 final edges; all interior labels follow (8, 11, 16, 13, 16, 11, 8, 13), g=1
+B=25   states/edges   core states/edges   left/right trimmed
+[32, 27, 25, 7, 11, 13, 17, 19, 23] (33859, 38771) (368, 368) (59, 34)
+certified: discard 59 initial and 34 final edges; all interior labels follow (8, 11, 16, 13, 16, 11, 8, 13), g=1
+B=30   states/edges   core states/edges   left/right trimmed
+[32, 27, 25, 7, 11, 13, 17, 19, 23, 29] (184571, 214568) (4110, 4316) (70, 36)
+[49, 169, 243, 625] (32612, 33752) (4968, 4968) (33, 18)
+certified: discard 103 initial and 54 final edges; all interior labels follow (8, 11, 16, 13, 16, 11, 8, 13), g=1
+B=31   states/edges   core states/edges   left/right trimmed
+[32, 27, 25, 7, 11, 13, 17, 19, 23, 29, 31] (448326, 519877) (18414, 20232) (70, 36)
+[49, 169, 243, 625] (177885, 194992) (38410, 42801) (57, 18)
+[1024, 289, 961] (275031, 293772) (9872, 9872) (25, 24)
+certified: discard 152 initial and 78 final edges; all interior labels follow (8, 11, 16, 13, 16, 11, 8, 13), g=1
+exit status 0
+
++ python3 experiments/theory_graph.py 16 31
+B=16: 1340 nodes incl. roots, maximum surviving length 16, max 13-adic loss 2
+B=31: 181879 nodes incl. roots, maximum surviving length 44, max 13-adic loss 6
+exit status 0
+
++ python3 experiments/cylinders.py
+p=2   phase=1 mod=16   allowed=[7, 9]
+p=2   phase=3 mod=16   allowed=[7, 9]
+p=2   phase=5 mod=8   allowed=[1, 7]
+p=2   phase=7 mod=8   allowed=[1, 7]
+p=11  phase=0             regular=[2, 9] critical=[]
+p=11  phase=2             regular=[4, 5] critical=[]
+p=11  phase=6             regular=[1, 3, 6, 8] critical=[10]
+p=13  phase=0             regular=[4, 11] critical=[]
+p=13  phase=4             regular=[6, 9] critical=[]
+critical b6 = 10 mod 11 forces next b2 residues [7]
+N=1  local_counts=[8, 4, 4]  count=128  modulus=83759104  least_b>8=121229
+N=2  local_counts=[128, 32, 16]  count=65536  modulus=1753896875720704  least_b>8=24292165005
+N=3  local_counts=[2048, 256, 64]  count=33554432  modulus=36726207704691380322304  least_b>8=509540867355661
+N=4  local_counts=[32768, 2048, 256]  count=17179869184  modulus=769038562665711653079853563904  least_b>8=11928032086596799197
+exit status 0
+
++ python3 experiments/orbits.py
+proper reduced test cases 30759
+g histogram {1: 26611, 3: 1883, 5: 765, 7: 446, 9: 509, 11: 171, 13: 98, 15: 43, 17: 47, 19: 41, 21: 7, 23: 24, 25: 67, 27: 37, 29: 5, 31: 5}
+valuation drops (p, from, to) {(3, 1, 0): 363, (3, 2, 1): 24, (5, 1, 0): 54}
+b0 prime factors (121229,)
+d0 prime factors (5, 7, 433)
+d1 prime factors (61, 199, 13759)
+d2 prime factors (83, 231065001976561)
+events (index, {p: (old valuation, new valuation)}), index 0 stores initial values
+tracked primes (3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47) valuation cap 10
+minimum over all branches
+N=1  local_counts=[8, 4, 4]  count=128  modulus=83759104  least_b>8=121229
+  seed=121229  a_after_8=[1]  last_step=(i=8,a=8,b_mod_2a=5,r=3,g=3)
+  cancellations (i,g)=[(8, 3)]  small_prime_events=[(0, {}), (1, {5: (0, 1), 7: (0, 1)}), (4, {3: (0, 4)}), (6, {17: (0, 1)}), (7, {19: (0, 1), 41: (0, 1)}), (9, {47: (0, 1)})]
+N=2  local_counts=[128, 32, 16]  count=65536  modulus=1753896875720704  least_b>8=24292165005
+  seed=24292165005  a_after_16=[1]  last_step=(i=16,a=8,b_mod_2a=13,r=11,g=11)
+  cancellations (i,g)=[(16, 11)]  small_prime_events=[(0, {3: 3, 5: 1}), (1, {7: (0, 1)}), (7, {41: (0, 1)}), (10, {47: (0, 1)}), (13, {23: (0, 1)}), (14, {17: (0, 1)}), (16, {11: (0, 1)})]
+N=3  local_counts=[2048, 256, 64]  count=33554432  modulus=36726207704691380322304  least_b>8=509540867355661
+  seed=509540867355661  a_after_24=[1]  last_step=(i=24,a=8,b_mod_2a=5,r=3,g=3)
+  cancellations (i,g)=[(24, 3)]  small_prime_events=[(0, {}), (1, {3: (0, 3)}), (2, {5: (0, 1), 7: (0, 1)}), (7, {19: (0, 1)}), (8, {17: (0, 1)}), (11, {23: (0, 1), 31: (0, 1)}), (23, {41: (0, 1)}), (24, {11: (0, 1)}), (25, {13: (0, 1)})]
+N=4  local_counts=[32768, 2048, 256]  count=17179869184  modulus=769038562665711653079853563904  least_b>8=11928032086596799197
+  seed=11928032086596799197  a_after_32=[1]  last_step=(i=32,a=8,b_mod_2a=5,r=3,g=3)
+  cancellations (i,g)=[(32, 3)]  small_prime_events=[(0, {3: 1, 29: 1}), (1, {7: (0, 1)}), (3, {23: (0, 1)}), (4, {5: (0, 1)}), (8, {17: (0, 1)}), (10, {47: (0, 1)}), (15, {41: (0, 1)}), (32, {13: (0, 1)})]
+minimum over prior-odd.lean row itinerary
+  seed=10828032349  a_after_8=[11, 16, 13, 16, 1]  last_step=(i=12,a=16,b_mod_2a=13,r=3,g=3)
+  cancellations (i,g)=[(12, 3)]  small_prime_events=[(0, {47: 1}), (1, {3: (0, 1), 5: (0, 1), 17: (0, 2), 19: (0, 1)}), (2, {7: (0, 1)}), (4, {37: (0, 1)}), (11, {31: (0, 1)}), (13, {3: (1, 2)})]
+  seed=344057392220776797  a_after_16=[11, 16, 1]  last_step=(i=18,a=16,b_mod_2a=11,r=5,g=5)
+  cancellations (i,g)=[(18, 5)]  small_prime_events=[(0, {3: 1, 29: 1}), (1, {7: (0, 1)}), (4, {5: (0, 1)}), (6, {17: (0, 1)}), (7, {41: (0, 1)}), (13, {23: (0, 1)}), (19, {47: (0, 1)})]
+  seed=5305117499955873869113693  a_after_24=[11, 16, 1]  last_step=(i=26,a=16,b_mod_2a=11,r=5,g=5)
+  cancellations (i,g)=[(26, 5)]  small_prime_events=[(0, {}), (1, {3: (0, 1), 37: (0, 1)}), (2, {5: (0, 3), 7: (0, 1)}), (6, {17: (0, 1)}), (10, {47: (0, 1)}), (21, {23: (0, 1)}), (23, {41: (0, 1)})]
+  seed=43248719040510907878686138739037  a_after_32=[11, 16, 1]  last_step=(i=34,a=16,b_mod_2a=11,r=5,g=5)
+  cancellations (i,g)=[(34, 5)]  small_prime_events=[(0, {19: 1}), (1, {3: (0, 1)}), (3, {23: (0, 1)}), (4, {5: (0, 1)}), (6, {37: (0, 1)}), (8, {7: (0, 1), 17: (0, 1)}), (11, {31: (0, 1)}), (15, {41: (0, 1)}), (35, {11: (0, 1), 47: (0, 1)})]
+  seed=24696356056728062785277059037462125863127480322180245652941149  a_after_64=[11, 16, 29]  last_step=(i=66,a=16,b_mod_2a=19,r=29,g=1)
+  cancellations (i,g)=[]  small_prime_events=[(0, {3: 1}), (1, {5: (0, 1)}), (2, {7: (0, 2)}), (5, {23: (0, 1)}), (14, {17: (0, 1)}), (15, {41: (0, 1)})]
+  seed=1427707314411225431350809424064165716409694744887194040513237246919619214909041042875346225593427450543563511826249066845  a_after_128=[1]  last_step=(i=128,a=8,b_mod_2a=5,r=3,g=3)
+  cancellations (i,g)=[(128, 3)]  small_prime_events=[(0, {5: 1, 7: 1}), (1, {3: (0, 1)}), (7, {41: (0, 1)}), (8, {17: (0, 1)}), (13, {23: (0, 1)}), (129, {3: (1, 5)})]
+exit status 0
+
++ python3 experiments/departures.py
+N=1 output lifts per digit at 2,11,13 [8, 4, 4]
+N=2 output lifts per digit at 2,11,13 [128, 32, 16]
+N=3 output lifts per digit at 2,11,13 [2048, 256, 64]
+N=4 output lifts per digit at 2,11,13 [32768, 2048, 256]
+forced p=3 by cycle 1
+forced p=5 by cycle 1
+forced p=7 by cycle 1
+forced p=23 by cycle 3
+forced p=41 by cycle 4
+forced p=97 by cycle 8
+p=19 first return images={0: 8, 3: 7, 17: 4}; nonzero mass stays 11/19
+p=29 first return images={0: 2, 7: 19, 25: 8}; nonzero mass stays 27/29
+p=2 local classes {(3,): 8192, (11, 5): 2048, (11, 13, 3): 512, (11, 13, 11, 5): 256, (11, 13, 11, 13): 256, (11, 13, 19): 512, (11, 13, 27): 512, (11, 21): 2048, (11, 29): 2048}
+p=11 local classes {(0, None, None): 44, (4, None, None): 22, (16, False, 0): 19, (16, False, 2): 8, (16, False, 8): 8, (16, False, 10): 4, (16, False, 18): 8, (16, True, 0): 8}
+p=13 local classes {(0, None): 52, (4, None): 26, (12, None): 26, (16, 0): 8, (16, 2): 4, (16, 6): 6, (16, 8): 4, (16, 20): 4, (22, None): 39}
+one-cycle law (1=forced termination, 8=another cycle) {1: '15317205/16388944', 8: '1/40898', 19: '5/3952', 22: '141/12584', 29: '135/2552'}
+ever exceeds 16 11784721/180273976 0.06537117148844601
+exit status 0
+
++ python3 experiments/diagonal.py 18
+k, size, near zero on circle, triangle numerator, denominator, floor(1000*mass)
+1 2 2 14 13 1076
+2 4 2 158 169 934
+3 8 3 1359 2197 618
+4 16 0 0 28561 0
+5 32 4 360308 371293 970
+6 64 0 0 4826809 0
+7 128 2 9836618 62748517 156
+8 256 0 0 815730721 0
+9 512 0 0 10604499373 0
+10 1024 2 10461984658 137858491849 75
+11 2048 0 0 1792160394037 0
+12 4096 2 11225538401122 23298085122481 481
+13 8192 2 329809676200954 302875106592253 1088
+14 16384 2 4019179354676146 3937376385699289 1020
+15 32768 0 0 51185893014090757 0
+16 65536 0 0 665416609183179841 0
+17 131072 4 5416068211335454004 8650415919381337933 626
+18 262144 2 103372364261396831698 112455406951957393129 919
+exit status 0
+
++ bash proofs/check.sh
+9097e2f90e66d2f6244209cb1c07f7120d17ec53
+Checking growth_core.lean
+∀ {x : ℚ}, x ∈ Set.Ioo 0 1 → Odd x.den → Erdos282.greedyUnitFractionRem {n | Odd n} x =ᶠ[Filter.atTop] 0 : Prop
+'OddGreedy.Growth.retain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Growth.crt_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Growth.two_prime_trap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Growth.potential_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking framework_core.lean
+∀ {x : ℚ}, x ∈ Set.Ioo 0 1 → Odd x.den → Erdos282.greedyUnitFractionRem {n | Odd n} x =ᶠ[Filter.atTop] 0 : Prop
+'OddGreedy.Secants.separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Secants.Sixteen.two_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Secants.Sixteen.two_aperiodic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Secants.Sixteen.thirteen_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Secants.Sixteen.thirteen_aperiodic' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking forced_word.lean
+∀ {x : ℚ}, x ∈ Set.Ioo 0 1 → Odd x.den → greedyUnitFractionRem {n | Odd n} x =ᶠ[atTop] 0 : Prop
+'OddGreedy.Forced.Certificate.valid' depends on axioms: [propext]
+'OddGreedy.Forced.Run.tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Forced.forced_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking eleven.lean
+'OddGreedy.Secants.Sixteen.eleven_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Secants.Sixteen.eleven_aperiodic' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking upstream.lean
+∀ {x : ℚ}, x ∈ Set.Ioo 0 1 → Odd x.den → greedyUnitFractionRem {n | Odd n} x =ᶠ[atTop] 0 : Prop
+'OddGreedy.Forced.upstream_aperiodic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Forced.terminates_of_periodic_den' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Forced.denominator_spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lean exit status 0
+exit status 0
+
++ sha256sum experiments/cylinders.py experiments/departures.py experiments/diagonal.py experiments/orbits.py experiments/root_growth.py experiments/symbol_graph.py experiments/theory_graph.py proofs/eleven.lean proofs/forced_word.lean proofs/framework_core.lean proofs/growth_core.lean proofs/upstream.lean proofs/check.sh verify.sh
+ad6b1481b6e1b351f3c0b826ade93ff5980c8d4b45db5766f9229e254aae91db  experiments/cylinders.py
+3c408b1800c628a5258c228b1b28bf19b81f7a0942b7cabce39aae072347c1c6  experiments/departures.py
+2f99de5fdce87824fa72824a19e5bfbdc451c20d10417d9a50302484246049a5  experiments/diagonal.py
+9273464364e8be6a784f1ec96924d902f9cfdec88ac2cc0857a6093ab8721dc6  experiments/orbits.py
+82151f582a2c78d5b6ca0fbd43f68cd54d8bf6391fab981ddc87dbca14f33af0  experiments/root_growth.py
+57b3ee70793f83900648dc08cdf9882a2376b632230e719534db4a64ea076a17  experiments/symbol_graph.py
+43c6d47957aca1dd00548de8e9faafd779705ec9bf8c2a78cf645f5f09a10f8d  experiments/theory_graph.py
+878e5b9b7baec7ea5b31a3ac9da51179dddcba8023ea10bcea60af05cebd515d  proofs/eleven.lean
+ef57e24eeb61bf4082cba9b29fb2137a0aee07530c25eb9972fa659021e996c8  proofs/forced_word.lean
+7c68ea10f83f75766d63184a15ea8ea122860838d19d90b8fca51e54ba67765d  proofs/framework_core.lean
+bc14b7279dda7341625197330468b6c217b8c76f0d6e72a63806f463eff3fc36  proofs/growth_core.lean
+eddd3be8e4adc51fb50baae50406a49ca507ef1b03b999b6a665f981c623f45b  proofs/upstream.lean
+83bec259b26ce7abf6cbecd8b5b6a8aca57cf76af0ddaec2a56ee0d2c2d07b3c  proofs/check.sh
+1c1ee2de0fd0dac58e58d4c2e977dfe46e034cf2d2a12d5c1e82ec752755ce39  verify.sh
+exit status 0
+
+All checks passed. No proof of the unrestricted upstream target is claimed.
