@@ -1,0 +1,131 @@
+Upstream 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+4533688d6305f09fc60e33202f610d5ccc38b1cfcab7e52619b4f3bd43cae18a  $FORMAL_CONJECTURES_DIR/FormalConjectures/ErdosProblems/282.lean
+Python 3.12.3
+g++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0
+Local Lean sources passed proof-token check
+99f6297962277ab9b9f69a6f249c05791ec3d54119ea425253c63ca27da49902  proofs/Certificate.lean
+'OddCertificate.replay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddCertificate.refute_of_machine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddCertificate.refute_of_polynomials' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lean passed proofs/Certificate.lean
+f14bd25aa10c28017ff18c3ca717f5ed890f7a3053023b1fb0f0a0ebdc1f2666  proofs/Critical.lean
+'OddCapture.capture' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddCapture.capture_infinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddCapture.gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddCapture.bounded_w' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddCapture.expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddCapture.separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddCapture.of_steps' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lean passed proofs/Critical.lean
+d7bba1c6691ed20a6b2d64785fc656930931a3d0e64985ef2117801a2d354739  proofs/CriticalValues.lean
+'OddCriticalValues.no_collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddCriticalValues.doubled' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lean passed proofs/CriticalValues.lean
+014cc0ca6d16146639e0965c1a8035be878f35810bbde0e296ef4dbb1484e65f  proofs/Geometry.lean
+'OddHeight.contract' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lean passed proofs/Geometry.lean
+
+Running python3 geometry/local.py
+2 phase=1 modulus=16 regular=[7, 9]
+2 phase=3 modulus=16 regular=[7, 9]
+2 phase=5 modulus=8 regular=[1, 7]
+2 phase=7 modulus=8 regular=[1, 7]
+11 phase=2 modulus=11 regular=[4, 5]
+11 phase=6 modulus=11 regular=[1, 3, 6, 8]
+13 phase=0 modulus=13 regular=[4, 11]
+13 phase=4 modulus=13 regular=[6, 9]
+regular full-period branch counts 16, 8, 4
+full-period precision multiplier 20939776
+sampled sharp-weight local valuation triples 3276
+same-denominator asymptotic equality family checked
+
+Running python3 geometry/sweep.py
+origin count 4455 stepped live states 22321 origins stopped by size cap 242
+horizons 1 2 3 5 8 12 eligible path counts 17866 13411 9300 3413 397 20
+candidate | failures fixed / failures adaptive at each horizon
+a 5106/5106 2682/2266 1270/952 356/212 66/37 3/3
+v2 7878/7878 11312/7729 3767/3767 1292/1292 362/272 18/15
+oddpart 7854/7854 3545/2322 2649/1953 706/462 77/36 4/2
+rad 4946/4946 3858/2893 1567/1028 434/214 84/41 5/2
+phi 6431/6431 2931/1933 1596/1034 444/249 71/35 3/2
+tau 7929/7929 4649/3035 3357/2637 1055/789 89/53 7/6
+omega 9385/9385 6132/4751 3778/3353 1178/1015 110/90 9/9
+numerator_ones 9204/9204 4559/3226 3188/2264 858/522 93/42 6/2
+modular_inverse 6065/6065 3365/2717 1724/1177 488/274 89/48 5/2
+centered_inverse 6361/6361 3788/3139 1896/1436 523/338 85/65 5/3
+ordinary_CF_len 7203/7203 4360/3492 2304/1589 642/362 97/60 6/4
+even_CF_len 7435/7435 4542/3520 2456/1696 670/383 87/61 4/3
+SB_trace 6866/6866 2637/2235 1417/1092 397/250 67/37 3/2
+SB_tail_sum 5261/5261 3014/2305 1582/979 431/222 75/36 5/3
+SB_tail_max 6746/6746 3917/3122 2333/1543 693/395 101/63 6/3
+CF_l2 5082/5082 3181/2190 1810/925 524/217 80/37 5/3
+CF_area 6571/6571 4509/3334 2873/1846 908/485 121/55 6/3
+modular_trace 12937/12937 9524/8960 6195/5754 2049/1899 198/181 13/13
+gap 5101/5101 2469/2102 1150/886 314/202 60/34 2/2
+gap_v2plus 5775/5775 8088/5682 2363/2363 733/733 179/125 11/5
+gcd_digit 15263/15263 12236/10664 8692/7709 3284/3022 389/373 20/18
+bt_depth 9988/9988 10850/5682 5533/5533 2121/2121 299/125 13/5
+small_support 17506/17506 13297/13109 9252/9087 3402/3334 397/388 20/18
+small_loss 17482/17482 13288/13095 9252/9085 3403/3335 397/388 20/18
+small_discount 1765/1765 808/525 312/185 78/39 12/9 1/1
+b_bits 17682/17682 13398/13282 9300/9213 3413/3379 397/391 20/19
+b_ones 16643/16643 13201/12240 9288/8415 3413/3080 397/350 20/19
+b_zeros 16246/16246 13046/11813 9273/8045 3413/2882 397/322 20/15
+b_transitions 16802/16802 13210/12419 9282/8526 3413/3101 397/353 20/19
+b_imbalance 11466/11466 9323/6724 7060/4044 2951/1308 370/141 20/7
+b_pair_count 17651/17651 13398/13258 9300/9194 3413/3375 397/390 20/19
+b_run_penalty 11601/11601 9500/6964 7188/4167 2995/1277 375/121 20/6
+log_defect 5729/5729 3082/2600 1779/1282 586/359 97/65 9/5
+bit_complement 8164/8164 5627/4595 4089/2989 1827/1196 365/229 20/11
+parity_pair 4449/4449 2262/1996 1162/898 321/203 61/35 2/2
+adaptive survivors 1 []
+adaptive survivors 2 []
+adaptive survivors 3 []
+adaptive survivors 5 []
+adaptive survivors 8 []
+adaptive survivors 12 []
+adaptive horizon 8 failure examples (a0,b0,index,initial,min_next_8)
+a (2, 43, 0, 2, 2)
+oddpart (4, 13, 0, 1, 1)
+rad (4, 13, 0, 2, 2)
+ordinary_CF_len (4, 13, 0, 1, 1)
+even_CF_len (2, 43, 0, 2, 2)
+SB_trace (2, 43, 0, 2, 2)
+modular_trace (4, 13, 0, 1, 35)
+small_discount (9, 169, 1, 512, 768)
+b_imbalance (2, 43, 3, 1, 1)
+b_run_penalty (4, 13, 0, 1, 2)
+parity_pair (2, 43, 0, 6, 6)
+
+Running python3 inverse/check.py
+Reduced starts 1114
+Exact quadratic steps 3847
+Distinct critical orbit comparisons 26380
+All checks passed. This finite replay does not prove termination.
+
+Running python3 spectral/check.py
+local arithmetic {'cancelled steps': 2021, 'critical': 21251, 'frozen instances': 7308, 'ordinary': 225281, 'reset': 35188}
+relative and absolute permutations checked 960
+geometric reset laws checked 20
+three-step word mass 1/57600 word bound 17/180 adaptive bound 8/15
+joint reset avoidance and three forced bits 1/15
+two-phase local transfer checked through modulus 78125
+
+Building critical capture search
+length 2 maximal a 300 maximal g 299 support <= 300 closed 97 modulo rotation 97 first-hit 0 passed odd capture test 0
+length 4 maximal a 360 maximal g 359 support <= 360 closed 39876 modulo rotation 39615 first-hit 5 passed odd capture test 0
+length 6 maximal a 128 maximal g 127 support <= 128 closed 450858 modulo rotation 442934 first-hit 663 passed odd capture test 0
+length 8 maximal a 70 maximal g 69 support <= 70 closed 1421751 modulo rotation 1364615 first-hit 9788 passed odd capture test 0
+length 10 maximal a 51 maximal g 49 support <= 51 closed 1245984 modulo rotation 1171920 first-hit 19320 passed odd capture test 0
+length 12 maximal a 45 maximal g 45 support <= 45 closed 3925096 modulo rotation 3590978 first-hit 73805 passed odd capture test 0
+length 16 maximal a 90 maximal g 9 support <= 13 closed 2374630 modulo rotation 1993597 first-hit 876877 passed odd capture test 0
+length 8 maximal a 108 maximal g 1 support <= 108 closed 25086795 modulo rotation 24386015 first-hit 32079 passed odd capture test 0
+
+Independent checks of capture search and sampled polynomial reconstruction
+independent count matched 2 43 [1, 0, 0]
+independent count matched 4 32 [6, 0, 0]
+independent count matched 6 18 [11, 3, 0]
+local controls on both sides of the critical test passed
+exact recovery and quadratic coefficient identities 120 blocks of strides 1-5
+
+All listed checks passed. No OMA solution or disproof is verified.

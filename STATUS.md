@@ -16,3 +16,10 @@ This repository contains partial structural results, obstructions, Lean 4 formal
 3. **Paper proofs (not Lean-formalized)**:
    - Dual-weight valuation-ratchet growth theorems (Theorems A–C: for rises `≤ 3`, unbounded numerators require `limsup g_i / a_i^{2/3} ≥ (9/2)^{2/3}`, so `a_{i+1} ≥ a_i^{1/3}` at high values forces boundedness; dominant-prime factorization below exponent `16/(9 + √129) ≈ 0.785939`, with every-late-step version conditional on external `abc` Theorem B).
    - Adelic escape bound `O(X^{log 2 / log 13}) ≈ O(X^{0.27024})` for ceiling 31, and scaling audit of Arithmetic Tensor Geometry (`docs/THEORY_REPORT_R2.md`).
+
+## 2026-12-19 Continuation Update (`updates/2026-12-19/`)
+
+**Still `OPEN_PARTIAL`** (no `OMA.solution` or `OMA.disproof`). Highlights added under `updates/2026-12-19/`:
+- **`main-r1-r3/` (21 Lean modules, 123 standard-axiom reports)**: unrestricted `≥ 36.907%` (`1 - log_3 2`) pure-choice density (`UpstreamSource.lean`); single-prime gain bound `exp(O(p))` (`Crossing.lean`); mixed-growth + 3-prime local-window termination theorem (`R3Window.lean`); exact prime-count growth thresholds (`≤ 3` primes: `2`; `4` primes: `√2` via quadratic reciprocity; `≥ 5` primes: `1`); `90%` pure-choice density under rises `≤ 3` (`50%` in Lean); `abc`-free sparse radical bound `0.818168...`; ceiling-36 counting exponent `0.26961`.
+- **`creative-A/` (4 Lean modules, 13 axiom reports)**: Lean-verified global `2/5`-contraction Lyapunov height `H(a/b) = a · 2^{1_{v_3(b)=1}} / 5^{ω(b)}` (`Geometry.lean`), polynomial-certificate refutation harness (`Certificate.lean`), and 24.38M length-8 congruence exclusions.
+- **`creative-D-shadows/` (25 Lean theorems in `Shadows.lean`)**: odd-greedy analogue of the shadow/terminating-approximant barrier (finite prefixes, modular congruences, and denominator square classes cannot certify non-termination).

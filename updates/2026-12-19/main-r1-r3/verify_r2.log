@@ -1,0 +1,251 @@
+Erdos 282 Round 2 verification 2026-12-19T08:21:36.324557+00:00
+Python 3.12.3 SciPy 1.18.1
+./repo-latest e18ab15ef6c7294182db75e429f4eb4dc1375c1f
+$FORMAL_CONJECTURES_DIR 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+Upstream target file agrees with the pin. Only the type of the open theorem is inspected.
+Working tree changes in upstream build configuration, if any
+ M lakefile.toml
+flock /tmp/math-sprint-lean-build.lock lake env lean --version
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+FreshBridge uses lines 1, 14-16, 91-119, 402-721, 744 of ./repo-latest/lean/forced_word.lean
+ef57e24eeb61bf4082cba9b29fb2137a0aee07530c25eb9972fa659021e996c8 forced_word.lean
+8e9ec8594893e1f9c11aac47b37cbf2852417b914526e25f0dbb2161fcb6fc05 Source.lean
+$ flock /tmp/math-sprint-lean-build.lock lake env lean --root=./proofs -o /tmp/odd282-check-8_nnttl4/Source.olean ./proofs/Source.lean
+'OddGreedy.Source.Prefix.balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Source.Prefix.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Source.Prefix.envelope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Source.Prefix.persist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Source.Prefix.sole_of_large_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Source.Sole.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Source.Sole.initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Source.Prefix.unique_source' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Source.Prefix.moving_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Source.Prefix.source_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+ffbf27e6e32b4c3d4c22af2a92d86d9dcacab7cbbf70991cecaf6ef77f42055d SourceGrowth.lean
+$ flock /tmp/math-sprint-lean-build.lock lake env lean --root=./proofs -o /tmp/odd282-check-8_nnttl4/SourceGrowth.olean ./proofs/SourceGrowth.lean
+'OddGreedy.Source.Prefix.label_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Source.Prefix.one_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Source.Prefix.tower_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Source.Prefix.iterated_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Source.smoothness' depends on axioms: [propext, Classical.choice, Quot.sound]
+0b0dd988fb8a2d2dbcdbdbfe221ebf6f2b3cbd5dc67248052133acbeb7c8ae8f Aggregate.lean
+$ flock /tmp/math-sprint-lean-build.lock lake env lean --root=./proofs -o /tmp/odd282-check-8_nnttl4/Aggregate.olean ./proofs/Aggregate.lean
+'OddGreedy.Source.Prefix.aggregate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Source.Prefix.aggregate_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Source.Prefix.cancel_sq' depends on axioms: [propext, Quot.sound]
+'OddGreedy.Source.Prefix.whole_label' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Source.Prefix.multiplicity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Source.Prefix.charge_hits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Source.Prefix.isolated_labels' depends on axioms: [propext, Classical.choice, Quot.sound]
+869d7fcf6d04233ad10bcd872c84e5301697b24dfff47c51495dc40be8998b26 SourceSquares.lean
+$ flock /tmp/math-sprint-lean-build.lock lake env lean --root=./proofs -o /tmp/odd282-check-8_nnttl4/SourceSquares.olean ./proofs/SourceSquares.lean
+'OddGreedy.Source.pair_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Source.Prefix.free_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Source.cubic_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Source.mixed_pair_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Source.Prefix.free_triple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Source.Prefix.late_triple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Source.Prefix.odd_late_triple' depends on axioms: [propext, Classical.choice, Quot.sound]
+c77307f99bdd387231ba9ba9f5a9682b9e893fc0467d5cbf95a8087bf9a5efd5 Crossing.lean
+$ flock /tmp/math-sprint-lean-build.lock lake env lean --root=./proofs -o /tmp/odd282-check-8_nnttl4/Crossing.olean ./proofs/Crossing.lean
+'OddGreedy.Crossing.negative_symbol' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Crossing.log_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Crossing.forbidden_turn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Crossing.Trace.ascending' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Crossing.Trace.positive_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Crossing.Climb.constant_run' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Crossing.Trace.constant_run' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Crossing.Trace.prime_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Crossing.Trace.power_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Crossing.log_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+99882975770b9bda3db17490014e51ef3eb4a769649ca22780a9b22a31591e2a FreshBridge.lean
+$ flock /tmp/math-sprint-lean-build.lock lake env lean --root=/tmp/odd282-check-8_nnttl4 -o /tmp/odd282-check-8_nnttl4/FreshBridge.olean /tmp/odd282-check-8_nnttl4/FreshBridge.lean
+'OddGreedy.Forced.ready_inf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Forced.tail_info' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Forced.two_inf' depends on axioms: [propext, Classical.choice, Quot.sound]
+3093f5be55b7f4ae8d71581115abd540cb35246282c6f553721076b1a2bcd116 UpstreamSource.lean
+$ flock /tmp/math-sprint-lean-build.lock lake env lean --root=./proofs -o /tmp/odd282-check-8_nnttl4/UpstreamSource.olean ./proofs/UpstreamSource.lean
+∀ {x : ℚ}, x ∈ Set.Ioo 0 1 → Odd x.den → greedyUnitFractionRem {n | Odd n} x =ᶠ[atTop] 0 : Prop
+'OddGreedy.Source.prefixes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Source.Prefix.exceptions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Source.upstream_restrictions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Source.upstream_power_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+941aed8fa59ddf4da9528e8a4cc6ba69dc60ea29401d39383666c46eb803acb2 Split.lean
+$ flock /tmp/math-sprint-lean-build.lock lake env lean --root=./proofs -o /tmp/odd282-check-8_nnttl4/Split.olean ./proofs/Split.lean
+'OddGreedy.Split.label_mod_eight' depends on axioms: [propext, Quot.sound]
+'OddGreedy.Split.factors_nonsquare' depends on axioms: [propext, Classical.choice, Quot.sound]
+ab6ce84c5655296794fa6733e75e1bcdea2c7807bc1dae374eeb43b362932e94 SourceFourier.lean
+$ flock /tmp/math-sprint-lean-build.lock lake env lean --root=./proofs -o /tmp/odd282-check-8_nnttl4/SourceFourier.olean ./proofs/SourceFourier.lean
+'OddGreedy.Fourier.digit_holder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Fourier.collision_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Fourier.collision_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Fourier.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Fourier.balanced' depends on axioms: [propext, Classical.choice, Quot.sound]
+ad1defea7621de800c78d97753714211b9ba517b9a3b50a37bd371d2523b3502 Intersection.lean
+$ flock /tmp/math-sprint-lean-build.lock lake env lean --root=./proofs -o /tmp/odd282-check-8_nnttl4/Intersection.olean ./proofs/Intersection.lean
+'OddGreedy.Intersection.Reflected.close' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Intersection.hits_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Intersection.collision_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Intersection.collision13' depends on axioms: [propext, Classical.choice, Quot.sound]
+14a8dc3c7e8827e134b7d160d904eab00508c0dc18058641f58e9c43018c11b4 IntersectionMoment.lean
+$ flock /tmp/math-sprint-lean-build.lock lake env lean --root=./proofs -o /tmp/odd282-check-8_nnttl4/IntersectionMoment.olean ./proofs/IntersectionMoment.lean
+'OddGreedy.IntersectionMoment.moment_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.IntersectionMoment.binary_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.IntersectionMoment.binary_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.IntersectionMoment.digit_13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.IntersectionMoment.block_decay13' depends on axioms: [propext, Classical.choice, Quot.sound]
+ae09a3ab9e38c07982d2dd4d5b294cd20d32936e3d038846d065b3c55af17bee IntersectionCritical.lean
+$ flock /tmp/math-sprint-lean-build.lock lake env lean --root=./proofs -o /tmp/odd282-check-8_nnttl4/IntersectionCritical.olean ./proofs/IntersectionCritical.lean
+'OddGreedy.Critical.critical_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Critical.run_separates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Critical.distinct_critical_images' depends on axioms: [propext, Classical.choice, Quot.sound]
+f3cfe2b29c5be62fbb1283684fb1cc7c03c3393780cba9dad7189be7e10ce6ea Rotation.lean
+$ flock /tmp/math-sprint-lean-build.lock lake env lean --root=./proofs -o /tmp/odd282-check-8_nnttl4/Rotation.olean ./proofs/Rotation.lean
+'OddGreedy.Source.Prefix.marked_outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Source.Prefix.marked_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Source.Prefix.cap_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Source.Prefix.drift_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Source.Prefix.weyl_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Source.phase_ne_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Source.saturation_weyl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Source.Prefix.variation_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Source.upstream_rotation' depends on axioms: [propext, Classical.choice, Quot.sound]
+ffa9bd49cd3b9a43a2544c951e102ab74b88c6df8a70f333989c2274089aef22 R2Gain.lean
+$ flock /tmp/math-sprint-lean-build.lock lake env lean --root=./proofs -o /tmp/odd282-check-8_nnttl4/R2Gain.olean ./proofs/R2Gain.lean
+'OddGreedy.Crossing.short_target' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Crossing.short_forbidden' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Crossing.Trace.short_ascent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Crossing.Climb.threes' depends on axioms: [propext, Quot.sound]
+'OddGreedy.Crossing.Trace.no_aligned' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Crossing.Trace.short_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Crossing.Trace.short_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Crossing.log_shortGain' depends on axioms: [propext, Classical.choice, Quot.sound]
+b680597ee856d03f9d8ad84ffb769e3662ad300408303ac16020ea5f0d5c20a4 R2Budget.lean
+$ flock /tmp/math-sprint-lean-build.lock lake env lean --root=./proofs -o /tmp/odd282-check-8_nnttl4/R2Budget.olean ./proofs/R2Budget.lean
+'OddGreedy.Budget.loss_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Budget.shifted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Budget.Orbit.hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Budget.Orbit.loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Budget.Orbit.reduce' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Budget.Orbit.product' depends on axioms: [propext, Classical.choice, Quot.sound]
+bc14b7279dda7341625197330468b6c217b8c76f0d6e72a63806f463eff3fc36 growth_core.lean
+$ flock /tmp/math-sprint-lean-build.lock lake env lean --root=./repo-latest/lean -o /tmp/odd282-check-8_nnttl4/growth_core.olean ./repo-latest/lean/growth_core.lean
+∀ {x : ℚ}, x ∈ Set.Ioo 0 1 → Odd x.den → Erdos282.greedyUnitFractionRem {n | Odd n} x =ᶠ[Filter.atTop] 0 : Prop
+'OddGreedy.Growth.retain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Growth.crt_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Growth.two_prime_trap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Growth.potential_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+d9c0220cc73c9638055fd857bfde3595727a378266dd63a883a73d8c0037b8eb R2Gap.lean
+$ flock /tmp/math-sprint-lean-build.lock lake env lean --root=./proofs -o /tmp/odd282-check-8_nnttl4/R2Gap.olean ./proofs/R2Gap.lean
+'OddGreedy.Budget.level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Budget.five' depends on axioms: [propext, Quot.sound]
+'OddGreedy.Budget.Orbit.double_rise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Budget.Orbit.arrive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Budget.Orbit.no_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Budget.Orbit.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Budget.Orbit.unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+114d966a653fbaf3d6e510f67ae1881a81bcfb7709c00fd743f07469ac8cb0d0 R2Upstream.lean
+$ flock /tmp/math-sprint-lean-build.lock lake env lean --root=./proofs -o /tmp/odd282-check-8_nnttl4/R2Upstream.olean ./proofs/R2Upstream.lean
+'OddGreedy.Budget.Orbit.power_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Budget.upstream_orbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Budget.upstream_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+98471dbe19bb44148dcebb7a9df041a9f001bb508572582a9dfb1acd2baee258 R2Global.lean
+$ flock /tmp/math-sprint-lean-build.lock lake env lean --root=./proofs -o /tmp/odd282-check-8_nnttl4/R2Global.olean ./proofs/R2Global.lean
+'OddGreedy.Global.repelling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Global.transfer' depends on axioms: [propext, Quot.sound]
+'OddGreedy.Global.high_jump' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Global.closure_precision' depends on axioms: [propext, Classical.choice, Quot.sound]
+dac7dc50f03a55fafa2312966fb63afcbfec996b81f616e1d1b2678e713274f9 R2Cubic.lean
+$ flock /tmp/math-sprint-lean-build.lock lake env lean --root=./proofs -o /tmp/odd282-check-8_nnttl4/R2Cubic.olean ./proofs/R2Cubic.lean
+'OddGreedy.Cubic.finite_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Cubic.rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Cubic.no_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Lean modules 18 plus FreshBridge and growth_core. Axiom reports 109 including 3 FreshBridge and 4 growth_core reports. Only standard axioms.
+ef0b00269307c3269e85e22ce235d8afb64a784033226a90cf17f678444d520e intersection.py
+$ python3 experiments/intersection.py
+regular 13 A 0 [(4, 12, 6, 7), (11, 1, 6, 7)] critical {}
+regular 13 A 4 [(6, 2, 8, 11), (9, 11, 8, 11)] critical {}
+regular 13 D 5 [(6, 3, 2, 7), (12, 10, 2, 7)] critical {9: 7}
+regular 29 C 3 [(14, 20, 13, 7), (25, 9, 13, 7)] critical {}
+regular 29 D 0 [(14, 14, 20, 7), (25, 15, 20, 7)] critical {5: 14}
+regular 29 D 4 [(9, 21, 19, 21), (26, 8, 19, 21)] critical {}
+regular 11 A 0 [(2, 3, 2, 1), (9, 8, 2, 1)] critical {}
+regular 11 A 2 [(4, 5, 8, 1), (5, 6, 8, 1)] critical {}
+regular 11 A 6 [(1, 10, 2, 9), (3, 3, 8, 4), (6, 8, 8, 4), (8, 1, 2, 9)] critical {10: 7}
+passive two-period image and derivatives 13 C {0: 1, 2: 8}
+passive two-period image and derivatives 29 A {0: 1, 7: 18}
+dyadic 1 precision 3 roots [3, 4] relative coefficient 3
+dyadic 3 precision 3 roots [3, 4] relative coefficient 3
+dyadic 5 precision 2 roots [0, 3] relative coefficient 3
+dyadic 7 precision 2 roots [0, 3] relative coefficient 3
+p 3 r 2 delta > 0.04364325119 gamma < 0.61408726724
+p 13 r 33 delta > 0.00086914287 gamma < 0.26960333537
+p 29 r 164 delta > 0.00013196515 gamma < 0.20574201809
+p 2 delta > 0.00623504823
+p 11 delta > 0.00270651692
+joint eta > 0.06065656426
+7faafa7754f3e72431f84d0137f8e9388b3b68cf418e0ae99d20d7712b1890ac r2_cubic.py
+$ python3 experiments/r2_cubic.py
+PASS forced word (1, 2, 1, 3, 4, 5, 3, 6) integer refutations 479 remaining unmatched prefixes by depth [1, 1, 1, 1, 1, 2, 3, 5, 5, 6, 5, 5, 11, 8, 7, 4, 0]
+PASS forced word (1, 0, 2, 3, 4, 2, 5) integer refutations 274 remaining unmatched prefixes by depth [1, 1, 2, 3, 5, 5, 3, 3, 4, 3, 3, 3, 3, 4, 1, 0]
+1a0721b321e286204187a572586afb4347cd7945b13e16c987ccb99d15b7e20d r2_global.py
+$ python3 experiments/r2_global.py
+p=2 regular first periods 64 / 64 with initial precision 15
+p=11 regular first periods 112 / 112 with initial precision 4
+p=13 regular first periods 48 / 48 with initial precision 3
+modular polynomial orbits {'affine_order': 4, 'cycle_cases': 878, 'earlier_prime_entry': 1, 'retained_powers': 598, 'shorter_prime_period': 25}
+distinct preperiods (seed,p,e,prime,power) (23955, 173, 2, (0, 5), (1, 5))
+finite Mobius profiles 31, forward congruence merges 8
+33f0d16e7214087c101b6aa6dc02c6d2e468cd63ac28eb8f08be7d4f5ec947bf r2_purity.py
+$ python3 experiments/r2_purity.py
+PASS residue potential 320 30 (256, 81, 125, 49, 121, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83)
+boxes 447894 inequalities tested 4269495 nonempty preimages 466546 max potential 320 max correction 114
+23bac2779b2572149d7e8914ed16e46276d6639a32e35fb2a40dd22582ce7324 r2_radical.py
+$ python3 experiments/r2_radical.py
+Survivors starting with length 1 [1, 1, 1, 1, 1, 2, 3, 6, 6, 8, 11, 16, 22, 15, 14, 13, 14, 21, 18, 12, 13, 11, 18, 28, 22, 4, 1, 1, 1, 1, 0]
+PASS square at maximum excluded at lambda 144449/100000 rejections by exact certificates 3341
+9309495899fc96df81b79d93c1eb0df94f3043ab3e1845fe47fbafae96bd42f3 ratchet_certificate.py
+$ python3 experiments/ratchet_certificate.py
+Survivors from length 2 onward [1, 1, 1, 1, 3, 4, 7, 7, 6, 13, 18, 22, 25, 21, 20, 30, 33, 34, 22, 13, 12, 12, 8, 4, 2, 0]
+Rejected words with exact certificates 3115
+Repeated maximum excluded for lambda = 29/20
+2c8835bd467f264f29b4181fb136c31668ddc40382ee53e25ab5fd9ef4a0d420 split.py
+$ python3 experiments/split.py
+A residues mod 8 {0: {5}, 2: {3}, 4: {5}, 6: {3}} {1: {1, 7}, 3: {1, 7}, 5: {1, 7}, 7: {1, 7}}
+A residues mod 11 at phases 2, 4, 7 {4, 5} {9} {10, 6}
+A split identity, factors at 2,11,13, common prime exclusion, Jacobi signs PASS
+d0a76527bd04bd64f260253f23f520131b4695675086fc44fb153c583c4ea904 r2_critic_graph.py
+$ python3 repo-latest/verification/experiments/r2_critic_graph.py
+moduli (64, 27, 25, 7, 11, 13, 17, 19, 23, 29, 31) reachable (2706363, 3333505) recurrent (71569, 73292)
+moduli (49, 169, 243, 625) reachable (697843, 713630) recurrent (117838, 120007)
+moduli (1024, 289, 961) reachable (1052190, 1054924) recurrent (64312, 64312)
+moduli (2401, 729, 2197) reachable (551871, 545260) recurrent (11424, 11424)
+cycles 1150 ((8, 1), (11, 1), (16, 1), (13, 1), (16, 1), (11, 1), (8, 1), (13, 1))
+cycles 56 ((8, 1), (11, 1), (16, 1), (13, 1), (22, 1), (23, 1), (16, 1), (17, 1), (32, 3), (13, 1))
+cycles 18 ((16, 1), (19, 1), (32, 1), (29, 1), (26, 1), (23, 1), (34, 1), (29, 1))
+cycles 72 ((19, 1), (20, 1), (29, 1), (20, 1), (19, 1), (34, 1), (25, 1), (34, 1))
+W modulo 16384 surviving residues [684, 1368, 556, 704, 352, 1024, 512, 2048, 1024, 0]
+word (19, 20, 29, 20, 19, 34, 25, 34)
+p 5 start 2 end 3 regular [2, 3] critical []
+p 5 start 4 end 6 regular [2, 4] critical []
+p 5 start 7 end 1 regular [2, 4] critical []
+p 17 start 0 end 5 regular [1, 5, 9, 13] critical []
+p 17 start 6 end 7 regular [1, 16] critical []
+p 19 start 1 end 4 regular [1, 8, 13, 15] critical []
+p 19 start 5 end 0 regular [3, 4, 9, 10, 14, 18] critical []
+p 29 start 3 end 2 regular [14, 25] critical []
+word (16, 19, 32, 29, 26, 23, 34, 29)
+p 13 start 5 end 4 regular [6, 12] critical [9]
+D critical images at p 13 phase 5 residue 7
+p 17 start 7 end 6 regular [3, 15] critical [9]
+D critical images at p 17 phase 7 residue 9
+p 19 start 2 end 1 regular [3, 6, 11, 12, 13, 15, 16, 17] critical []
+p 23 start 6 end 5 regular [] critical [1, 2, 15, 16, 19, 21]
+D critical images at p 23 phase 6 residue 19
+p 29 start 0 end 3 regular [14, 25] critical [5]
+D critical images at p 29 phase 4 residue 14
+p 29 start 4 end 7 regular [9, 26] critical []
+C all odd phase-zero inputs admissible at 2
+D 637 mod 4096 -> 125 mod 512, congruence precisions [12, 8, 9, 4, 7, 6, 9, 8, 9]
+PASS exact finite checks, new residue potential and prior ceiling-36 graph rerun
+PASS 2026-12-19T08:25:16.247161+00:00

@@ -1,0 +1,325 @@
+Erdos 282 partial results, Lab D
+2026-12-19 10:11:32 UTC
+upstream 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+4533688d6305f09fc60e33202f610d5ccc38b1cfcab7e52619b4f3bd43cae18a  $FORMAL_CONJECTURES_DIR/FormalConjectures/ErdosProblems/282.lean
+leanprover/lean4:v4.33.1
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Python 3.12.3
+sympy 1.14.0
+Checking exact Python transcripts
+e770d5be12386ed30b5e6425662dd417f144b9ecc77d4025fb939f623cf098b2  experiments/adelic.py
+57bc9bcbb9568887708e5c511c375a20514fb0fcd9d0d8d3f072f201e8ecc219  experiments/adelic.txt
++ python3 experiments/adelic.py
+odd x=5/17 prefix=[5, 11] modulus=1441440 terminating tail length=3 denominator bits=662
+squares x=1/2 prefix=[2, 3, 4] modulus=1441440 terminating tail length=11 denominator bits=117209
+prescribed x=5/17 prefix=[5, 11] remainder=3/935 s=1 B=935 tail=3 total=5 odd square multiplier bits=1241
+prescribed x=5/17 prefix=[5, 11] remainder=3/935 s=3 B=2805 tail=9 total=11 odd square multiplier bits=445409
+prescribed x=1/2 prefix=[2] remainder=1/4 s=1 B=16 tail=4 total=5 odd square multiplier bits=1879
+roots=[5, 13, 65] x=3/65 selected=[5, 13] stripped=[1, 1, 1] boundary=1 discrepancy(mod32)=0 a-qk(mod192)=0
+roots=[5, 17, 935] x=447/10285 selected=[5, 17] stripped=[11, 11, 1] boundary=-1 discrepancy(mod32)=16 a-qk(mod192)=120
+roots=[5, 29, 10513, 1524385] x=62788/1524385 selected=[5, 29, 10513] stripped=[1, 1, 1, 1] boundary=1 discrepancy(mod32)=0 a-qk(mod192)=0
+roots=[89, 8741, 353094893, 274689818914457] x=34682274500/274689818914457 selected=[89, 8689, 8741, 40637] stripped=[1, 1, 1, 1] boundary=1 discrepancy(mod32)=0 a-qk(mod192)=96
+star scan tried=20500 exact greedy cancellations by discrepancy mod32={0: 105, 16: 71}
+PASS exact transcript
+ea7e042631f1a4f370cd2b5fdd7cd0ee8b56bae0ba4773630297c9a41f557526  experiments/defects.py
+fb2722546bbc067b5473f9424cfa5e1c4262646139b52392710d15f5f0f465f4  experiments/defects.txt
++ python3 experiments/defects.py
+reduced (0,1/2] inputs q<=100 1522 positive lcm changes 12864 with predecessor available 11709 positive cuts with defect>q 8340
+1/2 (root bits, defect bits, new-factor bits)
+[(2, 1, 2), (2, 2, 2), (3, 3, 2), (3, 3, 3), (3, 2, 1), (4, 5, 4), (6, 10, 4), (10, 19, 8), (16, 35, 16), (25, 56, 23), (38, 86, 29), (57, 141, 57), (86, 223, 82), (128, 348, 125), (193, 534, 187), (288, 815, 286), (432, 1234, 417), (647, 1877, 641), (971, 2839, 964), (1457, 4296, 1455)]
+unit-defect input 3/10 exact length 3
+unit-defect input 293/1010 exact length 4
+unit-defect input 298888583/1030302010 exact length 5
+unit-defect input q bits 90 exact length 6
+unit-defect input q bits 270 exact length 7
+unit-defect input q bits 809 exact length 8
+unit-defect input q bits 2426 exact length 9
+unit-defect input q bits 7276 exact length 10
+PASS exact transcript
+8f7fa66c4d6fc132e6b5b91e822d5670374a50389841947a9191bbd7915dd6bd  experiments/lattice.py
+791a1cc8736cbe8eeff714ccdfa7e5afdfb8408bdc1df1ec46166a7c4c217be7  experiments/lattice.txt
++ python3 experiments/lattice.py
+Both ratios integral when (n,v,m,w) = (9, 1, 81, 9)
+Both ratios integral when (n,v,m,w) = (12, 2, 71, 1)
+1/2 first 12 deficits, S=square U=other integer .=nonintegral UU..........
+3 <= n <= 10000, ordinary cells with v odd > 1
+{'odd square cells': 461370, 'next unit': 26330, 'next square deficit': 143, 'unit again': 14}
+First examples (n,v,m,w,d,e,F/g)
+  d=1 is False, e=1 is False (693, 27, 17774, 134, 3, 67, 40)
+  d=1 is False, e=1 is True (468, 27, 8099, 91, 3, 1, 580)
+  d=1 is True, e=1 is False (12, 3, 47, 7, 1, 7, 4)
+3 <= v <= 10001 odd, positive square deficits twice and then a unit
+  141 pairs, 19 with w odd
+  0 triples with v,w odd (finite search only)
+First pairs (v,w,n,m,d,e,F/g) [(5, 18, 40, 318, 1, 3, -4), (7, 24, 63, 564, 1, 2, 0), (11, 50, 165, 2470, 1, 5, -8), (21, 550, 2520, 302390, 1, 5, -17460), (23, 264, 1265, 69564, 1, 2, -480)]
+PASS exact transcript
+19663a4c1def8ca5814b916f06999ca0bbcd4040d488e048f090286dad9a229b  experiments/operators.py
+428931bb7d5b139481e2be6921772fb02b3cc805ecce76c81cbf44989cd82af9  experiments/operators.txt
++ python3 experiments/operators.py
+Transfer on exact path histories
+odd depth 2 denominator bits 5 constant vector squared relative error 1/2
+odd depth 4 denominator bits 19 constant vector squared relative error 1/4
+odd depth 8 denominator bits 298 constant vector squared relative error 1/8
+odd depth 16 denominator bits 76085 constant vector squared relative error 1/16
+sq depth 2 denominator bits 7 constant vector squared relative error 1/2
+sq depth 4 denominator bits 26 constant vector squared relative error 1/4
+sq depth 8 denominator bits 406 constant vector squared relative error 1/8
+sq depth 16 denominator bits 103873 constant vector squared relative error 1/16
+Prime incidence graphs
+example roots (5, 1785, 82569) x 46237643/1155932001 weights [577983, 1619, 35] stripped [33999, 1619, 7] boundary [1, -1] chi(2) [-1, 1] delta mod 32 16
+p exponent 1 graphs 42 both local signs flipped 24 delta=16 20
+example roots (25, 8925, 855015) x 4047371/2529587025 weights [171003, 479, 5] stripped [10059, 479, 1] boundary [1, -1] chi(2) [-1, 1] delta mod 32 16
+p exponent 2 graphs 42 both local signs flipped 24 delta=16 20
+Markov sieve
+g,k,a,b,c,d (1, 3, 1, 2, 5, 1) roots (2, 5, 10) x 3/10
+g,k,a,b,c,d (1, 3, 1, 5, 13, 2) roots (5, 13, 65) x 3/65
+g,k,a,b,c,d (1, 3, 1, 13, 34, 5) roots (13, 34, 442) x 3/442
+g,k,a,b,c,d (1, 3, 2, 29, 169, 5) roots (58, 338, 4901) x 3/9802
+g,k,a,b,c,d (2, 3, 1, 5, 13, 2) roots (10, 26, 130) x 3/260
+raw scan root <= 220 ordinary triples 41068 q^2 divides product 2 [(2, 5, 10), (5, 13, 65)]
+every pair divisible by q 3 [(2, 5, 10), (5, 13, 65), (10, 26, 130)]
+squarefree q <= 500, tested 53889 reduced inputs in (0,1), stops by step 3 (all exact) [(3, 10), (3, 65), (3, 442)]
+PASS exact transcript
+5377d6039b0409e57ae669c044ae8bc088183b82c54b123aa1e9faed65e43db5  experiments/recycling.py
+d48223434a8188346722ed6c147ec5020552ece3646997111843014883ae194f  experiments/recycling.txt
++ python3 experiments/recycling.py
+odd positive steps 34956 prefix lcm overestimates 4044 raw denominator cancellations 13379
+peak-pair test {'miss': 1994, 'saturated': 3} first pass ([2, 5, 10], '3/10') first miss ([2, 3, 6], '7/18')
+all bridges at b <= 10000 10074 reverse 37 noncanonical forward 37
+first sharp pairs (b,c) [(3, 2), (12, 5), (33, 10), (72, 17), (135, 26), (228, 37)]
+lift 0 length 3 bits(q) 7 q mod 97 65 p mod 97 3
+lift 1 length 4 bits(q) 19 q mod 97 83 p mod 97 3
+lift 2 length 5 bits(q) 55 q mod 97 55 p mod 97 23
+lift 3 length 6 bits(q) 163 q mod 97 75 p mod 97 91
+lift 4 length 7 bits(q) 488 q mod 97 0 p mod 97 22
+lift 5 length 8 bits(q) 1464 q mod 97 0 p mod 97 22
+lift 6 length 9 bits(q) 4391 q mod 97 0 p mod 97 22
+positive subset checks 1009
+collapse test (5, 29, 10513) new q 1524385 old q 21025 old q divides B False
+collapse test (13, 1325, 8726489) new q 150313773025 old q 59340125 old q divides B False
+collapse test (37, 485, 9529) new q 170997905 old q 64404605 old q divides B False
+PASS exact transcript
+Each Lean run uses an exact source copy with appended #print axioms commands.
+The two #check commands inspect target types only.
+All checks run serially under flock /tmp/math-sprint-lean-build.lock.
+Checking proofs/Lattice.lean
+42728b72a4632e1cb6117bcc121179ff6c6d013fc4c95cd206313d5f67cccd5f  proofs/Lattice.lean
+Named theorem and lemma audits 14
++ (cd $FORMAL_CONJECTURES_DIR && flock /tmp/math-sprint-lean-build.lock lake env lean /tmp/d282-verify-ZFyYj8MG/Lattice.lean)
+'OMA.SquareLattice.unit_next_divides' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.SquareLattice.odd_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.SquareLattice.cubic_divisor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.SquareLattice.den_sq_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.SquareLattice.three_cells' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.SquareLattice.two_cells' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.SquareLattice.no_squarefree_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.SquareLattice.upstream' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.SquareLattice.unit_next_divides' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.SquareLattice.odd_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.SquareLattice.cubic_divisor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.SquareLattice.den_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.SquareLattice.den_mul' depends on axioms: [propext, Quot.sound]
+'OMA.SquareLattice.den_sq_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private._stdin.0.OMA.SquareLattice.cube_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private._stdin.0.OMA.SquareLattice.divisor_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.SquareLattice.three_cells' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.SquareLattice.two_cells' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.SquareLattice.no_squarefree_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private._stdin.0.OMA.SquareLattice.input_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private._stdin.0.OMA.SquareLattice.choose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.SquareLattice.upstream' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Lean and standard-axiom audit 14
+Checking proofs/Markov.lean
+cf36bdc071a6fb7bdeef7d1a0d0fe1a71740dbbc22cb2f8110df35737fcc3955  proofs/Markov.lean
+Named theorem and lemma audits 33
++ (cd $FORMAL_CONJECTURES_DIR && flock /tmp/math-sprint-lean-build.lock lake env lean /tmp/d282-verify-ZFyYj8MG/Markov.lean)
+'OMA.Markov.coefficient_le_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Markov.squeeze' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Markov.cuts_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Markov.triangular_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private._stdin.0.OMA.Markov.factor_squares' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Markov.integral_triples' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Markov.classify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Markov.ordinary_of_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Markov.trace_of_ordinary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Markov.trace_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Markov.pair_classify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Markov.pair_trace_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Markov.squarefree_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Markov.squarefree_trace_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Markov.trace_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Markov.squarefree_three_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Markov.squarefree_second_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Markov.squarefree_by_three_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Markov.coefficient_le_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private._stdin.0.OMA.Markov.pred_square' depends on axioms: [propext, Quot.sound]
+'OMA.Markov.squeeze' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private._stdin.0.OMA.Markov.bounded_table' depends on axioms: [propext]
+'OMA.Markov.cuts_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private._stdin.0.OMA.Markov.monic_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Markov.triangular_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private._stdin.0.OMA.Markov.factor_squares' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private._stdin.0.OMA.Markov.unscale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private._stdin.0.OMA.Markov.scale_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private._stdin.0.OMA.Markov.scaled_cuts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Markov.integral_triples' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private._stdin.0.OMA.Markov.tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Markov.classify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private._stdin.0.OMA.Markov.pick_of_rem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private._stdin.0.OMA.Markov.upper_of_pick' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private._stdin.0.OMA.Markov.adjacent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Markov.ordinary_of_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private._stdin.0.OMA.Markov.pick_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Markov.trace_of_ordinary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Markov.trace_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private._stdin.0.OMA.Markov.final_scales' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Markov.pair_classify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Markov.pair_trace_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Markov.squarefree_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private._stdin.0.OMA.Markov.exclude_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Markov.squarefree_trace_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private._stdin.0.OMA.Markov.next_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Markov.trace_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Markov.squarefree_three_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private._stdin.0.OMA.Markov.equal_roots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Markov.squarefree_second_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Markov.squarefree_by_three_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Lean and standard-axiom audit 33
+Checking proofs/Operators.lean
+10cb2fe262976480d7f5847e5eaa1d5b6249847a1e7b65d631cbf5f780b54781  proofs/Operators.lean
+Named theorem and lemma audits 28
++ (cd $FORMAL_CONJECTURES_DIR && flock /tmp/math-sprint-lean-build.lock lake env lean /tmp/d282-verify-ZFyYj8MG/Operators.lean)
+'OMA.PairFlux.weight_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.PairFlux.edge_symbol' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.PairFlux.weight_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.PairFlux.jacobi_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.PairFlux.square_clear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.PairFlux.square_cancellation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.PairFlux.terminal_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.PairDyadic.dyadic_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.PairDyadic.length_mod_ninety_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.PairFlux.dyadic_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.PairFlux.terminal_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.PairFlux.terminal_squarefree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.PairFlux.sharp_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.PairFlux.sharp_greedy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.PairFlux.weight_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private._stdin.0.OMA.PairFlux.edge_square_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private._stdin.0.OMA.PairFlux.edge_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.PairFlux.edge_symbol' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private._stdin.0.OMA.PairFlux.paired_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private._stdin.0.OMA.PairFlux.local_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private._stdin.0.OMA.PairFlux.product_symbol' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.PairFlux.weight_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.PairFlux.jacobi_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.PairFlux.square_clear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.PairFlux.square_cancellation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.PairFlux.terminal_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private._stdin.0.OMA.PairDyadic.delta_oct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private._stdin.0.OMA.PairDyadic.delta_orthogonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private._stdin.0.OMA.PairDyadic.delta_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private._stdin.0.OMA.PairDyadic.delta_prod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private._stdin.0.OMA.PairDyadic.delta_jacobi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private._stdin.0.OMA.PairDyadic.row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.PairDyadic.dyadic_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private._stdin.0.OMA.PairDyadic.sq_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.PairDyadic.length_mod_ninety_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.PairFlux.dyadic_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private._stdin.0.OMA.PairFlux.split_coprime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.PairFlux.terminal_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.PairFlux.terminal_squarefree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.PairFlux.sharp_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private._stdin.0.OMA.PairFlux.square_digit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.PairFlux.sharp_greedy' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Lean and standard-axiom audit 28
+Checking proofs/Recycling.lean
+87d4b0fda0927c4b4d5dbc17badc1d08f240debe219b2873772561062183eb34  proofs/Recycling.lean
+Named theorem and lemma audits 40
++ (cd $FORMAL_CONJECTURES_DIR && flock /tmp/math-sprint-lean-build.lock lake env lean /tmp/d282-verify-ZFyYj8MG/Recycling.lean)
+'OMA.Recycling.descend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Recycling.terminal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Recycling.horizon' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Recycling.adjacent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Recycling.deadline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Recycling.terminates_of_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Recycling.long_low_defect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Recycling.reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+∀ {x : ℚ}, x ∈ Set.Ioo 0 1 → Odd x.den → Erdos282.greedyUnitFractionRem {n | Odd n} x =ᶠ[Filter.atTop] 0 : Prop
+∀ (x : ℚ),
+  ↑x ∈ Set.Ico 0 (Real.pi ^ 2 / 6 - 1) ∪ Set.Ico 1 (Real.pi ^ 2 / 6) →
+    Erdos282.greedyUnitFractionRem {n | IsSquare n} x =ᶠ[Filter.atTop] 0 : Prop
+'OMA.Recycling.descend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Recycling.height' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Recycling.cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Recycling.bridge_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Recycling.terminal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Recycling.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Recycling.above' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Recycling.horizon' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Recycling.clear_defect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Recycling.divisibilities' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Recycling.cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Recycling.spacing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Recycling.envelope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Recycling.adjacent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Recycling.inert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Recycling.Cut.info' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Recycling.Cut.replay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Recycling.exists_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Recycling.grow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Recycling.cube_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Recycling.Cut.wall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Recycling.deadline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Recycling.terminates_of_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Recycling.B_big' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Recycling.disjoint' depends on axioms: [propext, Quot.sound]
+'OMA.Recycling.shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Recycling.input_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Recycling.sum_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Recycling.normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Recycling.unit_defect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Recycling.narrow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Recycling.ordinary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Recycling.prefix_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Recycling.Cut.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Recycling.Cut.previous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Recycling.earlier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Recycling.long_low_defect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Recycling.finiteBudget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Recycling.bounded_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Recycling.reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Lean and standard-axiom audit 40
+Checking proofs/Shadows.lean
+24b981dc1550dd57c103ddb8b96e3a07b3fbdb132183a0908c2009d6374155cf  proofs/Shadows.lean
+Named theorem and lemma audits 25
++ (cd $FORMAL_CONJECTURES_DIR && flock /tmp/math-sprint-lean-build.lock lake env lean /tmp/d282-verify-ZFyYj8MG/Shadows.lean)
+'OMA.Shadows.odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Shadows.squares' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Shadows.odd_shadow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Shadows.onward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Shadows.Supply.erase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Shadows.Supply.chosen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Shadows.force' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Shadows.coprime_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Shadows.combine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Shadows.Shift.prepend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Shadows.large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Shadows.tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Shadows.coord_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Shadows.Match.lower' depends on axioms: [propext]
+'OMA.Shadows.Shift.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Shadows.Shift.match' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Shadows.R.pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Shadows.same_digit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Shadows.prescribed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Shadows.odd_rem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Shadows.numerator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Shadows.odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Shadows.squares' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Shadows.Available.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Shadows.one_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Shadows.rem_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Shadows.EndAt.eventual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Shadows.odd_shadow' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Lean and standard-axiom audit 25
+PASS partial results only. No OMA.solution or OMA.disproof.

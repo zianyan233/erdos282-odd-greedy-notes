@@ -36,3 +36,7 @@ lake env lean /path/to/this/repo/lean/WindowCutoff.lean
 
 Yuanhongde Wang · [ORCID](https://orcid.org/0009-0002-0915-1481) · MIT License.
 AI-assisted research notes and formalization. No claim of solving Erdős Problem #282 or priority is made.
+
+## 2026-12-19 Update
+
+Additional verified partial results (161+ new Lean 4 standard-axiom declarations across `updates/2026-12-19/`) are archived under [`updates/2026-12-19/`](updates/2026-12-19/) — including unrestricted `36.9%` pure-choice density, quadratic-reciprocity prime-count growth thresholds, a global `2/5`-contraction Lyapunov height (`Geometry.lean`), and the odd-greedy terminating-shadow barrier (`Shadows.lean`). Erdős #282 remains open.
