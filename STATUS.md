@@ -3,6 +3,8 @@
 **Erdős Problem #282 (`Erdos282.erdos_282`, Stein's odd greedy conjecture) remains OPEN.**
 This repository contains partial structural results, obstructions, Lean 4 formalizations, and computational certificates. No `OMA.solution` or `OMA.disproof` is claimed.
 
+**Research paused (2026-12-19).** See the [pause checkpoint](docs/PAUSE_CHECKPOINT_2026-12-19.md) for the new paper result and finite exact replay. The original problem remains open. Existing Lean verification does not certify the new paper result.
+
 ## Scope by Verification Tier
 
 1. **Lean 4 kernel-verified (0 `sorry`, 0 `native_decide`, standard axioms `propext`, `Classical.choice`, `Quot.sound` only, against `google-deepmind/formal-conjectures` commit `9097e2f90e66d2f6244209cb1c07f7120d17ec53`)**:

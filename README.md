@@ -2,6 +2,8 @@
 
 > **Status: `OPEN_PARTIAL`.** [Erdős Problem #282](https://www.erdosproblems.com/282) (`Erdos282.erdos_282`, Stein's odd greedy Egyptian fraction conjecture) is **not solved** here. This repository records partial theorems, Lean 4 formalizations, Python verification scripts, and structural research notes.
 
+**Research paused (2026-12-19).** See the [pause checkpoint](docs/PAUSE_CHECKPOINT_2026-12-19.md) for the new paper result and finite exact replay. The original problem remains open. Existing Lean verification does not certify the new paper result.
+
 ## Summary of Results
 
 - **Exact window termination cutoff = 15 (Lean 4 verified)**:
