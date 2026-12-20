@@ -1,0 +1,7 @@
+'OddBlock.den_perturb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddBlock.same_den_between' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddBlock.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddTrunc.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddTrunc.prefix_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddTrunc.large_label' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddTrunc.cofactor_budget' depends on axioms: [propext, Classical.choice, Quot.sound]

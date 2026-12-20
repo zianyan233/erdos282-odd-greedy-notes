@@ -1,11 +1,12 @@
 # Erdős Problem #282 (Odd Greedy): Structural Obstructions, Window Cutoff & Valuation-Ratchet Notes
 
-> **Status: `OPEN_PARTIAL`.** [Erdős Problem #282](https://www.erdosproblems.com/282) (`Erdos282.erdos_282`, Stein's odd greedy Egyptian fraction conjecture) is **not solved** here. This repository records partial theorems, Lean 4 formalizations, Python verification scripts, and structural research notes.
-
-**Research paused (2026-12-19).** See the [pause checkpoint](docs/PAUSE_CHECKPOINT_2026-12-19.md) for the new paper result and finite exact replay. The original problem remains open. Existing Lean verification does not certify the new paper result.
+> **Status: `OPEN_PARTIAL` (Updated 2026-12-20).** [Erdős Problem #282](https://www.erdosproblems.com/282) (`Erdos282.erdos_282`, Stein's odd greedy Egyptian fraction conjecture) is **not solved** here. This repository records unconditional core reductions, transcendence theorems, Lean 4 formalizations, Python verification scripts, and structural research notes.
 
 ## Summary of Results
 
+- **Global algebraic parameter exclusion & ceiling-35 reduction (2026-12-20, Lean 4 verified)**:
+  - **All algebraic growth parameters excluded globally**: `test_transcendental (ha : Word a) (ht : Test a t) : Transcendental ℚ t` (`updates/2026-12-20/core-transcendence/proofs/Global.lean`) proves in Lean 4 that *every* infinite passing word (including unbounded and nonperiodic words) forces a **transcendental** real parameter `t`, completely eliminating `ℚ̄ ∩ ℝ` from `Erdos282.erdos_282`, while `RationalWindows.test_dyadic_measure` (`UnitWindows.lean`) also excludes Liouville-type parameters on the 8-cycle.
+  - **Ceiling `33` unique collapse & ceiling `35` three-cycle collapse in Lean 4**: kernel-verified DAG certificates push unique collapse onto `(8,11,16,13,16,11,8,13)` from `16` all the way through **`33`** (`thirty_three_explicit`), prove exact 3-cycle transcendental collapse across **`34–35`** (`thirty_five_transcendental`), and prove every eventual period of any passing word satisfies **`8 ∣ p`** (`test_period_eight`).
 - **Exact window termination cutoff = 15 (Lean 4 verified)**:
   - Any 18-step block (from index `k ≥ 6`) with all reduced numerators `≤ 15` forces immediate termination (`lean/WindowCutoff.lean`).
   - Conversely, at bound `16`, arbitrarily long finite prefixes exist with numerators in `{8, 11, 13, 16}` following the 8-cycle `8, 11, 16, 13, 16, 11, 8, 13` (sharpening the earlier `43 ↔ 26` construction in [`erdos282-finite-trajectory-note`](https://github.com/zianyan233/erdos282-finite-trajectory-note)).
@@ -40,3 +41,10 @@ AI-assisted research notes and formalization. No claim of solving Erdős Problem
 ## 2026-12-19 Update
 
 Additional verified partial results (161+ new Lean 4 standard-axiom declarations across `updates/2026-12-19/`) are archived under [`updates/2026-12-19/`](updates/2026-12-19/) — including unrestricted `36.9%` pure-choice density, quadratic-reciprocity prime-count growth thresholds, a global `2/5`-contraction Lyapunov height (`Geometry.lean`), and the odd-greedy terminating-shadow barrier (`Shadows.lean`). Erdős #282 remains open.
+
+## 2026-12-20 Update
+
+Over **1,470+ audited Lean 4 declarations** (`0 sorry`, `0 native_decide`, standard axioms `[propext, Classical.choice, Quot.sound]`) are archived under [`updates/2026-12-20/`](updates/2026-12-20/):
+- [`core-transcendence/`](updates/2026-12-20/core-transcendence/) (`33` modules, `561` declarations): unconditional global transcendence `Word a → Test a t → Transcendental ℚ t` across **all** words (`Global.lean`), dyadic irrationality measure (`UnitWindows.lean`), Lean kernel-certified unique collapse through ceiling `33` and 3-cycle collapse through ceiling `35` (`Ceiling.lean`, `Triple.lean`), universal `8 ∣ p` eventual-period law (`Period.lean`), and computational exclusion of 8-cycle starts `b_0 < 2^112`.
+- [`global-automaton/`](updates/2026-12-20/global-automaton/) (`18` declarations): universal 2-adic mod-4/mod-8 reflection automaton, doubly-exponential wave rational exclusion, and step-parity law (`GlobalUnconditionalCore.lean`).
+- [`synthesis-wave/`](updates/2026-12-20/synthesis-wave/) (`67` local modules, `885` audited declarations) & [`crt-ladder/`](updates/2026-12-20/crt-ladder/) (`MonotoneLogLog.lean`, `UncancelledBarrier.lean`, `RiseTwoBounded.lean`). Erdős #282 remains open.

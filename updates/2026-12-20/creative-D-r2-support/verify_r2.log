@@ -1,0 +1,576 @@
+Erdos 282 partial results, Lab D, Round 2
+2026-12-19 11:03:48 UTC
+upstream 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+4533688d6305f09fc60e33202f610d5ccc38b1cfcab7e52619b4f3bd43cae18a  $FORMAL_CONJECTURES_DIR/FormalConjectures/ErdosProblems/282.lean
+leanprover/lean4:v4.33.1
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Python 3.12.3
+sympy 1.14.0
+Checking exact Python transcripts
+3f3457ce09ac62877467f0a1376425d5b3120167d09e54f971b47c0363a6264d  experiments_r2/audit.py
+987cd19f54b1e20e293a3702dfcebe6fa93e549dbe01677fa7b6e49dfb20c8e2  experiments_r2/audit.txt
++ python3 experiments_r2/audit.py
+word [3, 4, 5, 15] x 157/720 B 60 N 15 H 1 K 4 both sharp True
+word [2, 5, 10] x 3/10 B 10 N 10 H 0 K 1 both sharp True
+word [5, 13, 65] x 3/65 B 65 N 65 H 0 K 1 both sharp True
+word [3, 6] x 5/36 B 3 N 6 H -1 K 4 both sharp False
+word [2, 3, 6] x 7/18 B 6 N 6 H 0 K 1 both sharp True
+word [2, 5, 101, 1010] x 293/1010 B 1010 N 1010 H 0 K 1 both sharp True
+x in (0,1/2], q up to 500, final root at most 10^6 {'inputs': 38058, 'terminals': 407, 'prime power K': 83, 'zero displacement': 160, 'at least two primes': 164}
+prime power K with K not dividing q or q squarefree []
+PASS exact transcript
+2760d42d9d10575abb75b117ab242623939587c84a75966be587cab32f363674  experiments_r2/four.py
+deb71d124fd9dc5221a11d6b311d3a25262b402f5a3201f364d16e40a4d17e31  experiments_r2/four.txt
++ python3 experiments_r2/four.py
+first root 2 h*V < 576 {'h,a,V': 14528, 'h,a,V,U': 124376, 'ordered LCM': 19055, 'sum times M integral': 111}
+exact four-term candidates after all checks 19
+  293/1010 roots (2, 5, 101, 1010) (h,a,V,U) (1, 1, 1, 1)
+  17/65 roots (2, 10, 26, 130) (h,a,V,U) (4, 1, 8, 4)
+  9805/39034 roots (2, 29, 673, 39034) (h,a,V,U) (1, 1, 1, 5)
+  1237/4930 roots (2, 34, 145, 2465) (h,a,V,U) (2, 2, 16, 16)
+  6925/27634 roots (2, 41, 674, 13817) (h,a,V,U) (2, 2, 2, 5)
+  29291/117102 roots (2, 87, 2019, 117102) (h,a,V,U) (3, 1, 1, 5)
+  796685/3186314 roots (2, 173, 9209, 3186314) (h,a,V,U) (1, 1, 1, 13)
+  243581/974210 roots (2, 185, 5266, 487105) (h,a,V,U) (2, 2, 2, 13)
+  2389771/9558942 roots (2, 519, 27627, 9558942) (h,a,V,U) (3, 1, 1, 13)
+  730667/2922630 roots (2, 555, 15798, 1461315) (h,a,V,U) (6, 2, 2, 13)
+  17896105/71584306 roots (2, 1585, 112909, 357921530) (h,a,V,U) (1, 1, 5, 89)
+  2327179045/9308714098 roots (2, 4229, 1100581, 9308714098) (h,a,V,U) (1, 1, 1, 65)
+  586761565/2347045738 roots (2, 4241, 553418, 1173522869) (h,a,V,U) (2, 2, 2, 65)
+  53688239/214752918 roots (2, 4755, 338727, 1073764590) (h,a,V,U) (3, 1, 5, 89)
+  6981535747/27926142294 roots (2, 12687, 3301743, 27926142294) (h,a,V,U) (3, 1, 1, 65)
+  586761449/2347045738 roots (2, 12723, 1660254, 3520568607) (h,a,V,U) (6, 2, 2, 65)
+  19875454213/79501815970 roots (2, 18989, 2093365, 79501815970) (h,a,V,U) (1, 1, 25, 689)
+  26308735440123893/105234941760493010 roots (2, 12818005, 41049657010, 10523494176049301) (h,a,V,U) (10, 10, 2, 1601)
+  73618981016204660996597/294475924064818643951570 roots (2, 5816382805, 430343984993429, 17322113180283449644210) (h,a,V,U) (17, 17, 1, 18497)
+first root 3 h*V < 2916 {'h,a,V': 111221, 'h,a,V,U': 1449685, 'ordered LCM': 239566, 'sum times M integral': 162}
+exact four-term candidates after all checks 24
+  31/222 roots (3, 6, 37, 222) (h,a,V,U) (3, 1, 9, 3)
+  388/3315 roots (3, 13, 255, 3315) (h,a,V,U) (3, 1, 3, 2)
+  196/1695 roots (3, 15, 113, 1695) (h,a,V,U) (3, 1, 9, 6)
+  113/986 roots (3, 17, 174, 2958) (h,a,V,U) (3, 1, 6, 5)
+  3521/31642 roots (3, 78, 1217, 94926) (h,a,V,U) (3, 1, 9, 15)
+  64891/583782 roots (3, 149, 3918, 583782) (h,a,V,U) (3, 1, 6, 17)
+  11481/103298 roots (3, 174, 1781, 309894) (h,a,V,U) (3, 1, 45, 51)
+  3196/28757 roots (3, 193, 2235, 431355) (h,a,V,U) (3, 1, 39, 50)
+  141743/1275510 roots (3, 255, 5002, 1275510) (h,a,V,U) (3, 1, 18, 39)
+  309124/2781843 roots (3, 303, 9181, 2781843) (h,a,V,U) (3, 1, 9, 30)
+  147289/1325530 roots (3, 410, 19398, 1988295) (h,a,V,U) (6, 2, 3, 13)
+  7701571/69313782 roots (3, 1322, 104862, 34656891) (h,a,V,U) (6, 2, 3, 25)
+  35771908/321946599 roots (3, 2249, 143151, 321946599) (h,a,V,U) (3, 1, 15, 106)
+  64808191/583273230 roots (3, 3277, 177990, 583273230) (h,a,V,U) (3, 1, 30, 181)
+  61856369/556706938 roots (3, 3617, 461742, 1670120814) (h,a,V,U) (3, 1, 6, 85)
+  1240768708/11166916155 roots (3, 6733, 1658535, 11166916155) (h,a,V,U) (3, 1, 3, 82)
+  139907193/1259164570 roots (3, 8238, 917090, 1888746855) (h,a,V,U) (6, 2, 9, 111)
+  158693863/1428244590 roots (3, 8522, 1675950, 3570611475) (h,a,V,U) (6, 2, 3, 65)
+  2419744604267/21777701434014 roots (3, 211322, 206109174, 10888850717007) (h,a,V,U) (6, 2, 3, 325)
+  8856681300484/79710131703135 roots (3, 766515, 519951545, 15942026340627) (h,a,V,U) (15, 5, 9, 678)
+  5646070742175/50814636679366 roots (3, 1479254, 1442764218, 76221955019049) (h,a,V,U) (42, 2, 3, 325)
+  56900668798434884/512106019185903015 roots (3, 20524505, 124754779515, 102421203837180603) (h,a,V,U) (15, 5, 3, 2026)
+  21707529476409824237/195367765287688413394 roots (3, 609122098, 12508728334167, 45084868912543480014) (h,a,V,U) (39, 13, 3, 6845)
+  116302693758196946767/1046724243823772499030 roots (3, 656271010, 15949573086030, 104672424382377249903) (h,a,V,U) (30, 10, 3, 8101)
+independent [1/9,1) q <= 600 68596 hits ['17/65', '31/222']
+unbounded first roots under q^2 | product, squarefreeness unassumed
+  0 (m,u) (2, 1) roots (2, 5, 101, 1010) x 293/1010 q squarefree True
+  1 (m,u) (2113, 65) roots (2113, 4468994, 1371845429315966149, 12954314881238027529289715978) x 2901453082389474424205/12954314881238027529289715978 q squarefree True
+  2 (m,u) bits (110, 61) root bits (110, 219, 597, 925) q bits 925
+  3 (m,u) bits (1084, 597) root bits (1084, 2167, 5905, 9155) q bits 9155
+  4 (m,u) bits (10726, 5905) root bits (10726, 21451, 58447, 90623) q bits 90623
+PASS exact transcript
+7bfe11d979733e5e03d7b799f2cde9eec6efc2df267328888f59003741bf829f  experiments_r2/gate.py
+ddff4adc5e74135236aed8ca584a7674a2cf25f3a10c73e4183c911b06ea053d  experiments_r2/gate.txt
++ python3 experiments_r2/gate.py
+a L k g H delta sieve hit next numerator 2 7 5 1 1 1 True True 1
+a L k g H delta sieve hit next numerator 3 7 5 1 1 1 True False 26
+strict orbit after i choices from 1/2
+i k_bits g allowance residue_bits candidate_by_sieve hit
+6 6 6 36 6 False False
+7 10 3 9 9 False False
+8 16 1 1 23 False False
+9 25 3 9 42 False False
+10 38 540 291600 56 False False
+11 57 1 2 110 False False
+12 86 12 144 161 False False
+13 128 12 144 248 False False
+14 193 65 4225 373 False False
+15 288 6 36 571 False False
+16 432 33345 1111889025 833 False False
+17 647 77 17787 1280 False False
+18 971 145 63075 1925 False False
+19 1457 3 27 2908 False False
+20 2185 8 192 4363 False False
+21 3277 725 1576875 6532 False False
+22 4916 78 18252 9817 False False
+23 7373 5 75 14734 False False
+24 11060 16 768 22111 False False
+25 16589 4 48 33174 False False
+26 24884 1 3 49767 False False
+27 37327 4626 64199628 74628 False False
+28 55990 1 3 111977 False False
+29 83985 371 412923 167953 False False
+squarefree stop 3/10 [2, 5, 10] penultimate D 1 factorization {}
+squarefree stop 1237/4930 [2, 34, 145, 2465] penultimate D 4930 factorization {2: 1, 5: 1, 17: 1, 29: 1}
+PASS exact transcript
+06aae0e0dd77a0142f66fb63ece35349f723825112cb0b4296fea1de084cfe54  experiments_r2/inert.py
+cde65a110a93a4575ebde28e27073021c2910ca15452f8118544d96a2f49c0a3  experiments_r2/inert.txt
++ python3 experiments_r2/inert.py
+q <= 100, reduced (0,1/2], cap 10, primes < 200 [('dyadic jumps', 3168), ('inert jumps', 6932), ('inert power increases', 983), ('inputs', 1522), ('positive cuts', 14644), ('q divides B', 9), ('squarefree q', 8), ('terminal', 78), ('unique inert maxima', 26126)]
+small prime only, roots [3, 9] positive defect 3
+small prime only, roots [9, 81] positive defect 9
+small prime only, roots [27, 729] positive defect 27
+small prime only, roots [81, 6561] positive defect 81
+small prime only, roots [243, 59049] positive defect 243
+terminal x 3/10 roots [2, 5, 10] positive defects [1, 1]
+terminal x 3/65 roots [5, 13, 65] positive defects [5, 1]
+terminal x 3/442 roots [13, 34, 442] positive defects [13, 1]
+terminal x 34682274500/274689818914457 roots [89, 8741, 353094893, 274689818914457] positive defects [89, 777949, 1]
+1/2 first eleven roots [2, 3, 4, 5, 6, 11, 54, 519, 59429, 22852059, 244010721780]
+step, root bits, B bits, D bits, gcd(B,T+1), new inert powers (primes < 200)
+1 2 2 1 2 []
+2 2 3 2 2 [3]
+3 3 4 3 2 []
+4 3 6 3 10 []
+5 3 6 2 30 []
+6 4 10 5 30 [11]
+7 6 13 10 10 [27]
+8 10 20 19 2 []
+9 16 36 35 2 [67]
+10 25 59 56 10 []
+11 38 88 86 3 [7]
+12 57 144 141 9 []
+13 86 226 223 12 []
+14 128 350 348 6 [47, 131]
+15 193 536 534 6 []
+16 288 822 815 90 [19]
+17 432 1238 1234 10 []
+18 647 1878 1877 2 []
+19 971 2842 2839 10 [167]
+20 1457 4297 4296 2 []
+21 2185 6479 6474 22 [31]
+22 3277 9746 9745 2 []
+23 4916 14654 14653 2 []
+24 7373 22024 22023 2 [83]
+25 11060 33080 33075 26 []
+26 16589 49666 49665 2 []
+1/2 four-cut windows checked 13
+1/2 three-cut windows checked 14
+PASS exact transcript
+eebb0302084b651faab328319c1d32d61069951f88abd40b4e562cca0b9a9834  experiments_r2/support.py
+dd862961cefe9e5c04346db28405f5e9e461df03fd34cbcd4391a31f9bd3bab8  experiments_r2/support.txt
++ python3 experiments_r2/support.py
+odd q <= 129, cap 19, inputs stops positive_cuts fully_factored 3410 3410 17709 11962
+longest positive prefix, numerator, denominator 17 84 85
+n remaining_denominator_bits numerator J t distinct_prime_witnesses
+1 8 167 1 6 1
+2 8 116 5 6 1
+3 11 557 5 6 2
+4 13 1076 15 6 2
+5 16 6481 15 6 3
+6 20 25348 15 6 4
+7 25 20023 15 6 5
+8 35 28586 15 6 6
+9 55 22973 15 6 7
+10 91 1556 405 7 7
+11 170 113 405 7 8
+12 332 194 405 7 9
+13 657 227 405 7 10
+14 1305 382 405 7 11
+15 2602 509 405 7 12
+16 5194 796 405 7 13
+17 10369 1 218295 7 12
+even-denominator control, 1/4 outside the odd conjecture
+1 5 1 1 6 1
+2 9 1 1 6 2
+3 18 1 1 6 3
+4 35 1 1 6 4
+5 70 1 1 6 5
+6 140 1 1 6 6
+7 279 1 1 6 7
+8 558 1 1 6 8
+9 1116 1 1 6 9
+10 2232 1 1 6 10
+11 4463 1 1 6 11
+12 8926 1 1 6 12
+13 17851 1 1 6 13
+14 35701 1 1 6 14
+15 71402 1 1 6 15
+16 142803 1 1 6 16
+17 285605 1 1 7 17
+18 571210 1 1 7 18
+19 1142419 1 1 7 19
+20 2284838 1 1 7 20
+stop and counts (None, 20, 3)
+PASS exact transcript
+Source hashes and count of new named proofs
+87d4b0fda0927c4b4d5dbc17badc1d08f240debe219b2873772561062183eb34  proofs/Recycling.lean
+cf36bdc071a6fb7bdeef7d1a0d0fe1a71740dbbc22cb2f8110df35737fcc3955  proofs/Markov.lean
+24b981dc1550dd57c103ddb8b96e3a07b3fbdb132183a0908c2009d6374155cf  proofs/Shadows.lean
+b90fcec562601a1a8dd6b402d0bdef8b8098a272396006c5373d9b4a7912716e  r2/Audit.lean
+1af8b3adce65f026db0df1c102ae27cbdc6f7edc4d8ca441ba313c0d90440dc8  r2/Four.lean
+8fc33b91590ac064c275ee3c587e6e335d8687423d5f0877d19a210c3681dafd  r2/Gate.lean
+9a7cd021223523a1f7a99e2f84391066f8e9dc051cec45980307b737aba7abe0  r2/Half.lean
+1bfa5999a4707e32f79f3869e9ac8017638948a65589122feda6fe59aa483aaf  r2/Inert.lean
+e949fa1fc9c87638685c6f490313bea03f23f19b5f5921f5f1bba7829a761efa  r2/NoPower.lean
+e1c56b9ba42bdacd8bb5954e4cb0e2cc741be21db3eab528fd302c6c23201bc2  r2/Spread.lean
+2dc09d1edc73838161cd1aebbe29e7077224a55a4acefcf88d70cd246aba16fb  r2/Support.lean
+85ce998c011fc89d3dadd5f486e2db92ecd19c7b3f46c86e4fa56a376606e7c1  verify_r2.sh
+r2/Audit.lean:22
+r2/Four.lean:30
+r2/Gate.lean:21
+r2/Half.lean:5
+r2/Inert.lean:42
+r2/NoPower.lean:15
+r2/Spread.lean:14
+r2/Support.lean:18
+Round 2 declarations 167
+Each Lean source is the byte concatenation listed here plus #check and #print axioms.
+Combined = Recycling + Audit + Inert + Spread + NoPower + Gate + Half
+FourTerms = Markov + Four
+Support = Shadows + Support
+The two #check commands inspect target types only.
+All checks run serially under flock /tmp/math-sprint-lean-build.lock.
+Checking /tmp/d282-r2-verify-uSPiiBtd/Combined.lean
+cf1b24681ba037b9e13f9973b8537cb5ad70fd10db13518298c32c52179a62d5  /tmp/d282-r2-verify-uSPiiBtd/Combined.lean
+Named theorem and lemma audits 159
++ (cd $FORMAL_CONJECTURES_DIR && flock /tmp/math-sprint-lean-build.lock lake env lean /tmp/d282-r2-verify-uSPiiBtd/audited/Combined.lean)
+'OMA.Recycling.descend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Recycling.terminal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Recycling.horizon' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Recycling.adjacent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Recycling.deadline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Recycling.terminates_of_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Recycling.long_low_defect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Recycling.reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Audit.inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Audit.heights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Audit.dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Audit.repeated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Audit.terminal_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Audit.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Inert.unique_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Inert.historical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Inert.penultimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Inert.half_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Inert.small_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Inert.half_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Spread.spread' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Spread.inert_spread' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.NoPower.no_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.NoPower.remaining' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Gate.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Gate.obstruction_sieve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Gate.half_unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Gate.half_sieve' depends on axioms: [propext, Classical.choice, Quot.sound]
+∀ {x : ℚ}, x ∈ Set.Ioo 0 1 → Odd x.den → Erdos282.greedyUnitFractionRem {n | Odd n} x =ᶠ[Filter.atTop] 0 : Prop
+∀ (x : ℚ),
+  ↑x ∈ Set.Ico 0 (Real.pi ^ 2 / 6 - 1) ∪ Set.Ico 1 (Real.pi ^ 2 / 6) →
+    Erdos282.greedyUnitFractionRem {n | IsSquare n} x =ᶠ[Filter.atTop] 0 : Prop
+'OMA.Recycling.descend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Recycling.height' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Recycling.cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Recycling.bridge_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Recycling.terminal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Recycling.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Recycling.above' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Recycling.horizon' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Recycling.clear_defect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Recycling.divisibilities' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Recycling.cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Recycling.spacing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Recycling.envelope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Recycling.adjacent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Recycling.inert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Recycling.Cut.info' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Recycling.Cut.replay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Recycling.exists_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Recycling.grow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Recycling.cube_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Recycling.Cut.wall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Recycling.deadline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Recycling.terminates_of_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Recycling.B_big' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Recycling.disjoint' depends on axioms: [propext, Quot.sound]
+'OMA.Recycling.shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Recycling.input_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Recycling.sum_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Recycling.normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Recycling.unit_defect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Recycling.narrow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Recycling.ordinary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Recycling.prefix_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Recycling.Cut.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Recycling.Cut.previous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Recycling.earlier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Recycling.long_low_defect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Recycling.finiteBudget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Recycling.bounded_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Recycling.reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Audit.displacement_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Audit.displacement_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Audit.equation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Audit.factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Audit.Pair.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Audit.Pair.nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Audit.Pair.height' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Audit.stop_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Audit.inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Audit.heights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Audit.dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Audit.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Audit.cut_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Audit.cut_den' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Audit.prime_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Audit.distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Audit.repeated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Audit.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Audit.shrink' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Audit.terminal_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private._stdin.0.OMA.Audit.advance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Audit.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Inert.roots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Inert.clear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Inert.integer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Inert.formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Inert.maximal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Inert.surviving' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Inert.charged' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Inert.unique_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Inert.cleared_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Inert.power_jump' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Inert.jump' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Inert.half_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Inert.jump_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Inert.historical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Inert.inert_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Inert.dyadic_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Inert.denominator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Inert.full_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Inert.q_div' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Inert.divides_num' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Inert.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Inert.no_new' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Inert.last_squarefree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Inert.gcd_flip' depends on axioms: [propext, Quot.sound]
+'OMA.Inert.penultimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Inert.scale_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Inert.double_step' depends on axioms: [propext, Quot.sound]
+'OMA.Inert.triple_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Inert.next' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Inert.advance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Inert.half_seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Inert.late' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Inert.exponential' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Inert.sliding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Inert.high_of_jump' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Inert.half_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Inert.truncate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Inert.half_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Inert.small_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Inert.repeated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Inert.repeated_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Inert.half_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Spread.no_shared' depends on axioms: [propext, Quot.sound]
+'OMA.Spread.early' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Spread.final_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Spread.two_gaps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Spread.one_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Spread.spread' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Spread.anisotropic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Spread.balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Spread.inert_early' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Spread.inert_deep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Spread.two_back' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Spread.short_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Spread.deep_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Spread.inert_spread' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.NoPower.gap4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.NoPower.narrow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.NoPower.missing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.NoPower.scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.NoPower.single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.NoPower.detail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.NoPower.congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.NoPower.arith' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.NoPower.extract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.NoPower.table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.NoPower.force_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.NoPower.five_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.NoPower.no_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.NoPower.example_end' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.NoPower.remaining' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Gate.coordinates' depends on axioms: [propext, Quot.sound]
+'OMA.Gate.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Gate.transition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Gate.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Gate.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Gate.pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Gate.lo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Gate.large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Gate.hi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Gate.rising' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Gate.coprime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Gate.cost_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Gate.lower_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Gate.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Gate.strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Gate.replay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Gate.window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Gate.frequent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Gate.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Gate.sieve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Gate.obstruction_sieve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Gate.seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Gate.half_replay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Gate.half_avoid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Gate.half_unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Gate.half_sieve' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Lean and standard-axiom audit 159
+Checking /tmp/d282-r2-verify-uSPiiBtd/FourTerms.lean
+07f1fd6e261adb1785543cdcdedcb95c637d0924828f9325940db9f413553480  /tmp/d282-r2-verify-uSPiiBtd/FourTerms.lean
+Named theorem and lemma audits 63
++ (cd $FORMAL_CONJECTURES_DIR && flock /tmp/math-sprint-lean-build.lock lake env lean /tmp/d282-r2-verify-uSPiiBtd/audited/FourTerms.lean)
+'OMA.Markov.coefficient_le_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Markov.squeeze' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Markov.cuts_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Markov.triangular_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private._stdin.0.OMA.Markov.factor_squares' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Markov.integral_triples' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Markov.classify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Markov.ordinary_of_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Markov.trace_of_ordinary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Markov.trace_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Markov.pair_classify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Markov.pair_trace_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Markov.squarefree_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Markov.squarefree_trace_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Markov.trace_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Markov.squarefree_three_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Markov.squarefree_second_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Markov.squarefree_by_three_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Four.squarefree_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Four.Box.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Four.Pattern.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Four.squarefree_four_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Four.squarefree_height' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Four.large_example' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Four.Star.roots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Four.unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Markov.coefficient_le_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private._stdin.0.OMA.Markov.pred_square' depends on axioms: [propext, Quot.sound]
+'OMA.Markov.squeeze' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private._stdin.0.OMA.Markov.bounded_table' depends on axioms: [propext]
+'OMA.Markov.cuts_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private._stdin.0.OMA.Markov.monic_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Markov.triangular_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private._stdin.0.OMA.Markov.factor_squares' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private._stdin.0.OMA.Markov.unscale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private._stdin.0.OMA.Markov.scale_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private._stdin.0.OMA.Markov.scaled_cuts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Markov.integral_triples' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private._stdin.0.OMA.Markov.tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Markov.classify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private._stdin.0.OMA.Markov.pick_of_rem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private._stdin.0.OMA.Markov.upper_of_pick' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private._stdin.0.OMA.Markov.adjacent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Markov.ordinary_of_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private._stdin.0.OMA.Markov.pick_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Markov.trace_of_ordinary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Markov.trace_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private._stdin.0.OMA.Markov.final_scales' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Markov.pair_classify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Markov.pair_trace_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Markov.squarefree_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private._stdin.0.OMA.Markov.exclude_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Markov.squarefree_trace_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private._stdin.0.OMA.Markov.next_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Markov.trace_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Markov.squarefree_three_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private._stdin.0.OMA.Markov.equal_roots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Markov.squarefree_second_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Markov.squarefree_by_three_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private._stdin.0.OMA.Four.monic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Four.conjugates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private._stdin.0.OMA.Four.cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Four.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private._stdin.0.OMA.Four.support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Four.tail_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Four.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Four.squarefree_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Four.Box.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Four.initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Four.Ready.exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Four.Ready.advance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private._stdin.0.OMA.Four.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Four.extract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Four.Pattern.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Four.Pattern.box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Four.Box.scan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private._stdin.0.OMA.Four.agree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Four.squarefree_four_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Four.squarefree_height' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private._stdin.0.OMA.Four.first_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private._stdin.0.OMA.Four.second_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private._stdin.0.OMA.Four.large_squarefree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Four.large_example' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private._stdin.0.OMA.Four.exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Four.Star.grow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Four.Star.roots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private._stdin.0.OMA.Four.drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Four.Star.word' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Four.unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Lean and standard-axiom audit 63
+Checking /tmp/d282-r2-verify-uSPiiBtd/Support.lean
+734ed94764f99d1bcd4f6b9a9fcb55090c91531ad50524ae112193984165e03f  /tmp/d282-r2-verify-uSPiiBtd/Support.lean
+Named theorem and lemma audits 43
++ (cd $FORMAL_CONJECTURES_DIR && flock /tmp/math-sprint-lean-build.lock lake env lean /tmp/d282-r2-verify-uSPiiBtd/audited/Support.lean)
+'OMA.Shadows.odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Shadows.squares' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Shadows.odd_shadow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Support.rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Support.reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Shadows.onward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Shadows.Supply.erase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Shadows.Supply.chosen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Shadows.force' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Shadows.coprime_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Shadows.combine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Shadows.Shift.prepend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Shadows.large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Shadows.tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Shadows.coord_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Shadows.Match.lower' depends on axioms: [propext]
+'OMA.Shadows.Shift.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Shadows.Shift.match' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Shadows.R.pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Shadows.same_digit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Shadows.prescribed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Shadows.odd_rem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Shadows.numerator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Shadows.odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Shadows.squares' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Shadows.Available.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Shadows.one_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Shadows.rem_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Shadows.EndAt.eventual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Shadows.odd_shadow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Support.pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Support.mem_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Support.at_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Support.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Support.charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Support.factorial_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Support.schedule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Support.advance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Support.reset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Support.factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Support.tall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Support.history' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Support.pay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Support.rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Support.freeze' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Support.twice_le' depends on axioms: [propext, Quot.sound]
+'OMA.Support.sparse_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Support.reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Lean and standard-axiom audit 43
+Total audited declarations 265
+PASS partial results only. No OMA.solution or OMA.disproof.

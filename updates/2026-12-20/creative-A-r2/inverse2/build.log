@@ -1,0 +1,3 @@
+'OddInverseR2.block_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddInverseR2.block_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddInverseR2.reverse_degree' depends on axioms: [propext, Classical.choice, Quot.sound]

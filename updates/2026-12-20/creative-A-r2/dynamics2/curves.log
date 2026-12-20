@@ -1,0 +1,6 @@
+SymPy 1.14.0
+possible (norm,trace) [(-1, 1)]
+squarefree sextic -v**6 + 3*v**4 + 45*v**2 - 31
+squarefree sextic u**6 - 3*u**4 - 45*u**2 + 63
+quadratic example at p = 43, second discriminants [8, 12] both nonsquares
+symbolic checks passed

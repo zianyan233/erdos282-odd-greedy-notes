@@ -1,0 +1,6 @@
+local arithmetic {'cancelled steps': 2021, 'critical': 21251, 'frozen instances': 7308, 'ordinary': 225281, 'reset': 35188}
+relative and absolute permutations checked 960
+geometric reset laws checked 20
+three-step word mass 1/57600 word bound 17/180 adaptive bound 8/15
+joint reset avoidance and three forced bits 1/15
+two-phase local transfer checked through modulus 78125

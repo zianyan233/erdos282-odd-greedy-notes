@@ -1,0 +1,1670 @@
+Odd greedy synthesis 2026-12-19T11:23:03.350210+00:00
+$FORMAL_CONJECTURES_DIR 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+4533688d6305f09fc60e33202f610d5ccc38b1cfcab7e52619b4f3bd43cae18a FormalConjectures/ErdosProblems/282.lean
+<workspace>/refs/main-odd/repo-latest e18ab15ef6c7294182db75e429f4eb4dc1375c1f
+ef57e24eeb61bf4082cba9b29fb2137a0aee07530c25eb9972fa659021e996c8 lean/forced_word.lean
+The upstream open theorem is inspected only for its type.
+Existing build configuration differences
+ M lakefile.toml
+$ flock /tmp/math-sprint-lean-build.lock lake env lean --version
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Original input SHA256 digests
+ef57e24eeb61bf4082cba9b29fb2137a0aee07530c25eb9972fa659021e996c8 refs/main-odd/repo-latest/lean/forced_word.lean
+c9a0a7c4337e2d04666e398fc85544e3381b361be7d8b21766c93a3768ad7690 refs/lab-A/proofs/AuditR2.lean
+AuditR2 imports FreshBridge and retains the complete OddAudit namespace.
+8b6be7a2ac5596de2dee740ef86ae5415098bf995bd9516f32cce862b07b07fc refs/lab-A/proofs/AuditLocalR2.lean
+8dcec745504d418344606c7d02e0c19f86bd5a720ca7c4beaec217eba4e336cb refs/lab-A/proofs/MobiusR2.lean
+a4fa845129193188b051b64dfd8e84e77e6d6f4fdae93e2f5e4a63472cda098e refs/lab-A/proofs/UpstreamR2.lean
+75c16e04cb392714bb714e9ba16bab0c8a6acb6c90df83db4d18ba401cd94a74 refs/lab-A/proofs/HeightR2.lean
+f04b372d89aadacb3c0e3d5c7d85056c4591a6a9b67b903d107645cf09e296d5 refs/lab-A/proofs/BudgetR2.lean
+24b981dc1550dd57c103ddb8b96e3a07b3fbdb132183a0908c2009d6374155cf refs/lab-D/proofs/Shadows.lean
+2dc09d1edc73838161cd1aebbe29e7077224a55a4acefcf88d70cd246aba16fb refs/lab-D/r2/Support.lean
+Support is the byte concatenation of Shadows and Support, as in lab-D.
+8e9ec8594893e1f9c11aac47b37cbf2852417b914526e25f0dbb2161fcb6fc05 refs/main-odd/proofs/Source.lean
+ffbf27e6e32b4c3d4c22af2a92d86d9dcacab7cbbf70991cecaf6ef77f42055d refs/main-odd/proofs/SourceGrowth.lean
+0b0dd988fb8a2d2dbcdbdbfe221ebf6f2b3cbd5dc67248052133acbeb7c8ae8f refs/main-odd/proofs/Aggregate.lean
+869d7fcf6d04233ad10bcd872c84e5301697b24dfff47c51495dc40be8998b26 refs/main-odd/proofs/SourceSquares.lean
+c77307f99bdd387231ba9ba9f5a9682b9e893fc0467d5cbf95a8087bf9a5efd5 refs/main-odd/proofs/Crossing.lean
+ffa9bd49cd3b9a43a2544c951e102ab74b88c6df8a70f333989c2274089aef22 refs/main-odd/proofs/R2Gain.lean
+b680597ee856d03f9d8ad84ffb769e3662ad300408303ac16020ea5f0d5c20a4 refs/main-odd/proofs/R2Budget.lean
+3093f5be55b7f4ae8d71581115abd540cb35246282c6f553721076b1a2bcd116 refs/main-odd/proofs/UpstreamSource.lean
+f3cfe2b29c5be62fbb1283684fb1cc7c03c3393780cba9dad7189be7e10ce6ea refs/main-odd/proofs/Rotation.lean
+befbe8fd47099b5b146a7fb9e7cea0ac983ed6c4550d91895d3a2dd03bec31a8 refs/main-odd/proofs/R3Pair.lean
+4f30b8ec92692345c8524c864ff56223cebc895713b379d7559fba808ee44946 refs/main-odd/proofs/R3Reciprocity.lean
+29d323fbc57497215b2d92850290c82550c6d68d7d36bd0e0ca69f1fdff12266 refs/main-odd/proofs/R3Window.lean
+R3Window exposes center, small_next, small and tight. All proof terms are unchanged.
+
+Checking FreshBridge with axiom reports on 54 named proofs
+36b7ca7c838e5b0aee9252675ad0a73032cc0fc6d3d971a2f7b3d5e708dc5f6e FreshBridge.lean (with additional #print axioms)
+$ flock /tmp/math-sprint-lean-build.lock lake env lean --root=<workspace>/.lean/rebuild -o <workspace>/.lean/rebuild/FreshBridge.olean <workspace>/.lean/rebuild/FreshBridge.lean
+∀ {x : ℚ}, x ∈ Set.Ioo 0 1 → Odd x.den → greedyUnitFractionRem {n | Odd n} x =ᶠ[atTop] 0 : Prop
+'OddGreedy.Forced.Certificate.valid' depends on axioms: [propext]
+'OddGreedy.Forced.Run.tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Forced.forced_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Forced.Step.reduced' depends on axioms: [propext, Quot.sound]
+'OddGreedy.Forced.Step.odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Forced.Step.prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Forced.Step.option' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Forced.initial' depends on axioms: [propext, Quot.sound]
+'OddGreedy.Forced.Step.transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Forced.options_eq_choices' depends on axioms: [propext, Quot.sound]
+'OddGreedy.Forced.Step.continueRun' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.FreshBridge.0.OddGreedy.Forced.Certificate.C0' does not depend on any axioms
+'_private.FreshBridge.0.OddGreedy.Forced.Certificate.C1' does not depend on any axioms
+'_private.FreshBridge.0.OddGreedy.Forced.Certificate.C2' does not depend on any axioms
+'_private.FreshBridge.0.OddGreedy.Forced.Certificate.C3' does not depend on any axioms
+'_private.FreshBridge.0.OddGreedy.Forced.Certificate.C4' does not depend on any axioms
+'_private.FreshBridge.0.OddGreedy.Forced.Certificate.C5' does not depend on any axioms
+'_private.FreshBridge.0.OddGreedy.Forced.Certificate.C6' does not depend on any axioms
+'_private.FreshBridge.0.OddGreedy.Forced.Certificate.C7' does not depend on any axioms
+'_private.FreshBridge.0.OddGreedy.Forced.Certificate.C8' does not depend on any axioms
+'_private.FreshBridge.0.OddGreedy.Forced.Certificate.C9' does not depend on any axioms
+'_private.FreshBridge.0.OddGreedy.Forced.Certificate.C10' does not depend on any axioms
+'_private.FreshBridge.0.OddGreedy.Forced.Certificate.C11' does not depend on any axioms
+'_private.FreshBridge.0.OddGreedy.Forced.Certificate.C12' does not depend on any axioms
+'_private.FreshBridge.0.OddGreedy.Forced.Certificate.C13' does not depend on any axioms
+'_private.FreshBridge.0.OddGreedy.Forced.Certificate.C14' does not depend on any axioms
+'_private.FreshBridge.0.OddGreedy.Forced.Certificate.C15' does not depend on any axioms
+'_private.FreshBridge.0.OddGreedy.Forced.Certificate.C16' does not depend on any axioms
+'OddGreedy.Forced.Run.hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Forced.Run.rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Forced.word_rule' depends on axioms: [propext, Quot.sound]
+'OddGreedy.Forced.pair_exists' depends on axioms: [propext, Quot.sound]
+'OddGreedy.Forced.Run.rigid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Forced.live_of_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Forced.Alive.pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Forced.rem_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Forced.Alive.sub_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Forced.Alive.next' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Forced.Alive.positive_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Forced.positive_num' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Forced.as_fraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Forced.reduced_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Forced.Fresh.least' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Forced.Alive.two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Forced.Alive.move' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Forced.Clear.next' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Forced.Alive.clear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Forced.shift_clear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Forced.Early.fresh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Forced.Early.more' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Forced.ready' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Forced.ready_inf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Forced.tail_info' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Forced.two_inf' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS FreshBridge 54 named proofs
+
+Checking AuditR2 with axiom reports on 40 named proofs
+8bb5c5cfcca7c49056d16ca079110768825e18302493bc0cc9999a3bd3fd55fe AuditR2.lean (with additional #print axioms)
+$ flock /tmp/math-sprint-lean-build.lock lake env lean --root=<workspace>/.lean/rebuild -o <workspace>/.lean/rebuild/AuditR2.olean <workspace>/.lean/rebuild/AuditR2.lean
+'OddAudit.upstream' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddAudit.Trace.periodic_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddAudit.Trace.even_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddAudit.Trace.period_mod_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddAudit.Trace.rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddAudit.Trace.two_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddAudit.Trace.two_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddAudit.Trace.two_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddAudit.Trace.two_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddAudit.Trace.apos' depends on axioms: [propext, Quot.sound]
+'OddAudit.Trace.gpos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddAudit.Trace.dlarge' depends on axioms: [propext, Quot.sound]
+'OddAudit.Trace.cpos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddAudit.Trace.tpos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddAudit.Trace.tlt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddAudit.Trace.teq' depends on axioms: [propext]
+'OddAudit.Trace.weq' depends on axioms: [propext]
+'OddAudit.Trace.gap_actual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddAudit.Trace.gap_T' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddAudit.Trace.gap_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddAudit.Trace.gap_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddAudit.Trace.gap_den' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddAudit.Trace.gap_equal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddAudit.Trace.odd_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddAudit.Trace.odd_W' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddAudit.Trace.parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddAudit.Trace.twoStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddAudit.Trace.odd_mod_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddAudit.Trace.odd_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddAudit.Trace.parity_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddAudit.Trace.gap_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.AuditR2.0.OddAudit.drift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.AuditR2.0.OddAudit.range_affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddAudit.Trace.rec_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddAudit.Trace.coefficients' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddAudit.Trace.W_dvd' depends on axioms: [propext]
+'OddAudit.Trace.no_arithmetic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddAudit.Trace.period_mult' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddAudit.Trace.two_mult' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddAudit.Trace.two_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS AuditR2 40 named proofs
+
+Checking AuditLocalR2 with axiom reports on 18 named proofs
+7b3651a71ffa61628f4f73c2b6a78e762e5269d656ad592def2fd450e07bab3a AuditLocalR2.lean (with additional #print axioms)
+$ flock /tmp/math-sprint-lean-build.lock lake env lean --root=<workspace>/.lean/rebuild -o <workspace>/.lean/rebuild/AuditLocalR2.olean <workspace>/.lean/rebuild/AuditLocalR2.lean
+'OddAudit.Trace.two_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddAudit.Trace.phase_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddAudit.Trace.phase_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddAudit.Trace.no_periodic_residues' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddAudit.Trace.no_sampled_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddAudit.Trace.no_finite_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddAudit.Trace.no_integer_polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddAudit.Trace.shift_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddAudit.Trace.two_full_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddAudit.Trace.two_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddAudit.Trace.secant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddAudit.Trace.before_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddAudit.Trace.after_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddAudit.Trace.before_divides' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddAudit.Trace.two_rise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddAudit.Trace.two_distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddAudit.Trace.divisor_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddAudit.Trace.forward_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS AuditLocalR2 18 named proofs
+
+Checking MobiusR2 with axiom reports on 20 named proofs
+e7dd4facc755c33c8cfe654a129fba52152b4ecf04313edc9cbe41b5b71eba6d MobiusR2.lean (with additional #print axioms)
+$ flock /tmp/math-sprint-lean-build.lock lake env lean --root=<workspace>/.lean/rebuild -o <workspace>/.lean/rebuild/MobiusR2.olean <workspace>/.lean/rebuild/MobiusR2.lean
+'OddProjective.integral_coeffs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddProjective.gap_coeffs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddProjective.reciprocal_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.MobiusR2.0.OddProjective.cyclic_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddProjective.projective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.MobiusR2.0.OddProjective.int_of_powers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.MobiusR2.0.OddProjective.int_of_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.MobiusR2.0.OddProjective.adjacent_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.MobiusR2.0.OddProjective.delta_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.MobiusR2.0.OddProjective.four_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.MobiusR2.0.OddProjective.reduce_period' depends on axioms: [propext, Quot.sound]
+'_private.MobiusR2.0.OddProjective.period_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.MobiusR2.0.OddProjective.period_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.MobiusR2.0.OddProjective.cyclic_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.MobiusR2.0.OddProjective.diff_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.MobiusR2.0.OddProjective.Rule.delta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.MobiusR2.0.OddProjective.Rule.repeats' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.MobiusR2.0.OddProjective.Rule.cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.MobiusR2.0.OddProjective.denom_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.MobiusR2.0.OddProjective.bounded_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS MobiusR2 20 named proofs
+
+Checking UpstreamR2 with axiom reports on 3 named proofs
+796f0aabe3864d8a8fba8b670b4415d6ee31ec57521d7d8a67c20c5bc17f138e UpstreamR2.lean (with additional #print axioms)
+$ flock /tmp/math-sprint-lean-build.lock lake env lean --root=<workspace>/.lean/rebuild -o <workspace>/.lean/rebuild/UpstreamR2.olean <workspace>/.lean/rebuild/UpstreamR2.lean
+'OddProjective.label_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddProjective.law_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddProjective.termination_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS UpstreamR2 3 named proofs
+
+Checking HeightR2 with axiom reports on 14 named proofs
+795bb900a12c23b34d96a845cd3fe4d0313a06994926cd1523cb76f94d96d974 HeightR2.lean (with additional #print axioms)
+$ flock /tmp/math-sprint-lean-build.lock lake env lean --root=<workspace>/.lean/rebuild -o <workspace>/.lean/rebuild/HeightR2.olean <workspace>/.lean/rebuild/HeightR2.lean
+'OddBlock.den_perturb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddBlock.same_den_between' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddBlock.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddTrunc.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddTrunc.prefix_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddTrunc.large_label' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddTrunc.cofactor_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.HeightR2.0.OddTrunc.power_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddTrunc.cap_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddTrunc.cap_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.HeightR2.0.OddTrunc.cap_on' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.HeightR2.0.OddTrunc.full_on' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.HeightR2.0.OddTrunc.local_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.HeightR2.0.OddTrunc.min_prod' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS HeightR2 14 named proofs
+
+Checking BudgetR2 with axiom reports on 10 named proofs
+c2ad137b5fb9284ea064094bef6fe136ee16c7893086cecefbf106d693a41c5d BudgetR2.lean (with additional #print axioms)
+$ flock /tmp/math-sprint-lean-build.lock lake env lean --root=<workspace>/.lean/rebuild -o <workspace>/.lean/rebuild/BudgetR2.olean <workspace>/.lean/rebuild/BudgetR2.lean
+'OddBudget.weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddBudget.support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddBudget.cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddBudget.terminate_of_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddBudget.terminate_of_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddBudget.terminate_of_two_primes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.BudgetR2.0.OddBudget.lcm_step' depends on axioms: [propext, Quot.sound]
+'_private.BudgetR2.0.OddBudget.cost_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddBudget.cap_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.BudgetR2.0.OddBudget.power_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS BudgetR2 10 named proofs
+
+Checking Support with axiom reports on 43 named proofs
+1e2d46fe6d48a609ac5435facf46564b4b674ba7fdefec0c6a756b77002c3b66 Support.lean (with additional #print axioms)
+$ flock /tmp/math-sprint-lean-build.lock lake env lean --root=<workspace>/.lean/rebuild -o <workspace>/.lean/rebuild/Support.olean <workspace>/.lean/rebuild/Support.lean
+'OMA.Shadows.odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Shadows.squares' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Shadows.odd_shadow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Support.rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Support.reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Shadows.onward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Shadows.Supply.erase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Shadows.Supply.chosen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Shadows.force' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Shadows.coprime_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Shadows.combine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Shadows.Shift.prepend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Shadows.large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Shadows.tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Shadows.coord_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Shadows.Match.lower' depends on axioms: [propext]
+'OMA.Shadows.Shift.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Shadows.Shift.match' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Shadows.R.pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Shadows.same_digit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Shadows.prescribed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Shadows.odd_rem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Shadows.numerator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Shadows.Available.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Shadows.one_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Shadows.rem_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Shadows.EndAt.eventual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Support.pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Support.mem_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Support.at_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Support.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Support.charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Support.factorial_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Support.schedule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Support.advance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Support.reset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Support.factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Support.tall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Support.history' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Support.pay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Support.freeze' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Support.twice_le' depends on axioms: [propext, Quot.sound]
+'OMA.Support.sparse_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Support 43 named proofs
+
+Checking Source with axiom reports on 19 named proofs
+5e5a4506b81ad77ddd14d51664ac5ac6a22633a8a5925a91361d526142ff662c Source.lean (with additional #print axioms)
+$ flock /tmp/math-sprint-lean-build.lock lake env lean --root=<workspace>/.lean/rebuild -o <workspace>/.lean/rebuild/Source.olean <workspace>/.lean/rebuild/Source.lean
+'OddGreedy.Source.Prefix.balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Source.Prefix.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Source.Prefix.envelope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Source.Prefix.persist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Source.Prefix.sole_of_large_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Source.Sole.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Source.Sole.initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Source.Prefix.unique_source' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Source.Prefix.moving_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Source.Prefix.source_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Source.Prefix.take' does not depend on any axioms
+'OddGreedy.Source.Prefix.cost_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Source.Prefix.cost_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Source.Prefix.max_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Source.Prefix.preserve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Source.part_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Source.part_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Source.part_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Source.part_lt_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Source 19 named proofs
+
+Checking SourceGrowth with axiom reports on 14 named proofs
+dcbb1ca4b58bfd7b7f50b2e569605f52e5d0290138aa0556e7cd0bc11db4faca SourceGrowth.lean (with additional #print axioms)
+$ flock /tmp/math-sprint-lean-build.lock lake env lean --root=<workspace>/.lean/rebuild -o <workspace>/.lean/rebuild/SourceGrowth.olean <workspace>/.lean/rebuild/SourceGrowth.lean
+'OddGreedy.Source.Prefix.label_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Source.Prefix.one_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Source.Prefix.tower_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Source.Prefix.iterated_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Source.smoothness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Source.Prefix.label_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Source.Prefix.above_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Source.Prefix.block_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Source.card_large_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Source.tower_ge' depends on axioms: [propext]
+'OddGreedy.Source.tower_exists' depends on axioms: [propext]
+'OddGreedy.Source.square_le_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Source.block_fit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Source.Prefix.smooth_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS SourceGrowth 14 named proofs
+
+Checking Aggregate with axiom reports on 10 named proofs
+bc9ab6031e541cd091d17c44da8f7316390b46e759bb87e123c7b858ac029b25 Aggregate.lean (with additional #print axioms)
+$ flock /tmp/math-sprint-lean-build.lock lake env lean --root=<workspace>/.lean/rebuild -o <workspace>/.lean/rebuild/Aggregate.olean <workspace>/.lean/rebuild/Aggregate.lean
+'OddGreedy.Source.Prefix.aggregate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Source.Prefix.aggregate_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Source.Prefix.cancel_sq' depends on axioms: [propext, Quot.sound]
+'OddGreedy.Source.Prefix.whole_label' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Source.Prefix.multiplicity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Source.Prefix.charge_hits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Source.Prefix.isolated_labels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Source.part_dvd_of_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Source.Prefix.val_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Source.Prefix.choose_source' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Aggregate 10 named proofs
+
+Checking SourceSquares with axiom reports on 22 named proofs
+1f5d7692327a2b09bb238406a4f02904f96e957622fdb61f86d7699f10900593 SourceSquares.lean (with additional #print axioms)
+$ flock /tmp/math-sprint-lean-build.lock lake env lean --root=<workspace>/.lean/rebuild -o <workspace>/.lean/rebuild/SourceSquares.olean <workspace>/.lean/rebuild/SourceSquares.lean
+'OddGreedy.Source.pair_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Source.Prefix.free_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Source.cubic_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Source.mixed_pair_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Source.Prefix.free_triple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Source.Prefix.late_triple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Source.Prefix.odd_late_triple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Source.square_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Source.Prefix.small_discriminant' depends on axioms: [propext, Quot.sound]
+'OddGreedy.Source.Prefix.K_eq' depends on axioms: [propext]
+'OddGreedy.Source.Prefix.H_eq' depends on axioms: [propext]
+'OddGreedy.Source.signed_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Source.cancel_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Source.Prefix.nextK' depends on axioms: [propext]
+'OddGreedy.Source.fits_of_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.SourceSquares.0.OddGreedy.Source.exp_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.SourceSquares.0.OddGreedy.Source.Prefix.input_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'_private.SourceSquares.0.OddGreedy.Source.Prefix.local_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'_private.SourceSquares.0.OddGreedy.Source.Prefix.shift_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'_private.SourceSquares.0.OddGreedy.Source.Prefix.rad_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.SourceSquares.0.OddGreedy.Source.threshold_bound' depends on axioms: [propext, Quot.sound]
+'OddGreedy.Source.Prefix.at_least_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS SourceSquares 22 named proofs
+
+Checking Crossing with axiom reports on 22 named proofs
+5a6689fa7091222452639ebbb681c09c87feb710dc72f012ae85a604981516be Crossing.lean (with additional #print axioms)
+$ flock /tmp/math-sprint-lean-build.lock lake env lean --root=<workspace>/.lean/rebuild -o <workspace>/.lean/rebuild/Crossing.olean <workspace>/.lean/rebuild/Crossing.lean
+'OddGreedy.Crossing.negative_symbol' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Crossing.log_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Crossing.forbidden_turn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Crossing.Trace.ascending' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Crossing.Trace.positive_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Crossing.Climb.constant_run' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Crossing.Trace.constant_run' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Crossing.Trace.prime_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Crossing.Trace.power_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Crossing.log_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Crossing.divides_lcm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Crossing.pair_equation' depends on axioms: [propext, Quot.sound]
+'OddGreedy.Crossing.rise_back' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Crossing.Trace.rich' depends on axioms: [propext, Quot.sound]
+'_private.Crossing.0.OddGreedy.Crossing.modThree' depends on axioms: [propext]
+'_private.Crossing.0.OddGreedy.Crossing.force3' depends on axioms: [propext, Quot.sound]
+'_private.Crossing.0.OddGreedy.Crossing.even_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Crossing.Trace.climb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Crossing.Climb.pair' depends on axioms: [propext, Quot.sound]
+'OddGreedy.Crossing.Climb.persist' depends on axioms: [propext, Quot.sound]
+'OddGreedy.Crossing.Climb.late' depends on axioms: [propext, Quot.sound]
+'OddGreedy.Crossing.hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Crossing 22 named proofs
+
+Checking R2Gain with axiom reports on 11 named proofs
+d10b266466cd5d7a6da751e19e155e2f41c53ecec425d738f7d780abd5aa15ea R2Gain.lean (with additional #print axioms)
+$ flock /tmp/math-sprint-lean-build.lock lake env lean --root=<workspace>/.lean/rebuild -o <workspace>/.lean/rebuild/R2Gain.olean <workspace>/.lean/rebuild/R2Gain.lean
+'OddGreedy.Crossing.short_target' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Crossing.short_forbidden' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Crossing.Trace.short_ascent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Crossing.Climb.threes' depends on axioms: [propext, Quot.sound]
+'OddGreedy.Crossing.Trace.no_aligned' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Crossing.Trace.short_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Crossing.Trace.short_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Crossing.log_shortGain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Crossing.shortPeriod_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Crossing.Trace.consecutive' depends on axioms: [propext, Quot.sound]
+'OddGreedy.Crossing.short_back' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS R2Gain 11 named proofs
+
+Checking R2Budget with axiom reports on 13 named proofs
+425a935dc324e65b69c0d664a3410611c9889a00997ca6aeae432175f9f8d986 R2Budget.lean (with additional #print axioms)
+$ flock /tmp/math-sprint-lean-build.lock lake env lean --root=<workspace>/.lean/rebuild -o <workspace>/.lean/rebuild/R2Budget.olean <workspace>/.lean/rebuild/R2Budget.lean
+'OddGreedy.Budget.loss_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Budget.shifted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Budget.Orbit.hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Budget.Orbit.loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Budget.Orbit.reduce' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Budget.Orbit.product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Budget.Large.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Budget.Active.mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Budget.Active.pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Budget.SmallGap.finish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Budget.single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Budget.charged' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Budget.Orbit.peel' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS R2Budget 13 named proofs
+
+Checking UpstreamSource with axiom reports on 7 named proofs
+09e59dd31bb9bafc9132372331f2192bcf26cadadf846e879d73db5c1d236f38 UpstreamSource.lean (with additional #print axioms)
+$ flock /tmp/math-sprint-lean-build.lock lake env lean --root=<workspace>/.lean/rebuild -o <workspace>/.lean/rebuild/UpstreamSource.olean <workspace>/.lean/rebuild/UpstreamSource.lean
+∀ {x : ℚ}, x ∈ Set.Ioo 0 1 → Odd x.den → greedyUnitFractionRem {n | Odd n} x =ᶠ[atTop] 0 : Prop
+'OddGreedy.Source.prefixes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Source.Prefix.exceptions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Source.upstream_restrictions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Source.upstream_power_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.UpstreamSource.0.OddGreedy.Source.odd_ge_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.UpstreamSource.0.OddGreedy.Source.ratio_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.UpstreamSource.0.OddGreedy.Source.density_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS UpstreamSource 7 named proofs
+
+Checking Rotation with axiom reports on 23 named proofs
+26ae6c824ffb73a513e4c9215f63225297e343237f0fc4d0d55ebfdf80448860 Rotation.lean (with additional #print axioms)
+$ flock /tmp/math-sprint-lean-build.lock lake env lean --root=<workspace>/.lean/rebuild -o <workspace>/.lean/rebuild/Rotation.olean <workspace>/.lean/rebuild/Rotation.lean
+'OddGreedy.Source.Prefix.marked_outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Source.Prefix.marked_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Source.Prefix.cap_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Source.Prefix.drift_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Source.Prefix.weyl_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Source.phase_ne_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Source.saturation_weyl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Source.Prefix.variation_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Source.upstream_rotation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Source.Prefix.rounded_hits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Source.round_prime_logs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Source.Prefix.local_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Source.slack_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Source.Prefix.drift_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Source.total_slack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Source.Prefix.slack_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Source.phase_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Source.phase_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Source.phase_integer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Source.phase_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Source.phase_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.Rotation.0.OddGreedy.Source.primes_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.Rotation.0.OddGreedy.Source.cost_drop' depends on axioms: [propext, Quot.sound]
+PASS Rotation 23 named proofs
+
+Checking R3Pair with axiom reports on 5 named proofs
+4c4176488d008d9ae713e48adc938dac2bbbafb1b870f404d8fcef5d0289778b R3Pair.lean (with additional #print axioms)
+$ flock /tmp/math-sprint-lean-build.lock lake env lean --root=<workspace>/.lean/rebuild -o <workspace>/.lean/rebuild/R3Pair.olean <workspace>/.lean/rebuild/R3Pair.lean
+'OddGreedy.R3.pair_of_steps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.R3.Pair.pure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.R3.Pair.equal_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.R3.Pair.even_middle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.R3Pair.0.OddGreedy.R3.no_cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS R3Pair 5 named proofs
+
+Checking R3Reciprocity with axiom reports on 7 named proofs
+414c253930907c7ca7f1532cb84c4f1e981168676a931cfa6c7146f28e6222d5 R3Reciprocity.lean (with additional #print axioms)
+$ flock /tmp/math-sprint-lean-build.lock lake env lean --root=<workspace>/.lean/rebuild -o <workspace>/.lean/rebuild/R3Reciprocity.olean <workspace>/.lean/rebuild/R3Reciprocity.lean
+'OddGreedy.R3.opposite_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.R3.no_mutual_squares' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.R3.square_at_center' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.R3.seven_of_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.R3.Pair.no_mutual_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.R3Reciprocity.0.OddGreedy.R3.symbol_of_squares' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.R3Reciprocity.0.OddGreedy.R3.odd_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS R3Reciprocity 7 named proofs
+
+Checking R3Window with axiom reports on 18 named proofs
+a6c3f783f8b232a9e11ffc1298bb1bf77c92b3795fc4892a09a8ddc91ae10dd0 R3Window.lean (with additional #print axioms)
+$ flock /tmp/math-sprint-lean-build.lock lake env lean --root=<workspace>/.lean/rebuild -o <workspace>/.lean/rebuild/R3Window.olean <workspace>/.lean/rebuild/R3Window.lean
+'OddGreedy.R3.terminate_of_windows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.R3.terminate_of_three_primes_per_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.R3Window.0.OddGreedy.R3.dyadic_of_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.R3Window.0.OddGreedy.R3.flanks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.R3Window.0.OddGreedy.R3.double_gap' depends on axioms: [propext, Quot.sound]
+'_private.R3Window.0.OddGreedy.R3.separates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.R3Window.0.OddGreedy.R3.quad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.R3.tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.R3.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.R3Window.0.OddGreedy.R3.dyadic_le_eight' depends on axioms: [propext, Quot.sound]
+'OddGreedy.R3.small_next' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.R3.center' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.R3Window.0.OddGreedy.R3.lock_center' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.R3Window.0.OddGreedy.R3.Orbit.afterOdd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.R3Window.0.OddGreedy.R3.Orbit.afterEven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.R3Window.0.OddGreedy.R3.Orbit.below' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.R3Window.0.OddGreedy.R3.Orbit.small_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.R3Window.0.OddGreedy.R3.Orbit.small_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS R3Window 18 named proofs
+PASS 20 dependency modules and 0 new modules with 373 named theorem/lemma reports.
+Only standard axioms. 2026-12-19T11:28:55.928273+00:00
+
+Second phase. Reuse checked dependencies by input and object digest, add IntersectionCritical and the local files.
+Odd greedy synthesis 2026-12-19T11:28:57.272368+00:00
+$FORMAL_CONJECTURES_DIR 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+4533688d6305f09fc60e33202f610d5ccc38b1cfcab7e52619b4f3bd43cae18a FormalConjectures/ErdosProblems/282.lean
+<workspace>/refs/main-odd/repo-latest e18ab15ef6c7294182db75e429f4eb4dc1375c1f
+ef57e24eeb61bf4082cba9b29fb2137a0aee07530c25eb9972fa659021e996c8 lean/forced_word.lean
+The upstream open theorem is inspected only for its type.
+Existing build configuration differences
+ M lakefile.toml
+$ flock /tmp/math-sprint-lean-build.lock lake env lean --version
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Original input SHA256 digests
+ef57e24eeb61bf4082cba9b29fb2137a0aee07530c25eb9972fa659021e996c8 refs/main-odd/repo-latest/lean/forced_word.lean
+c9a0a7c4337e2d04666e398fc85544e3381b361be7d8b21766c93a3768ad7690 refs/lab-A/proofs/AuditR2.lean
+AuditR2 imports FreshBridge and retains the complete OddAudit namespace.
+8b6be7a2ac5596de2dee740ef86ae5415098bf995bd9516f32cce862b07b07fc refs/lab-A/proofs/AuditLocalR2.lean
+8dcec745504d418344606c7d02e0c19f86bd5a720ca7c4beaec217eba4e336cb refs/lab-A/proofs/MobiusR2.lean
+a4fa845129193188b051b64dfd8e84e77e6d6f4fdae93e2f5e4a63472cda098e refs/lab-A/proofs/UpstreamR2.lean
+75c16e04cb392714bb714e9ba16bab0c8a6acb6c90df83db4d18ba401cd94a74 refs/lab-A/proofs/HeightR2.lean
+f04b372d89aadacb3c0e3d5c7d85056c4591a6a9b67b903d107645cf09e296d5 refs/lab-A/proofs/BudgetR2.lean
+24b981dc1550dd57c103ddb8b96e3a07b3fbdb132183a0908c2009d6374155cf refs/lab-D/proofs/Shadows.lean
+2dc09d1edc73838161cd1aebbe29e7077224a55a4acefcf88d70cd246aba16fb refs/lab-D/r2/Support.lean
+Support is the byte concatenation of Shadows and Support, as in lab-D.
+8e9ec8594893e1f9c11aac47b37cbf2852417b914526e25f0dbb2161fcb6fc05 refs/main-odd/proofs/Source.lean
+ffbf27e6e32b4c3d4c22af2a92d86d9dcacab7cbbf70991cecaf6ef77f42055d refs/main-odd/proofs/SourceGrowth.lean
+0b0dd988fb8a2d2dbcdbdbfe221ebf6f2b3cbd5dc67248052133acbeb7c8ae8f refs/main-odd/proofs/Aggregate.lean
+869d7fcf6d04233ad10bcd872c84e5301697b24dfff47c51495dc40be8998b26 refs/main-odd/proofs/SourceSquares.lean
+c77307f99bdd387231ba9ba9f5a9682b9e893fc0467d5cbf95a8087bf9a5efd5 refs/main-odd/proofs/Crossing.lean
+ffa9bd49cd3b9a43a2544c951e102ab74b88c6df8a70f333989c2274089aef22 refs/main-odd/proofs/R2Gain.lean
+b680597ee856d03f9d8ad84ffb769e3662ad300408303ac16020ea5f0d5c20a4 refs/main-odd/proofs/R2Budget.lean
+3093f5be55b7f4ae8d71581115abd540cb35246282c6f553721076b1a2bcd116 refs/main-odd/proofs/UpstreamSource.lean
+f3cfe2b29c5be62fbb1283684fb1cc7c03c3393780cba9dad7189be7e10ce6ea refs/main-odd/proofs/Rotation.lean
+befbe8fd47099b5b146a7fb9e7cea0ac983ed6c4550d91895d3a2dd03bec31a8 refs/main-odd/proofs/R3Pair.lean
+4f30b8ec92692345c8524c864ff56223cebc895713b379d7559fba808ee44946 refs/main-odd/proofs/R3Reciprocity.lean
+29d323fbc57497215b2d92850290c82550c6d68d7d36bd0e0ca69f1fdff12266 refs/main-odd/proofs/R3Window.lean
+ae09a3ab9e38c07982d2dd4d5b294cd20d32936e3d038846d065b3c55af17bee refs/main-odd/proofs/IntersectionCritical.lean
+R3Window exposes center, small_next, small and tight. All proof terms are unchanged.
+0685e6e0562f1096be6b0d1af652eb780f21a751d90e6bdb866db8f6474fa398 proofs/IntersectionBranch.lean
+a4175c1964541abd75aa9bd995fa8dfc83b356077792977f2bdfbe5284bb1901 proofs/IntersectionDecode.lean
+c9b040820935ef9b078df2ac76ef7e71658bd3207346c42713723694e88c8d09 proofs/IntersectionNew.lean
+95f8ee8da934fff6ee0c8275011a4694c07f8cbcfdb8c80a6737657d712622d0 proofs/IntersectionUpstream.lean
+537b8a1af8e1cc4190c0fbbb93c1d877fad27a0400da41ee1d0de6bd807ed99d proofs/LabelReturns.lean
+298566a2fb03cabb82711616f538e2abd0bce06e0c9c827fd6390a77c3d967aa proofs/Pincer.lean
+666a5cfc2041af669b650f390a73f83543579c9c46bc81d5066a561b5b5c7453 proofs/PincerHybrid.lean
+6180e4f30d544cbd78839765f6faa32c55d727773728f6c0606ee1f2b07977c7 proofs/PincerPowers.lean
+d804ca976591244d2b1078cc1ee946e6c393c7ab3ecef97d19548d5c82dd0f0d proofs/PincerWindow.lean
+1877b973e69687daf09a31b4363459365fa9290b407c0723ac78fbe502ba9e23 proofs/Potential.lean
+ddd8a7b351547b908cd3cb174f2bf54abc40939359539dc6a6764bec3ae0d3b3 proofs/Pressure.lean
+904c8e8488d696cd5ff693d1991323016d332aa0730ed5093eca81f6672457f9 proofs/PressureCore.lean
+b1cfa709c74932815c385dd673e23998b807632349f1fbe48d4e454a7a5a86f9 proofs/PressureReturns.lean
+6560151fa950d7f38eda5108f61597bf2d4183b1117f02c9a47276a241a1cf2b proofs/ReciprocalDensity.lean
+7a7313d51e01d9cd688511e60d80cf53cd043c3b0105c6e060ba977fda2ecd14 proofs/Rounded.lean
+786c5f4042ccef6c37297a1f38f7d70cb73506b3e84b1b92fdd20f199c2224e1 proofs/Synthesis.lean
+Reusing verified input and object from this run FreshBridge ['ef57e24eeb61bf4082cba9b29fb2137a0aee07530c25eb9972fa659021e996c8', '37b6b25b86e2d1f384ab98d60e5cada2c4cf8d6fc972c91354262b9b130211a2', 54]
+Reusing verified input and object from this run AuditR2 ['48f4038b8097a02a5ad86d6755380732cab9dbde5c055452e457eb39e98571e0', '06666534ea7d8a6683d4dc20ad4bc5cb77501e95506929fe69217b9ecd0bc07f', 40]
+Reusing verified input and object from this run AuditLocalR2 ['8b6be7a2ac5596de2dee740ef86ae5415098bf995bd9516f32cce862b07b07fc', 'cdec4cf6c718715231607dadd0fafab25a86fc2fb1e8b777da1a0b5ee9c53771', 18]
+Reusing verified input and object from this run MobiusR2 ['8dcec745504d418344606c7d02e0c19f86bd5a720ca7c4beaec217eba4e336cb', 'b88f6f9ff35d9f98abbf0f3c1a580696589bdd73ec710bbaf759fea835cfc64c', 20]
+Reusing verified input and object from this run UpstreamR2 ['a4fa845129193188b051b64dfd8e84e77e6d6f4fdae93e2f5e4a63472cda098e', '0c88f44d1dc3c229609c28b7513b901d4244b1fbe397190da4788f0e92e70330', 3]
+Reusing verified input and object from this run HeightR2 ['75c16e04cb392714bb714e9ba16bab0c8a6acb6c90df83db4d18ba401cd94a74', '090f1ea6b6340a902a4c8621d9b1240b7834229e7195291d007c6e5499ca8887', 14]
+Reusing verified input and object from this run BudgetR2 ['f04b372d89aadacb3c0e3d5c7d85056c4591a6a9b67b903d107645cf09e296d5', '52923d1f011e9f516f3fc20566b6424a2357dd66a4077def3dc1604b6c0cd0f1', 10]
+Reusing verified input and object from this run Support ['734ed94764f99d1bcd4f6b9a9fcb55090c91531ad50524ae112193984165e03f', '628a6d088537d0336fb1d0a222e589e389a0acb5ee6bf8cbcceaa5e64715959a', 43]
+Reusing verified input and object from this run Source ['8e9ec8594893e1f9c11aac47b37cbf2852417b914526e25f0dbb2161fcb6fc05', '747a6d980763f39296a86b75d4b25fb2ba7ce95870b9461ec722d196577e22d5', 19]
+Reusing verified input and object from this run SourceGrowth ['ffbf27e6e32b4c3d4c22af2a92d86d9dcacab7cbbf70991cecaf6ef77f42055d', 'd59634d132b0c4249388346001bc0ea14df930fa7c84fa687456cad0c0262847', 14]
+Reusing verified input and object from this run Aggregate ['0b0dd988fb8a2d2dbcdbdbfe221ebf6f2b3cbd5dc67248052133acbeb7c8ae8f', '65c421854a188cff1ee5f2e944b58aea240caf0d42317e0a64113b572c62fe9b', 10]
+Reusing verified input and object from this run SourceSquares ['869d7fcf6d04233ad10bcd872c84e5301697b24dfff47c51495dc40be8998b26', '376fb3ddca5390a9902740a00abe02db535196d28da9994d8be94572ae846efa', 22]
+Reusing verified input and object from this run Crossing ['c77307f99bdd387231ba9ba9f5a9682b9e893fc0467d5cbf95a8087bf9a5efd5', '6576d531e0effb2fafec31e87005f5a46f013b79585d71edcdf2275da0d3fd4b', 22]
+Reusing verified input and object from this run R2Gain ['ffa9bd49cd3b9a43a2544c951e102ab74b88c6df8a70f333989c2274089aef22', 'e0b64c686af1e0bcf540bf9e8e7e7a4d598f1609856c94b4677125718bb4bc8d', 11]
+Reusing verified input and object from this run R2Budget ['b680597ee856d03f9d8ad84ffb769e3662ad300408303ac16020ea5f0d5c20a4', '0238cc7c0d2f8823fbb8e7ba211327ccf424c06e4d2403e17d81225718f5e730', 13]
+Reusing verified input and object from this run UpstreamSource ['3093f5be55b7f4ae8d71581115abd540cb35246282c6f553721076b1a2bcd116', 'e7efe7221ac610bac23ffda00f785d16bcd75c7b5c0ed71406c4f8499ab0b30e', 7]
+Reusing verified input and object from this run Rotation ['f3cfe2b29c5be62fbb1283684fb1cc7c03c3393780cba9dad7189be7e10ce6ea', '8137957fc24859a80f424e6640816c376f83b7dfaf4048fb2e97e69a4235e06f', 23]
+Reusing verified input and object from this run R3Pair ['befbe8fd47099b5b146a7fb9e7cea0ac983ed6c4550d91895d3a2dd03bec31a8', '24c8efdfac5a1280397519a1e54968d60eeec6ae90b8faa29515896ee89f176d', 5]
+Reusing verified input and object from this run R3Reciprocity ['4f30b8ec92692345c8524c864ff56223cebc895713b379d7559fba808ee44946', 'ef6f519c56acce906e94c65a1b92347837313de26b718ed32681a614a16725d5', 7]
+Reusing verified input and object from this run R3Window ['0708a79dcab0e1a41774491aff066a18ecdc9a57c29623e704fe91cc8a92502e', 'a9ac24a62aaaac26d467beaaffb7f29a51064384b5dfc885bc8be3742879c28f', 18]
+
+Checking IntersectionCritical with axiom reports on 9 named proofs
+430af99b9769f8dea5b670fcf2997455315985e2ab58491a862eac063293c0cf IntersectionCritical.lean (with additional #print axioms)
+$ flock /tmp/math-sprint-lean-build.lock lake env lean --root=<workspace>/.lean/rebuild -o <workspace>/.lean/rebuild/IntersectionCritical.olean <workspace>/.lean/rebuild/IntersectionCritical.lean
+'OddGreedy.Critical.critical_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Critical.run_separates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Critical.distinct_critical_images' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Critical.Edge.qpos' does not depend on any axioms
+'OddGreedy.Critical.critical_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Critical.critical_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Critical.step_negative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Critical.step_nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Critical.outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS IntersectionCritical 9 named proofs
+
+Checking IntersectionBranch with axiom reports on 8 named proofs
+5c47b1b232c494a2b40f900a0be782577a355b5921678f54a1e9b365f0530f2a IntersectionBranch.lean (with additional #print axioms)
+$ flock /tmp/math-sprint-lean-build.lock lake env lean --root=<workspace>/.lean/rebuild -o <workspace>/.lean/rebuild/IntersectionBranch.olean <workspace>/.lean/rebuild/IntersectionBranch.lean
+'OddGreedy.PowerTest.Branch.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.PowerTest.Branch.lift_run' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.PowerTest.Branch.onto_stage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.PowerTest.Branch.diff_stage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.PowerTest.Branch.diff_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.PowerTest.Branch.hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.PowerTest.Branch.length_images' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.PowerTest.Branch.transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS IntersectionBranch 8 named proofs
+
+Checking IntersectionNew with axiom reports on 17 named proofs
+93ac33f364c7d8d240e6fdf1f84d1ec5c36096279497dee562543b7ffbb173f6 IntersectionNew.lean (with additional #print axioms)
+$ flock /tmp/math-sprint-lean-build.lock lake env lean --root=<workspace>/.lean/rebuild -o <workspace>/.lean/rebuild/IntersectionNew.olean <workspace>/.lean/rebuild/IntersectionNew.lean
+'OddGreedy.PowerTest.hits_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.PowerTest.Hits.no_small_denominator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.PowerTest.cap_succ' depends on axioms: [propext]
+'OddGreedy.PowerTest.Word.bound' depends on axioms: [propext]
+'OddGreedy.PowerTest.Word.scale_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.PowerTest.wave_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.PowerTest.Word.squaring' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.PowerTest.Word.onto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.PowerTest.center_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.PowerTest.Word.center' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.PowerTest.Word.precision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.PowerTest.square_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.PowerTest.Chain.hits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.PowerTest.Hits.realized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.PowerTest.Hits.chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.PowerTest.force_center' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.PowerTest.center_next' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS IntersectionNew 17 named proofs
+
+Checking IntersectionUpstream with axiom reports on 16 named proofs
+bbbc795e67fba851b1e1956ae863e62011846ec49698d7f714e8aa9e1346a229 IntersectionUpstream.lean (with additional #print axioms)
+$ flock /tmp/math-sprint-lean-build.lock lake env lean --root=<workspace>/.lean/rebuild -o <workspace>/.lean/rebuild/IntersectionUpstream.olean <workspace>/.lean/rebuild/IntersectionUpstream.lean
+'OddGreedy.PowerTest.unrestricted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.PowerTest.sixteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.PowerTest.Chain.large' depends on axioms: [propext, Quot.sound]
+'OddGreedy.PowerTest.Chain.path' depends on axioms: [propext, Quot.sound]
+'OddGreedy.PowerTest.Path.label' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.PowerTest.Path.rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.PowerTest.Path.fast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.PowerTest.Path.enter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.PowerTest.Path.shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.PowerTest.path_of_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.PowerTest.Chain.state_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.PowerTest.Chain.actual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.PowerTest.Chain.initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.PowerTest.Chain.failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.PowerTest.word_ok' depends on axioms: [propext, Quot.sound]
+'OddGreedy.PowerTest.word_cap' does not depend on any axioms
+PASS IntersectionUpstream 16 named proofs
+
+Checking IntersectionDecode with axiom reports on 8 named proofs
+dcf9d0d81d2aeac11e23e03b1d7337d7b8903bc32d7e41db557165e3082446fb IntersectionDecode.lean (with additional #print axioms)
+$ flock /tmp/math-sprint-lean-build.lock lake env lean --root=<workspace>/.lean/rebuild -o <workspace>/.lean/rebuild/IntersectionDecode.olean <workspace>/.lean/rebuild/IntersectionDecode.lean
+'OddGreedy.PowerTest.Hits.decode_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.PowerTest.sixteen_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.PowerTest.unrestricted_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.PowerTest.Chain.two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.PowerTest.round_center' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.PowerTest.recover_symbol' depends on axioms: [propext, Quot.sound]
+'OddGreedy.PowerTest.test_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.PowerTest.Hits.search_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS IntersectionDecode 8 named proofs
+
+Checking Pincer with axiom reports on 14 named proofs
+faf3f268ba937a3ff2c413a78e8c301edccb0ca64030e5f6d1201c377d78d5ef Pincer.lean (with additional #print axioms)
+$ flock /tmp/math-sprint-lean-build.lock lake env lean --root=<workspace>/.lean/rebuild -o <workspace>/.lean/rebuild/Pincer.olean <workspace>/.lean/rebuild/Pincer.lean
+'OddGreedy.Source.Pincer.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Source.Pincer.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Source.Pincer.coprime_bonus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Source.Pincer.splits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Source.Pincer.actual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Source.Pincer.terminate_of_extra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Source.Pincer.terminate_of_splits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Source.Pincer.terminate_of_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Source.Pincer.keep_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Source.Pincer.keep_of_coprime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.Pincer.0.OddGreedy.Source.Pincer.at_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Source.Pincer.split_le_extra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Source.Pincer.log_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Source.Pincer.small_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Pincer 14 named proofs
+
+Checking PincerPowers with axiom reports on 8 named proofs
+103272cf45caa2b6b8095b1ba6738d681c8677667f822b7bf9bf9e4e6376d61c PincerPowers.lean (with additional #print axioms)
+$ flock /tmp/math-sprint-lean-build.lock lake env lean --root=<workspace>/.lean/rebuild -o <workspace>/.lean/rebuild/PincerPowers.olean <workspace>/.lean/rebuild/PincerPowers.lean
+'OddGreedy.Source.Pincer.impure_powers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Source.Pincer.mass_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Source.Pincer.sandwich' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Source.Pincer.upstream_sandwich' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Source.Pincer.mem_powers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Source.Pincer.bad_primes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.PincerPowers.0.OddGreedy.Source.Pincer.tall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.PincerPowers.0.OddGreedy.Source.Pincer.supported' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS PincerPowers 8 named proofs
+
+Checking PincerWindow with axiom reports on 22 named proofs
+4694e07ae1e163ced1d21b39e2b17d7e487712f3310138d40681a524244dc1d6 PincerWindow.lean (with additional #print axioms)
+$ flock /tmp/math-sprint-lean-build.lock lake env lean --root=<workspace>/.lean/rebuild -o <workspace>/.lean/rebuild/PincerWindow.olean <workspace>/.lean/rebuild/PincerWindow.lean
+'OddGreedy.Source.Pincer.Chain.ten' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Source.Pincer.Chain.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Source.Pincer.Chain.full_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Source.Pincer.Chain.fault_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Source.Pincer.terminate_of_few_faults' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.PincerWindow.0.OddGreedy.Source.Pincer.low_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.PincerWindow.0.OddGreedy.Source.Pincer.high_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.PincerWindow.0.OddGreedy.Source.Pincer.quad_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.PincerWindow.0.OddGreedy.Source.Pincer.rank_drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.PincerWindow.0.OddGreedy.Source.Pincer.levels_at_dyadic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'_private.PincerWindow.0.OddGreedy.Source.Pincer.regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.PincerWindow.0.OddGreedy.Source.Pincer.fixed_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Source.Pincer.Chain.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Source.Pincer.Chain.parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Source.Pincer.Chain.after' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Source.Pincer.Chain.shiftOdd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Source.Pincer.Chain.monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Source.Pincer.Chain.three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.PincerWindow.0.OddGreedy.Source.Pincer.Chain.hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Source.Pincer.Chain.up_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Source.Pincer.Chain.up_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Source.Pincer.chain_of_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS PincerWindow 22 named proofs
+
+Checking PincerHybrid with axiom reports on 7 named proofs
+4b9fe0dea8a2837205cef51cfd269437034caf0fc6941abeddb95b9221c1f429 PincerHybrid.lean (with additional #print axioms)
+$ flock /tmp/math-sprint-lean-build.lock lake env lean --root=<workspace>/.lean/rebuild -o <workspace>/.lean/rebuild/PincerHybrid.olean <workspace>/.lean/rebuild/PincerHybrid.lean
+'OddGreedy.Source.Pincer.Chain.covered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Source.Pincer.terminate_of_hybrid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Source.Pincer.terminate_of_large_windows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Source.Pincer.terminate_of_hybrid_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Source.Pincer.terminate_four_thirds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Source.Pincer.bonus_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.PincerHybrid.0.OddGreedy.Source.Pincer.margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS PincerHybrid 7 named proofs
+
+Checking Potential with axiom reports on 9 named proofs
+4f714ee2c7027a275d18de2de2df3b8969a4b63193dd1dff392bd461a2a303d1 Potential.lean (with additional #print axioms)
+$ flock /tmp/math-sprint-lean-build.lock lake env lean --root=<workspace>/.lean/rebuild -o <workspace>/.lean/rebuild/Potential.olean <workspace>/.lean/rebuild/Potential.lean
+'_private.Potential.0.OddSynthesis.checked' depends on axioms: [propext]
+'_private.Potential.0.OddSynthesis.small_case' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.Potential.0.OddSynthesis.large_case' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddSynthesis.cost_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddSynthesis.rebate_le' does not depend on any axioms
+'_private.Potential.0.OddSynthesis.at_index' depends on axioms: [propext, Quot.sound]
+'_private.Potential.0.OddSynthesis.Legal.bounds' depends on axioms: [propext, Quot.sound]
+'_private.Potential.0.OddSynthesis.high_rebate' depends on axioms: [propext, Quot.sound]
+'_private.Potential.0.OddSynthesis.exponential' depends on axioms: [propext, Quot.sound]
+PASS Potential 9 named proofs
+
+Checking PressureCore with axiom reports on 5 named proofs
+ebe3a17d0d77073134a6c3214890549e875a3eb0456390d4aac1a0549391dff5 PressureCore.lean (with additional #print axioms)
+$ flock /tmp/math-sprint-lean-build.lock lake env lean --root=<workspace>/.lean/rebuild -o <workspace>/.lean/rebuild/PressureCore.olean <workspace>/.lean/rebuild/PressureCore.lean
+'OddGreedy.Pressure.pack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Pressure.separate' depends on axioms: [propext, Quot.sound]
+'OddGreedy.Pressure.unique_size' depends on axioms: [propext, Quot.sound]
+'OddGreedy.Pressure.unique_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.PressureCore.0.OddGreedy.Pressure.chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS PressureCore 5 named proofs
+
+Checking Pressure with axiom reports on 10 named proofs
+a9fbc6afd93741c383ab8ae7d11625df90f435af04f7bd9aa3726be03c50dfef Pressure.lean (with additional #print axioms)
+$ flock /tmp/math-sprint-lean-build.lock lake env lean --root=<workspace>/.lean/rebuild -o <workspace>/.lean/rebuild/Pressure.olean <workspace>/.lean/rebuild/Pressure.lean
+'OddGreedy.Pressure.height' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Pressure.crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Pressure.pressure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Pressure.all_primes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Pressure.upstream_pressure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Pressure.four_thirds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.Pressure.0.OddGreedy.Pressure.pref' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.Pressure.0.OddGreedy.Pressure.lost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.Pressure.0.OddGreedy.Pressure.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.Pressure.0.OddGreedy.Pressure.either_charged' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Pressure 10 named proofs
+
+Checking PressureReturns with axiom reports on 8 named proofs
+5c7ff096577643234613033635cf44295796b8a6358430b3348fcf2988220e93 PressureReturns.lean (with additional #print axioms)
+$ flock /tmp/math-sprint-lean-build.lock lake env lean --root=<workspace>/.lean/rebuild -o <workspace>/.lean/rebuild/PressureReturns.olean <workspace>/.lean/rebuild/PressureReturns.lean
+'OddGreedy.Pressure.from_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Pressure.from_fast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Pressure.returns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Pressure.fast_returns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.PressureReturns.0.OddGreedy.Pressure.rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.PressureReturns.0.OddGreedy.Pressure.pow_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.PressureReturns.0.OddGreedy.Pressure.growth' depends on axioms: [propext, Quot.sound]
+'_private.PressureReturns.0.OddGreedy.Pressure.rate_lemma' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS PressureReturns 8 named proofs
+
+Checking Rounded with axiom reports on 15 named proofs
+72e2c72bf7a7371c2b2c995f60f34f02f0791e5ca0f9f7ff5d96aa9aa09381b4 Rounded.lean (with additional #print axioms)
+$ flock /tmp/math-sprint-lean-build.lock lake env lean --root=<workspace>/.lean/rebuild -o <workspace>/.lean/rebuild/Rounded.olean <workspace>/.lean/rebuild/Rounded.lean
+'OddSynthesis.prefixTrace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddSynthesis.legal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddSynthesis.step_div' depends on axioms: [propext, Quot.sound]
+'OddSynthesis.rounded_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddSynthesis.rounded_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddSynthesis.support_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddSynthesis.rounded_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddSynthesis.supply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddSynthesis.purity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddSynthesis.split_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddSynthesis.power_pressure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddSynthesis.terminate_of_power_pressure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddSynthesis.terminate_of_two_fifths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddSynthesis.upstream_rounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddSynthesis.excess_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Rounded 15 named proofs
+
+Checking ReciprocalDensity with axiom reports on 6 named proofs
+7fd20e535cc2f746f5f77107ed8a3d145814264b366738d3c5afa4460c321741 ReciprocalDensity.lean (with additional #print axioms)
+$ flock /tmp/math-sprint-lean-build.lock lake env lean --root=<workspace>/.lean/rebuild -o <workspace>/.lean/rebuild/ReciprocalDensity.olean <workspace>/.lean/rebuild/ReciprocalDensity.lean
+'OddSynthesis.clean_congruence' depends on axioms: [propext, Quot.sound]
+'OddSynthesis.conflict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddSynthesis.pay_windows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddSynthesis.reciprocal_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddSynthesis.terminate_of_reciprocity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.ReciprocalDensity.0.OddSynthesis.charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS ReciprocalDensity 6 named proofs
+
+Checking Synthesis with axiom reports on 4 named proofs
+9dcec13ea1951743cec63ff310c160ef78f03a581bfee1aaa94221255875ef07 Synthesis.lean (with additional #print axioms)
+$ flock /tmp/math-sprint-lean-build.lock lake env lean --root=<workspace>/.lean/rebuild -o <workspace>/.lean/rebuild/Synthesis.olean <workspace>/.lean/rebuild/Synthesis.lean
+'OddSynthesis.coupled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddSynthesis.fifth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddSynthesis.terminate_of_fifth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddSynthesis.split_drops' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Synthesis 4 named proofs
+
+Checking LabelReturns with axiom reports on 5 named proofs
+5d43780218c1be5f085f207e71b1c95b62e57e42b0c3db055670d997781b9612 LabelReturns.lean (with additional #print axioms)
+$ flock /tmp/math-sprint-lean-build.lock lake env lean --root=<workspace>/.lean/rebuild -o <workspace>/.lean/rebuild/LabelReturns.olean <workspace>/.lean/rebuild/LabelReturns.lean
+'OddSynthesis.many_fifths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddSynthesis.fifth_returns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddSynthesis.bounded_of_few_powers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.LabelReturns.0.OddSynthesis.height_bound' depends on axioms: [propext, Quot.sound]
+'_private.LabelReturns.0.OddSynthesis.bad_of_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS LabelReturns 5 named proofs
+PASS 21 dependency modules and 16 new modules with 544 named theorem/lemma reports.
+Only standard axioms. 2026-12-19T11:30:30.875258+00:00
+
+Check the additional four-prime modules, matching all earlier sources and objects by SHA256.
+Odd greedy synthesis 2026-12-19T11:35:36.676568+00:00
+$FORMAL_CONJECTURES_DIR 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+4533688d6305f09fc60e33202f610d5ccc38b1cfcab7e52619b4f3bd43cae18a FormalConjectures/ErdosProblems/282.lean
+<workspace>/refs/main-odd/repo-latest e18ab15ef6c7294182db75e429f4eb4dc1375c1f
+ef57e24eeb61bf4082cba9b29fb2137a0aee07530c25eb9972fa659021e996c8 lean/forced_word.lean
+The upstream open theorem is inspected only for its type.
+Existing build configuration differences
+ M lakefile.toml
+$ flock /tmp/math-sprint-lean-build.lock lake env lean --version
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Original input SHA256 digests
+ef57e24eeb61bf4082cba9b29fb2137a0aee07530c25eb9972fa659021e996c8 refs/main-odd/repo-latest/lean/forced_word.lean
+c9a0a7c4337e2d04666e398fc85544e3381b361be7d8b21766c93a3768ad7690 refs/lab-A/proofs/AuditR2.lean
+AuditR2 imports FreshBridge and retains the complete OddAudit namespace.
+8b6be7a2ac5596de2dee740ef86ae5415098bf995bd9516f32cce862b07b07fc refs/lab-A/proofs/AuditLocalR2.lean
+8dcec745504d418344606c7d02e0c19f86bd5a720ca7c4beaec217eba4e336cb refs/lab-A/proofs/MobiusR2.lean
+a4fa845129193188b051b64dfd8e84e77e6d6f4fdae93e2f5e4a63472cda098e refs/lab-A/proofs/UpstreamR2.lean
+75c16e04cb392714bb714e9ba16bab0c8a6acb6c90df83db4d18ba401cd94a74 refs/lab-A/proofs/HeightR2.lean
+f04b372d89aadacb3c0e3d5c7d85056c4591a6a9b67b903d107645cf09e296d5 refs/lab-A/proofs/BudgetR2.lean
+24b981dc1550dd57c103ddb8b96e3a07b3fbdb132183a0908c2009d6374155cf refs/lab-D/proofs/Shadows.lean
+2dc09d1edc73838161cd1aebbe29e7077224a55a4acefcf88d70cd246aba16fb refs/lab-D/r2/Support.lean
+Support is the byte concatenation of Shadows and Support, as in lab-D.
+8e9ec8594893e1f9c11aac47b37cbf2852417b914526e25f0dbb2161fcb6fc05 refs/main-odd/proofs/Source.lean
+ffbf27e6e32b4c3d4c22af2a92d86d9dcacab7cbbf70991cecaf6ef77f42055d refs/main-odd/proofs/SourceGrowth.lean
+0b0dd988fb8a2d2dbcdbdbfe221ebf6f2b3cbd5dc67248052133acbeb7c8ae8f refs/main-odd/proofs/Aggregate.lean
+869d7fcf6d04233ad10bcd872c84e5301697b24dfff47c51495dc40be8998b26 refs/main-odd/proofs/SourceSquares.lean
+c77307f99bdd387231ba9ba9f5a9682b9e893fc0467d5cbf95a8087bf9a5efd5 refs/main-odd/proofs/Crossing.lean
+ffa9bd49cd3b9a43a2544c951e102ab74b88c6df8a70f333989c2274089aef22 refs/main-odd/proofs/R2Gain.lean
+b680597ee856d03f9d8ad84ffb769e3662ad300408303ac16020ea5f0d5c20a4 refs/main-odd/proofs/R2Budget.lean
+3093f5be55b7f4ae8d71581115abd540cb35246282c6f553721076b1a2bcd116 refs/main-odd/proofs/UpstreamSource.lean
+f3cfe2b29c5be62fbb1283684fb1cc7c03c3393780cba9dad7189be7e10ce6ea refs/main-odd/proofs/Rotation.lean
+befbe8fd47099b5b146a7fb9e7cea0ac983ed6c4550d91895d3a2dd03bec31a8 refs/main-odd/proofs/R3Pair.lean
+4f30b8ec92692345c8524c864ff56223cebc895713b379d7559fba808ee44946 refs/main-odd/proofs/R3Reciprocity.lean
+29d323fbc57497215b2d92850290c82550c6d68d7d36bd0e0ca69f1fdff12266 refs/main-odd/proofs/R3Window.lean
+ae09a3ab9e38c07982d2dd4d5b294cd20d32936e3d038846d065b3c55af17bee refs/main-odd/proofs/IntersectionCritical.lean
+R3Window exposes center, small_next, small and tight. All proof terms are unchanged.
+1fda6b1953dec978d1a25307b30561d99470ab1bd7d459aab350800437b87c6c proofs/FourAlt.lean
+9f17b2023fbbc2946df13441082b03b5e561951813632d97de8a11299e605911 proofs/FourCore.lean
+a35b086ca1972c680c37aade648afbd668f3599866bbc8838c21297572c5ec75 proofs/FourLow.lean
+fa9ecca440c053c0b8a0f7e25ea1b9d5cdae7bfb90ea3b5e86da91c748bbf74d proofs/FourSign.lean
+0685e6e0562f1096be6b0d1af652eb780f21a751d90e6bdb866db8f6474fa398 proofs/IntersectionBranch.lean
+a4175c1964541abd75aa9bd995fa8dfc83b356077792977f2bdfbe5284bb1901 proofs/IntersectionDecode.lean
+c9b040820935ef9b078df2ac76ef7e71658bd3207346c42713723694e88c8d09 proofs/IntersectionNew.lean
+95f8ee8da934fff6ee0c8275011a4694c07f8cbcfdb8c80a6737657d712622d0 proofs/IntersectionUpstream.lean
+537b8a1af8e1cc4190c0fbbb93c1d877fad27a0400da41ee1d0de6bd807ed99d proofs/LabelReturns.lean
+298566a2fb03cabb82711616f538e2abd0bce06e0c9c827fd6390a77c3d967aa proofs/Pincer.lean
+666a5cfc2041af669b650f390a73f83543579c9c46bc81d5066a561b5b5c7453 proofs/PincerHybrid.lean
+6180e4f30d544cbd78839765f6faa32c55d727773728f6c0606ee1f2b07977c7 proofs/PincerPowers.lean
+d804ca976591244d2b1078cc1ee946e6c393c7ab3ecef97d19548d5c82dd0f0d proofs/PincerWindow.lean
+1877b973e69687daf09a31b4363459365fa9290b407c0723ac78fbe502ba9e23 proofs/Potential.lean
+ddd8a7b351547b908cd3cb174f2bf54abc40939359539dc6a6764bec3ae0d3b3 proofs/Pressure.lean
+904c8e8488d696cd5ff693d1991323016d332aa0730ed5093eca81f6672457f9 proofs/PressureCore.lean
+b1cfa709c74932815c385dd673e23998b807632349f1fbe48d4e454a7a5a86f9 proofs/PressureReturns.lean
+6560151fa950d7f38eda5108f61597bf2d4183b1117f02c9a47276a241a1cf2b proofs/ReciprocalDensity.lean
+7a7313d51e01d9cd688511e60d80cf53cd043c3b0105c6e060ba977fda2ecd14 proofs/Rounded.lean
+786c5f4042ccef6c37297a1f38f7d70cb73506b3e84b1b92fdd20f199c2224e1 proofs/Synthesis.lean
+Reusing verified input and object from this run FreshBridge ['ef57e24eeb61bf4082cba9b29fb2137a0aee07530c25eb9972fa659021e996c8', '37b6b25b86e2d1f384ab98d60e5cada2c4cf8d6fc972c91354262b9b130211a2', 54]
+Reusing verified input and object from this run AuditR2 ['48f4038b8097a02a5ad86d6755380732cab9dbde5c055452e457eb39e98571e0', '06666534ea7d8a6683d4dc20ad4bc5cb77501e95506929fe69217b9ecd0bc07f', 40]
+Reusing verified input and object from this run AuditLocalR2 ['8b6be7a2ac5596de2dee740ef86ae5415098bf995bd9516f32cce862b07b07fc', 'cdec4cf6c718715231607dadd0fafab25a86fc2fb1e8b777da1a0b5ee9c53771', 18]
+Reusing verified input and object from this run MobiusR2 ['8dcec745504d418344606c7d02e0c19f86bd5a720ca7c4beaec217eba4e336cb', 'b88f6f9ff35d9f98abbf0f3c1a580696589bdd73ec710bbaf759fea835cfc64c', 20]
+Reusing verified input and object from this run UpstreamR2 ['a4fa845129193188b051b64dfd8e84e77e6d6f4fdae93e2f5e4a63472cda098e', '0c88f44d1dc3c229609c28b7513b901d4244b1fbe397190da4788f0e92e70330', 3]
+Reusing verified input and object from this run HeightR2 ['75c16e04cb392714bb714e9ba16bab0c8a6acb6c90df83db4d18ba401cd94a74', '090f1ea6b6340a902a4c8621d9b1240b7834229e7195291d007c6e5499ca8887', 14]
+Reusing verified input and object from this run BudgetR2 ['f04b372d89aadacb3c0e3d5c7d85056c4591a6a9b67b903d107645cf09e296d5', '52923d1f011e9f516f3fc20566b6424a2357dd66a4077def3dc1604b6c0cd0f1', 10]
+Reusing verified input and object from this run Support ['734ed94764f99d1bcd4f6b9a9fcb55090c91531ad50524ae112193984165e03f', '628a6d088537d0336fb1d0a222e589e389a0acb5ee6bf8cbcceaa5e64715959a', 43]
+Reusing verified input and object from this run Source ['8e9ec8594893e1f9c11aac47b37cbf2852417b914526e25f0dbb2161fcb6fc05', '747a6d980763f39296a86b75d4b25fb2ba7ce95870b9461ec722d196577e22d5', 19]
+Reusing verified input and object from this run SourceGrowth ['ffbf27e6e32b4c3d4c22af2a92d86d9dcacab7cbbf70991cecaf6ef77f42055d', 'd59634d132b0c4249388346001bc0ea14df930fa7c84fa687456cad0c0262847', 14]
+Reusing verified input and object from this run Aggregate ['0b0dd988fb8a2d2dbcdbdbfe221ebf6f2b3cbd5dc67248052133acbeb7c8ae8f', '65c421854a188cff1ee5f2e944b58aea240caf0d42317e0a64113b572c62fe9b', 10]
+Reusing verified input and object from this run SourceSquares ['869d7fcf6d04233ad10bcd872c84e5301697b24dfff47c51495dc40be8998b26', '376fb3ddca5390a9902740a00abe02db535196d28da9994d8be94572ae846efa', 22]
+Reusing verified input and object from this run Crossing ['c77307f99bdd387231ba9ba9f5a9682b9e893fc0467d5cbf95a8087bf9a5efd5', '6576d531e0effb2fafec31e87005f5a46f013b79585d71edcdf2275da0d3fd4b', 22]
+Reusing verified input and object from this run R2Gain ['ffa9bd49cd3b9a43a2544c951e102ab74b88c6df8a70f333989c2274089aef22', 'e0b64c686af1e0bcf540bf9e8e7e7a4d598f1609856c94b4677125718bb4bc8d', 11]
+Reusing verified input and object from this run R2Budget ['b680597ee856d03f9d8ad84ffb769e3662ad300408303ac16020ea5f0d5c20a4', '0238cc7c0d2f8823fbb8e7ba211327ccf424c06e4d2403e17d81225718f5e730', 13]
+Reusing verified input and object from this run UpstreamSource ['3093f5be55b7f4ae8d71581115abd540cb35246282c6f553721076b1a2bcd116', 'e7efe7221ac610bac23ffda00f785d16bcd75c7b5c0ed71406c4f8499ab0b30e', 7]
+Reusing verified input and object from this run Rotation ['f3cfe2b29c5be62fbb1283684fb1cc7c03c3393780cba9dad7189be7e10ce6ea', '8137957fc24859a80f424e6640816c376f83b7dfaf4048fb2e97e69a4235e06f', 23]
+Reusing verified input and object from this run R3Pair ['befbe8fd47099b5b146a7fb9e7cea0ac983ed6c4550d91895d3a2dd03bec31a8', '24c8efdfac5a1280397519a1e54968d60eeec6ae90b8faa29515896ee89f176d', 5]
+Reusing verified input and object from this run R3Reciprocity ['4f30b8ec92692345c8524c864ff56223cebc895713b379d7559fba808ee44946', 'ef6f519c56acce906e94c65a1b92347837313de26b718ed32681a614a16725d5', 7]
+Reusing verified input and object from this run R3Window ['0708a79dcab0e1a41774491aff066a18ecdc9a57c29623e704fe91cc8a92502e', 'a9ac24a62aaaac26d467beaaffb7f29a51064384b5dfc885bc8be3742879c28f', 18]
+Reusing verified input and object from this run IntersectionCritical ['ae09a3ab9e38c07982d2dd4d5b294cd20d32936e3d038846d065b3c55af17bee', '256db154b6263d82e23400ff06362a62e57242448ecb47bed2479431acd13711', 9]
+
+Checking FourCore with axiom reports on 6 named proofs
+94e6c1c19a5629711e406c3d08f27df5c22e12ae3ed71b1ec549c1163f80b417 FourCore.lean (with additional #print axioms)
+$ flock /tmp/math-sprint-lean-build.lock lake env lean --root=<workspace>/.lean/rebuild -o <workspace>/.lean/rebuild/FourCore.olean <workspace>/.lean/rebuild/FourCore.lean
+'OddGreedy.Four.reflect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.FourCore.0.OddGreedy.Four.part' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Four.apart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.FourCore.0.OddGreedy.Four.symm_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.FourCore.0.OddGreedy.Four.reflect_arithmetic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Four.parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS FourCore 6 named proofs
+
+Checking FourLow with axiom reports on 11 named proofs
+d7d97d548ecfacb87feac05e2cb60e354149ab07a20fbbd656e99d564cd19936 FourLow.lean (with additional #print axioms)
+$ flock /tmp/math-sprint-lean-build.lock lake env lean --root=<workspace>/.lean/rebuild -o <workspace>/.lean/rebuild/FourLow.olean <workspace>/.lean/rebuild/FourLow.lean
+'OddGreedy.Four.LowSearch.checked' depends on axioms: [propext]
+'OddGreedy.Four.low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Four.LowSearch.prime_entries' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Four.LowSearch.sparse_of_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Four.LowSearch.valid_of_dvd' depends on axioms: [propext, Quot.sound]
+'OddGreedy.Four.LowSearch.extend' depends on axioms: [propext, Quot.sound]
+'OddGreedy.Four.LowSearch.clip_dvd' depends on axioms: [propext]
+'OddGreedy.Four.LowSearch.clipped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Four.LowSearch.parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Four.LowSearch.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Four.LowSearch.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS FourLow 11 named proofs
+
+Checking FourSign with axiom reports on 12 named proofs
+b3b9bdbbc78a7be7798d72c14c060622f9cf127310584499d48e7892d28acc36 FourSign.lean (with additional #print axioms)
+$ flock /tmp/math-sprint-lean-build.lock lake env lean --root=<workspace>/.lean/rebuild -o <workspace>/.lean/rebuild/FourSign.olean <workspace>/.lean/rebuild/FourSign.lean
+'OddGreedy.Four.flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Four.noRepeat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Four.offCenter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.FourSign.0.OddGreedy.Four.neg_one_mod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.FourSign.0.OddGreedy.Four.right_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.FourSign.0.OddGreedy.Four.even_middle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.FourSign.0.OddGreedy.Four.odd_middle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.FourSign.0.OddGreedy.Four.square_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.FourSign.0.OddGreedy.Four.num_parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.FourSign.0.OddGreedy.Four.num_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.FourSign.0.OddGreedy.Four.transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.FourSign.0.OddGreedy.Four.neg_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS FourSign 12 named proofs
+
+Checking FourAlt with axiom reports on 8 named proofs
+45f728aef44f0f4a49e484b7d870d6d409b603a6965fec651f64c19f78b59dd2 FourAlt.lean (with additional #print axioms)
+$ flock /tmp/math-sprint-lean-build.lock lake env lean --root=<workspace>/.lean/rebuild -o <workspace>/.lean/rebuild/FourAlt.olean <workspace>/.lean/rebuild/FourAlt.lean
+'OddGreedy.Four.alt_short' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Four.alt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.FourAlt.0.OddGreedy.Four.mod_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.FourAlt.0.OddGreedy.Four.same_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.FourAlt.0.OddGreedy.Four.step3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.FourAlt.0.OddGreedy.Four.pair3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.FourAlt.0.OddGreedy.Four.return3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.FourAlt.0.OddGreedy.Four.options' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS FourAlt 8 named proofs
+Reusing verified input and object from this run IntersectionBranch ['0685e6e0562f1096be6b0d1af652eb780f21a751d90e6bdb866db8f6474fa398', 'ce9e25ed0b7ba326a1bc5f3ff4ae4e164e6ee52b0a8e694cadec96bdc5da0c71', 8]
+Reusing verified input and object from this run IntersectionNew ['c9b040820935ef9b078df2ac76ef7e71658bd3207346c42713723694e88c8d09', '0dbc0fa27cbed99cbba7b7f029d7679394211d6335fd44043d2de0b1225445cb', 17]
+Reusing verified input and object from this run IntersectionUpstream ['95f8ee8da934fff6ee0c8275011a4694c07f8cbcfdb8c80a6737657d712622d0', '734835783063523f46260d9adb4c192767d8667c8dabc6b57c990d241fefa06f', 16]
+Reusing verified input and object from this run IntersectionDecode ['a4175c1964541abd75aa9bd995fa8dfc83b356077792977f2bdfbe5284bb1901', '6a6987f8d332ab215d62f22227821a600f04cfec83e1ec2d38a8592851a94fd8', 8]
+Reusing verified input and object from this run Pincer ['298566a2fb03cabb82711616f538e2abd0bce06e0c9c827fd6390a77c3d967aa', 'd05a512b74c3d24e60bb600d8e0f3c38ba9a0cbbe771b9ce50e577d337984448', 14]
+Reusing verified input and object from this run PincerPowers ['6180e4f30d544cbd78839765f6faa32c55d727773728f6c0606ee1f2b07977c7', 'c48b42f1e4c52c166d2651a2f53dc95523c706069901c0507b6ea2198e905c05', 8]
+Reusing verified input and object from this run PincerWindow ['d804ca976591244d2b1078cc1ee946e6c393c7ab3ecef97d19548d5c82dd0f0d', '72240cdc55d41967f0a00a6e20e2f3540cb80ebd6d158f28b2a3e5ddc8535ac1', 22]
+Reusing verified input and object from this run PincerHybrid ['666a5cfc2041af669b650f390a73f83543579c9c46bc81d5066a561b5b5c7453', '1bca06e94982c829607ec0f840b65d9c0827bd8876e721c263b2d33a142b0b5d', 7]
+Reusing verified input and object from this run Potential ['1877b973e69687daf09a31b4363459365fa9290b407c0723ac78fbe502ba9e23', '9e6137e9834f7ca1df59ba4d85c6d7e364d6f13609f1cefe1f4c54d89c8f54f9', 9]
+Reusing verified input and object from this run PressureCore ['904c8e8488d696cd5ff693d1991323016d332aa0730ed5093eca81f6672457f9', 'a67fbcf2f42fd9dee2f50667f41a52fda4299258a636ce1ac6b33b791c7d37d8', 5]
+Reusing verified input and object from this run Pressure ['ddd8a7b351547b908cd3cb174f2bf54abc40939359539dc6a6764bec3ae0d3b3', '17706f27bcb9f0d4238aebdfb7d007ef77089e3f22c38cecd5ce240ebe757a26', 10]
+Reusing verified input and object from this run PressureReturns ['b1cfa709c74932815c385dd673e23998b807632349f1fbe48d4e454a7a5a86f9', '47712c9493e4c237f01993f7a6d737fa1b53f5eed013b284361abc7f513ad530', 8]
+Reusing verified input and object from this run Rounded ['7a7313d51e01d9cd688511e60d80cf53cd043c3b0105c6e060ba977fda2ecd14', 'f6b951e3287f1551c4b2f17c0b7593b1cd6bf50489f4297d6cdf92f039e9045c', 15]
+Reusing verified input and object from this run ReciprocalDensity ['6560151fa950d7f38eda5108f61597bf2d4183b1117f02c9a47276a241a1cf2b', '1a7ad85a910b458514bef6521cde59be1aa349864450bb7f5ed8f03a9b1c4094', 6]
+Reusing verified input and object from this run Synthesis ['786c5f4042ccef6c37297a1f38f7d70cb73506b3e84b1b92fdd20f199c2224e1', '639a86b65f3ba66f34ff416112662dc2550de24168108ddc88db1c6297655728', 4]
+Reusing verified input and object from this run LabelReturns ['537b8a1af8e1cc4190c0fbbb93c1d877fad27a0400da41ee1d0de6bd807ed99d', '34029175a61046db0141a0361947b2ebf5ede4accee8d8324dc4877829c304a8', 5]
+PASS 21 dependency modules and 20 new modules with 581 named theorem/lemma reports.
+Only standard axioms. 2026-12-19T11:36:22.417875+00:00
+
+Localized four-prime criterion and sparse exceptions, prior imports checked by SHA256.
+Odd greedy synthesis 2026-12-19T11:42:44.937316+00:00
+$FORMAL_CONJECTURES_DIR 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+4533688d6305f09fc60e33202f610d5ccc38b1cfcab7e52619b4f3bd43cae18a FormalConjectures/ErdosProblems/282.lean
+<workspace>/refs/main-odd/repo-latest e18ab15ef6c7294182db75e429f4eb4dc1375c1f
+ef57e24eeb61bf4082cba9b29fb2137a0aee07530c25eb9972fa659021e996c8 lean/forced_word.lean
+The upstream open theorem is inspected only for its type.
+Existing build configuration differences
+ M lakefile.toml
+$ flock /tmp/math-sprint-lean-build.lock lake env lean --version
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+4e0acb6f2288786e34d86ee2fbae58c3c4dd357a1ac2b1cbcfad729099ff8832 proofs/FourCore.lean
+
+Checking FourCore with axiom reports on 6 named proofs
+fd39f0b4ec8aa6a1fee2ed18ff5c456acc9201498e8d7c0dee8ab415f0e46371 FourCore.lean (with additional #print axioms)
+$ flock /tmp/math-sprint-lean-build.lock lake env lean --root=<workspace>/.lean/rebuild -o <workspace>/.lean/rebuild/FourCore.olean <workspace>/.lean/rebuild/FourCore.lean
+'OddGreedy.Four.reflect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.FourCore.0.OddGreedy.Four.part' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Four.apart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.FourCore.0.OddGreedy.Four.symm_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.FourCore.0.OddGreedy.Four.reflect_arithmetic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Four.parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS FourCore 6 named proofs
+fa01358255bce408a32475f3f341f6624cc7c4bd87384334923d069996bf18d5 proofs/FourEscape.lean
+
+Checking FourEscape with axiom reports on 4 named proofs
+7aaa2b4e3b0b41c97186fb893c8a74d71ade5aa00d08da274f70f55213e555f1 FourEscape.lean (with additional #print axioms)
+$ flock /tmp/math-sprint-lean-build.lock lake env lean --root=<workspace>/.lean/rebuild -o <workspace>/.lean/rebuild/FourEscape.olean <workspace>/.lean/rebuild/FourEscape.lean
+'OddGreedy.Four.escape_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Four.escape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.FourEscape.0.OddGreedy.Four.finite_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.FourEscape.0.OddGreedy.Four.jump' depends on axioms: [propext, Quot.sound]
+PASS FourEscape 4 named proofs
+fa9ecca440c053c0b8a0f7e25ea1b9d5cdae7bfb90ea3b5e86da91c748bbf74d proofs/FourSign.lean
+Reusing FourSign ['fa9ecca440c053c0b8a0f7e25ea1b9d5cdae7bfb90ea3b5e86da91c748bbf74d', 'cf0510503b002cd18424fc5496b8ea9e51017d90ae878726bef0eee4130dd52a', 12]
+53dc59b5a25e835117d4471d3fdb40acc3996b7914a657ef65ba7e5df3d58a55 proofs/FourAlt.lean
+
+Checking FourAlt with axiom reports on 8 named proofs
+df2bc8eed27495338d747c6897e8b7dc604f4a3fb2a8ada60cfee55248c02c54 FourAlt.lean (with additional #print axioms)
+$ flock /tmp/math-sprint-lean-build.lock lake env lean --root=<workspace>/.lean/rebuild -o <workspace>/.lean/rebuild/FourAlt.olean <workspace>/.lean/rebuild/FourAlt.lean
+'OddGreedy.Four.alt_short' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Four.alt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.FourAlt.0.OddGreedy.Four.mod_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.FourAlt.0.OddGreedy.Four.same_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.FourAlt.0.OddGreedy.Four.step3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.FourAlt.0.OddGreedy.Four.pair3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.FourAlt.0.OddGreedy.Four.return3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.FourAlt.0.OddGreedy.Four.options' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS FourAlt 8 named proofs
+6603ce859dd51f9b3dccfcb3c2727c98849266c12471458a5c45ca96a118ca4c proofs/FourLow.lean
+
+Checking FourLow with axiom reports on 12 named proofs
+367e1e9a8d8065f4ef04590056f312b47a7c112bf70684c1a0370b0efb1d3098 FourLow.lean (with additional #print axioms)
+$ flock /tmp/math-sprint-lean-build.lock lake env lean --root=<workspace>/.lean/rebuild -o <workspace>/.lean/rebuild/FourLow.olean <workspace>/.lean/rebuild/FourLow.lean
+'OddGreedy.Four.LowSearch.checked' depends on axioms: [propext]
+'OddGreedy.Four.low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Four.LowSearch.prime_entries' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Four.LowSearch.sparse_of_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Four.LowSearch.valid_of_dvd' depends on axioms: [propext, Quot.sound]
+'OddGreedy.Four.LowSearch.extend' depends on axioms: [propext, Quot.sound]
+'OddGreedy.Four.LowSearch.clip_dvd' depends on axioms: [propext]
+'OddGreedy.Four.LowSearch.clipped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Four.LowSearch.parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Four.LowSearch.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Four.LowSearch.ordinary_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Four.LowSearch.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS FourLow 12 named proofs
+76ed88218f46a87a669ffc83f0c804b1604224be590c0940cd9fbdf6c53db718 proofs/FourPeak.lean
+
+Checking FourPeak with axiom reports on 3 named proofs
+1a8b1af8694d9b70545f4a3ef7f2fb815a488dda66c9d39e439c5e8339fcd81b FourPeak.lean (with additional #print axioms)
+$ flock /tmp/math-sprint-lean-build.lock lake env lean --root=<workspace>/.lean/rebuild -o <workspace>/.lean/rebuild/FourPeak.olean <workspace>/.lean/rebuild/FourPeak.lean
+'OddGreedy.Four.high' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Four.no_peak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Four.unit_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS FourPeak 3 named proofs
+9120a23e18b6015f07b6fccad18494136b3f8147494d8fce8115431fa284c261 proofs/FourWindow.lean
+
+Checking FourWindow with axiom reports on 13 named proofs
+16b2363fb0127a8b7519e2a23c349c2b250a4401dd148c31960b8e77807e0be3 FourWindow.lean (with additional #print axioms)
+$ flock /tmp/math-sprint-lean-build.lock lake env lean --root=<workspace>/.lean/rebuild -o <workspace>/.lean/rebuild/FourWindow.olean <workspace>/.lean/rebuild/FourWindow.lean
+'OddGreedy.Four.odd_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Four.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Four.terminate_of_few' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Four.terminate_of_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Four.mem_wide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Four.wide_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.FourWindow.0.OddGreedy.Four.wide_inc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.FourWindow.0.OddGreedy.Four.excess_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.FourWindow.0.OddGreedy.Four.small_excess' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.FourWindow.0.OddGreedy.Four.growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.FourWindow.0.OddGreedy.Four.back' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.FourWindow.0.OddGreedy.Four.credit_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.FourWindow.0.OddGreedy.Four.charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS FourWindow 13 named proofs
+PASS localized four-prime check
+
+Final combined verification with source, import, and object SHA256 checks.
+Odd greedy synthesis 2026-12-19T11:44:30.698444+00:00
+$FORMAL_CONJECTURES_DIR 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+4533688d6305f09fc60e33202f610d5ccc38b1cfcab7e52619b4f3bd43cae18a FormalConjectures/ErdosProblems/282.lean
+<workspace>/refs/main-odd/repo-latest e18ab15ef6c7294182db75e429f4eb4dc1375c1f
+ef57e24eeb61bf4082cba9b29fb2137a0aee07530c25eb9972fa659021e996c8 lean/forced_word.lean
+The upstream open theorem is inspected only for its type.
+Existing build configuration differences
+ M lakefile.toml
+$ flock /tmp/math-sprint-lean-build.lock lake env lean --version
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Original input SHA256 digests
+ef57e24eeb61bf4082cba9b29fb2137a0aee07530c25eb9972fa659021e996c8 refs/main-odd/repo-latest/lean/forced_word.lean
+c9a0a7c4337e2d04666e398fc85544e3381b361be7d8b21766c93a3768ad7690 refs/lab-A/proofs/AuditR2.lean
+AuditR2 imports FreshBridge and retains the complete OddAudit namespace.
+8b6be7a2ac5596de2dee740ef86ae5415098bf995bd9516f32cce862b07b07fc refs/lab-A/proofs/AuditLocalR2.lean
+8dcec745504d418344606c7d02e0c19f86bd5a720ca7c4beaec217eba4e336cb refs/lab-A/proofs/MobiusR2.lean
+a4fa845129193188b051b64dfd8e84e77e6d6f4fdae93e2f5e4a63472cda098e refs/lab-A/proofs/UpstreamR2.lean
+75c16e04cb392714bb714e9ba16bab0c8a6acb6c90df83db4d18ba401cd94a74 refs/lab-A/proofs/HeightR2.lean
+f04b372d89aadacb3c0e3d5c7d85056c4591a6a9b67b903d107645cf09e296d5 refs/lab-A/proofs/BudgetR2.lean
+24b981dc1550dd57c103ddb8b96e3a07b3fbdb132183a0908c2009d6374155cf refs/lab-D/proofs/Shadows.lean
+2dc09d1edc73838161cd1aebbe29e7077224a55a4acefcf88d70cd246aba16fb refs/lab-D/r2/Support.lean
+Support is the byte concatenation of Shadows and Support, as in lab-D.
+8e9ec8594893e1f9c11aac47b37cbf2852417b914526e25f0dbb2161fcb6fc05 refs/main-odd/proofs/Source.lean
+ffbf27e6e32b4c3d4c22af2a92d86d9dcacab7cbbf70991cecaf6ef77f42055d refs/main-odd/proofs/SourceGrowth.lean
+0b0dd988fb8a2d2dbcdbdbfe221ebf6f2b3cbd5dc67248052133acbeb7c8ae8f refs/main-odd/proofs/Aggregate.lean
+869d7fcf6d04233ad10bcd872c84e5301697b24dfff47c51495dc40be8998b26 refs/main-odd/proofs/SourceSquares.lean
+c77307f99bdd387231ba9ba9f5a9682b9e893fc0467d5cbf95a8087bf9a5efd5 refs/main-odd/proofs/Crossing.lean
+ffa9bd49cd3b9a43a2544c951e102ab74b88c6df8a70f333989c2274089aef22 refs/main-odd/proofs/R2Gain.lean
+b680597ee856d03f9d8ad84ffb769e3662ad300408303ac16020ea5f0d5c20a4 refs/main-odd/proofs/R2Budget.lean
+3093f5be55b7f4ae8d71581115abd540cb35246282c6f553721076b1a2bcd116 refs/main-odd/proofs/UpstreamSource.lean
+f3cfe2b29c5be62fbb1283684fb1cc7c03c3393780cba9dad7189be7e10ce6ea refs/main-odd/proofs/Rotation.lean
+befbe8fd47099b5b146a7fb9e7cea0ac983ed6c4550d91895d3a2dd03bec31a8 refs/main-odd/proofs/R3Pair.lean
+4f30b8ec92692345c8524c864ff56223cebc895713b379d7559fba808ee44946 refs/main-odd/proofs/R3Reciprocity.lean
+29d323fbc57497215b2d92850290c82550c6d68d7d36bd0e0ca69f1fdff12266 refs/main-odd/proofs/R3Window.lean
+ae09a3ab9e38c07982d2dd4d5b294cd20d32936e3d038846d065b3c55af17bee refs/main-odd/proofs/IntersectionCritical.lean
+R3Window exposes center, small_next, small and tight. All proof terms are unchanged.
+53dc59b5a25e835117d4471d3fdb40acc3996b7914a657ef65ba7e5df3d58a55 proofs/FourAlt.lean
+4e0acb6f2288786e34d86ee2fbae58c3c4dd357a1ac2b1cbcfad729099ff8832 proofs/FourCore.lean
+fa01358255bce408a32475f3f341f6624cc7c4bd87384334923d069996bf18d5 proofs/FourEscape.lean
+6603ce859dd51f9b3dccfcb3c2727c98849266c12471458a5c45ca96a118ca4c proofs/FourLow.lean
+76ed88218f46a87a669ffc83f0c804b1604224be590c0940cd9fbdf6c53db718 proofs/FourPeak.lean
+fa9ecca440c053c0b8a0f7e25ea1b9d5cdae7bfb90ea3b5e86da91c748bbf74d proofs/FourSign.lean
+9120a23e18b6015f07b6fccad18494136b3f8147494d8fce8115431fa284c261 proofs/FourWindow.lean
+0685e6e0562f1096be6b0d1af652eb780f21a751d90e6bdb866db8f6474fa398 proofs/IntersectionBranch.lean
+a4175c1964541abd75aa9bd995fa8dfc83b356077792977f2bdfbe5284bb1901 proofs/IntersectionDecode.lean
+c9b040820935ef9b078df2ac76ef7e71658bd3207346c42713723694e88c8d09 proofs/IntersectionNew.lean
+95f8ee8da934fff6ee0c8275011a4694c07f8cbcfdb8c80a6737657d712622d0 proofs/IntersectionUpstream.lean
+537b8a1af8e1cc4190c0fbbb93c1d877fad27a0400da41ee1d0de6bd807ed99d proofs/LabelReturns.lean
+298566a2fb03cabb82711616f538e2abd0bce06e0c9c827fd6390a77c3d967aa proofs/Pincer.lean
+666a5cfc2041af669b650f390a73f83543579c9c46bc81d5066a561b5b5c7453 proofs/PincerHybrid.lean
+150e2844b018010507346b84d709b6c824d8c8639eb3b0b64d4def6f6091c0d0 proofs/PincerLoss.lean
+6180e4f30d544cbd78839765f6faa32c55d727773728f6c0606ee1f2b07977c7 proofs/PincerPowers.lean
+d804ca976591244d2b1078cc1ee946e6c393c7ab3ecef97d19548d5c82dd0f0d proofs/PincerWindow.lean
+1877b973e69687daf09a31b4363459365fa9290b407c0723ac78fbe502ba9e23 proofs/Potential.lean
+ddd8a7b351547b908cd3cb174f2bf54abc40939359539dc6a6764bec3ae0d3b3 proofs/Pressure.lean
+904c8e8488d696cd5ff693d1991323016d332aa0730ed5093eca81f6672457f9 proofs/PressureCore.lean
+b1cfa709c74932815c385dd673e23998b807632349f1fbe48d4e454a7a5a86f9 proofs/PressureReturns.lean
+6560151fa950d7f38eda5108f61597bf2d4183b1117f02c9a47276a241a1cf2b proofs/ReciprocalDensity.lean
+514b8a6995b714ee097ccf7e4f67b1c07d5d0f2684becd820f73adf4b1dd83b6 proofs/RichRuns.lean
+7a7313d51e01d9cd688511e60d80cf53cd043c3b0105c6e060ba977fda2ecd14 proofs/Rounded.lean
+786c5f4042ccef6c37297a1f38f7d70cb73506b3e84b1b92fdd20f199c2224e1 proofs/Synthesis.lean
+Reusing verified input and object from this run FreshBridge ['ef57e24eeb61bf4082cba9b29fb2137a0aee07530c25eb9972fa659021e996c8', '37b6b25b86e2d1f384ab98d60e5cada2c4cf8d6fc972c91354262b9b130211a2', 54]
+Reusing verified input and object from this run AuditR2 ['48f4038b8097a02a5ad86d6755380732cab9dbde5c055452e457eb39e98571e0', '06666534ea7d8a6683d4dc20ad4bc5cb77501e95506929fe69217b9ecd0bc07f', 40]
+Reusing verified input and object from this run AuditLocalR2 ['8b6be7a2ac5596de2dee740ef86ae5415098bf995bd9516f32cce862b07b07fc', 'cdec4cf6c718715231607dadd0fafab25a86fc2fb1e8b777da1a0b5ee9c53771', 18]
+Reusing verified input and object from this run MobiusR2 ['8dcec745504d418344606c7d02e0c19f86bd5a720ca7c4beaec217eba4e336cb', 'b88f6f9ff35d9f98abbf0f3c1a580696589bdd73ec710bbaf759fea835cfc64c', 20]
+Reusing verified input and object from this run UpstreamR2 ['a4fa845129193188b051b64dfd8e84e77e6d6f4fdae93e2f5e4a63472cda098e', '0c88f44d1dc3c229609c28b7513b901d4244b1fbe397190da4788f0e92e70330', 3]
+Reusing verified input and object from this run HeightR2 ['75c16e04cb392714bb714e9ba16bab0c8a6acb6c90df83db4d18ba401cd94a74', '090f1ea6b6340a902a4c8621d9b1240b7834229e7195291d007c6e5499ca8887', 14]
+Reusing verified input and object from this run BudgetR2 ['f04b372d89aadacb3c0e3d5c7d85056c4591a6a9b67b903d107645cf09e296d5', '52923d1f011e9f516f3fc20566b6424a2357dd66a4077def3dc1604b6c0cd0f1', 10]
+Reusing verified input and object from this run Support ['734ed94764f99d1bcd4f6b9a9fcb55090c91531ad50524ae112193984165e03f', '628a6d088537d0336fb1d0a222e589e389a0acb5ee6bf8cbcceaa5e64715959a', 43]
+Reusing verified input and object from this run Source ['8e9ec8594893e1f9c11aac47b37cbf2852417b914526e25f0dbb2161fcb6fc05', '747a6d980763f39296a86b75d4b25fb2ba7ce95870b9461ec722d196577e22d5', 19]
+Reusing verified input and object from this run SourceGrowth ['ffbf27e6e32b4c3d4c22af2a92d86d9dcacab7cbbf70991cecaf6ef77f42055d', 'd59634d132b0c4249388346001bc0ea14df930fa7c84fa687456cad0c0262847', 14]
+Reusing verified input and object from this run Aggregate ['0b0dd988fb8a2d2dbcdbdbfe221ebf6f2b3cbd5dc67248052133acbeb7c8ae8f', '65c421854a188cff1ee5f2e944b58aea240caf0d42317e0a64113b572c62fe9b', 10]
+Reusing verified input and object from this run SourceSquares ['869d7fcf6d04233ad10bcd872c84e5301697b24dfff47c51495dc40be8998b26', '376fb3ddca5390a9902740a00abe02db535196d28da9994d8be94572ae846efa', 22]
+Reusing verified input and object from this run Crossing ['c77307f99bdd387231ba9ba9f5a9682b9e893fc0467d5cbf95a8087bf9a5efd5', '6576d531e0effb2fafec31e87005f5a46f013b79585d71edcdf2275da0d3fd4b', 22]
+Reusing verified input and object from this run R2Gain ['ffa9bd49cd3b9a43a2544c951e102ab74b88c6df8a70f333989c2274089aef22', 'e0b64c686af1e0bcf540bf9e8e7e7a4d598f1609856c94b4677125718bb4bc8d', 11]
+Reusing verified input and object from this run R2Budget ['b680597ee856d03f9d8ad84ffb769e3662ad300408303ac16020ea5f0d5c20a4', '0238cc7c0d2f8823fbb8e7ba211327ccf424c06e4d2403e17d81225718f5e730', 13]
+Reusing verified input and object from this run UpstreamSource ['3093f5be55b7f4ae8d71581115abd540cb35246282c6f553721076b1a2bcd116', 'e7efe7221ac610bac23ffda00f785d16bcd75c7b5c0ed71406c4f8499ab0b30e', 7]
+Reusing verified input and object from this run Rotation ['f3cfe2b29c5be62fbb1283684fb1cc7c03c3393780cba9dad7189be7e10ce6ea', '8137957fc24859a80f424e6640816c376f83b7dfaf4048fb2e97e69a4235e06f', 23]
+Reusing verified input and object from this run R3Pair ['befbe8fd47099b5b146a7fb9e7cea0ac983ed6c4550d91895d3a2dd03bec31a8', '24c8efdfac5a1280397519a1e54968d60eeec6ae90b8faa29515896ee89f176d', 5]
+Reusing verified input and object from this run R3Reciprocity ['4f30b8ec92692345c8524c864ff56223cebc895713b379d7559fba808ee44946', 'ef6f519c56acce906e94c65a1b92347837313de26b718ed32681a614a16725d5', 7]
+Reusing verified input and object from this run R3Window ['0708a79dcab0e1a41774491aff066a18ecdc9a57c29623e704fe91cc8a92502e', 'a9ac24a62aaaac26d467beaaffb7f29a51064384b5dfc885bc8be3742879c28f', 18]
+Reusing verified input and object from this run IntersectionCritical ['ae09a3ab9e38c07982d2dd4d5b294cd20d32936e3d038846d065b3c55af17bee', '256db154b6263d82e23400ff06362a62e57242448ecb47bed2479431acd13711', 9]
+Reusing verified input and object from this run FourCore ['4e0acb6f2288786e34d86ee2fbae58c3c4dd357a1ac2b1cbcfad729099ff8832', '28c15687366966f0b2e45aaf3d7247fc64bdc4ea26dd96d807509d098efe3720', 6]
+Reusing verified input and object from this run FourEscape ['fa01358255bce408a32475f3f341f6624cc7c4bd87384334923d069996bf18d5', 'a590c1554267636e9594f281646ddcb4cc0490120d5a8bbb481fc3f59d2036cf', 4]
+Reusing verified input and object from this run FourSign ['fa9ecca440c053c0b8a0f7e25ea1b9d5cdae7bfb90ea3b5e86da91c748bbf74d', 'cf0510503b002cd18424fc5496b8ea9e51017d90ae878726bef0eee4130dd52a', 12]
+Reusing verified input and object from this run FourAlt ['53dc59b5a25e835117d4471d3fdb40acc3996b7914a657ef65ba7e5df3d58a55', '97ee709f752b2a65254249b1d2f4ed370e265697b1125fc879bf29c85a053811', 8]
+Reusing verified input and object from this run FourLow ['6603ce859dd51f9b3dccfcb3c2727c98849266c12471458a5c45ca96a118ca4c', '0ae043e8d59ff0789870c212014719d5ab38313d63ad058fd29b1d83dc879a2b', 12]
+Reusing verified input and object from this run FourPeak ['76ed88218f46a87a669ffc83f0c804b1604224be590c0940cd9fbdf6c53db718', '1c176a7bdb41658dc3e088e44330a76eb2ab7e88bc2b7713f040f639b8fd72c1', 3]
+Reusing verified input and object from this run IntersectionBranch ['0685e6e0562f1096be6b0d1af652eb780f21a751d90e6bdb866db8f6474fa398', 'ce9e25ed0b7ba326a1bc5f3ff4ae4e164e6ee52b0a8e694cadec96bdc5da0c71', 8]
+Reusing verified input and object from this run IntersectionNew ['c9b040820935ef9b078df2ac76ef7e71658bd3207346c42713723694e88c8d09', '0dbc0fa27cbed99cbba7b7f029d7679394211d6335fd44043d2de0b1225445cb', 17]
+Reusing verified input and object from this run IntersectionUpstream ['95f8ee8da934fff6ee0c8275011a4694c07f8cbcfdb8c80a6737657d712622d0', '734835783063523f46260d9adb4c192767d8667c8dabc6b57c990d241fefa06f', 16]
+Reusing verified input and object from this run IntersectionDecode ['a4175c1964541abd75aa9bd995fa8dfc83b356077792977f2bdfbe5284bb1901', '6a6987f8d332ab215d62f22227821a600f04cfec83e1ec2d38a8592851a94fd8', 8]
+Reusing verified input and object from this run Pincer ['298566a2fb03cabb82711616f538e2abd0bce06e0c9c827fd6390a77c3d967aa', 'd05a512b74c3d24e60bb600d8e0f3c38ba9a0cbbe771b9ce50e577d337984448', 14]
+
+Checking PincerLoss with axiom reports on 8 named proofs
+cf201339c10dc57208723ea62b83ad883a7b5d383b99ac5b611a997ea7b20ffa PincerLoss.lean (with additional #print axioms)
+$ flock /tmp/math-sprint-lean-build.lock lake env lean --root=<workspace>/.lean/rebuild -o <workspace>/.lean/rebuild/PincerLoss.olean <workspace>/.lean/rebuild/PincerLoss.lean
+'OddGreedy.Source.Pincer.erased' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Source.Pincer.loss_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Source.Pincer.tall_label' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Source.Pincer.upstream_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Source.Pincer.bounded_of_smallParts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Source.Pincer.bounded_of_prime_powers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.PincerLoss.0.OddGreedy.Source.Pincer.missing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.PincerLoss.0.OddGreedy.Source.Pincer.hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS PincerLoss 8 named proofs
+Reusing verified input and object from this run PincerPowers ['6180e4f30d544cbd78839765f6faa32c55d727773728f6c0606ee1f2b07977c7', 'c48b42f1e4c52c166d2651a2f53dc95523c706069901c0507b6ea2198e905c05', 8]
+Reusing verified input and object from this run PincerWindow ['d804ca976591244d2b1078cc1ee946e6c393c7ab3ecef97d19548d5c82dd0f0d', '72240cdc55d41967f0a00a6e20e2f3540cb80ebd6d158f28b2a3e5ddc8535ac1', 22]
+Reusing verified input and object from this run PincerHybrid ['666a5cfc2041af669b650f390a73f83543579c9c46bc81d5066a561b5b5c7453', '1bca06e94982c829607ec0f840b65d9c0827bd8876e721c263b2d33a142b0b5d', 7]
+Reusing verified input and object from this run Potential ['1877b973e69687daf09a31b4363459365fa9290b407c0723ac78fbe502ba9e23', '9e6137e9834f7ca1df59ba4d85c6d7e364d6f13609f1cefe1f4c54d89c8f54f9', 9]
+Reusing verified input and object from this run PressureCore ['904c8e8488d696cd5ff693d1991323016d332aa0730ed5093eca81f6672457f9', 'a67fbcf2f42fd9dee2f50667f41a52fda4299258a636ce1ac6b33b791c7d37d8', 5]
+Reusing verified input and object from this run Pressure ['ddd8a7b351547b908cd3cb174f2bf54abc40939359539dc6a6764bec3ae0d3b3', '17706f27bcb9f0d4238aebdfb7d007ef77089e3f22c38cecd5ce240ebe757a26', 10]
+Reusing verified input and object from this run PressureReturns ['b1cfa709c74932815c385dd673e23998b807632349f1fbe48d4e454a7a5a86f9', '47712c9493e4c237f01993f7a6d737fa1b53f5eed013b284361abc7f513ad530', 8]
+
+Checking RichRuns with axiom reports on 6 named proofs
+7ee9fe9ca88f540d5cc4de8f593279b4ed34ae7281753b251e92d3276d1aca48 RichRuns.lean (with additional #print axioms)
+$ flock /tmp/math-sprint-lean-build.lock lake env lean --root=<workspace>/.lean/rebuild -o <workspace>/.lean/rebuild/RichRuns.olean <workspace>/.lean/rebuild/RichRuns.lean
+'OddSynthesis.bounded_of_frequent_sparse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddSynthesis.rich_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddSynthesis.rich_runs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddSynthesis.upstream_rich' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.RichRuns.0.OddSynthesis.slope' depends on axioms: [propext, Quot.sound]
+'_private.RichRuns.0.OddSynthesis.above' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS RichRuns 6 named proofs
+Reusing verified input and object from this run Rounded ['7a7313d51e01d9cd688511e60d80cf53cd043c3b0105c6e060ba977fda2ecd14', 'f6b951e3287f1551c4b2f17c0b7593b1cd6bf50489f4297d6cdf92f039e9045c', 15]
+Reusing verified input and object from this run FourWindow ['9120a23e18b6015f07b6fccad18494136b3f8147494d8fce8115431fa284c261', 'b7f0b950bb0cc3669c34076f8e564772332a1b97a764f819083a7a37efbd78dd', 13]
+Reusing verified input and object from this run ReciprocalDensity ['6560151fa950d7f38eda5108f61597bf2d4183b1117f02c9a47276a241a1cf2b', '1a7ad85a910b458514bef6521cde59be1aa349864450bb7f5ed8f03a9b1c4094', 6]
+Reusing verified input and object from this run Synthesis ['786c5f4042ccef6c37297a1f38f7d70cb73506b3e84b1b92fdd20f199c2224e1', '639a86b65f3ba66f34ff416112662dc2550de24168108ddc88db1c6297655728', 4]
+Reusing verified input and object from this run LabelReturns ['537b8a1af8e1cc4190c0fbbb93c1d877fad27a0400da41ee1d0de6bd807ed99d', '34029175a61046db0141a0361947b2ebf5ede4accee8d8324dc4877829c304a8', 5]
+PASS 21 dependency modules and 25 new modules with 616 named theorem/lemma reports.
+Only standard axioms. 2026-12-19T11:44:39.863937+00:00
+
+=== Strengthened CRT matching, simultaneous losses and actual labels ===
+Odd greedy synthesis 2026-12-19T11:53:00.891761+00:00
+$FORMAL_CONJECTURES_DIR 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+4533688d6305f09fc60e33202f610d5ccc38b1cfcab7e52619b4f3bd43cae18a FormalConjectures/ErdosProblems/282.lean
+<workspace>/refs/main-odd/repo-latest e18ab15ef6c7294182db75e429f4eb4dc1375c1f
+ef57e24eeb61bf4082cba9b29fb2137a0aee07530c25eb9972fa659021e996c8 lean/forced_word.lean
+The upstream open theorem is inspected only for its type.
+Existing build configuration differences
+ M lakefile.toml
+$ flock /tmp/math-sprint-lean-build.lock lake env lean --version
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Original input SHA256 digests
+ef57e24eeb61bf4082cba9b29fb2137a0aee07530c25eb9972fa659021e996c8 refs/main-odd/repo-latest/lean/forced_word.lean
+c9a0a7c4337e2d04666e398fc85544e3381b361be7d8b21766c93a3768ad7690 refs/lab-A/proofs/AuditR2.lean
+AuditR2 imports FreshBridge and retains the complete OddAudit namespace.
+8b6be7a2ac5596de2dee740ef86ae5415098bf995bd9516f32cce862b07b07fc refs/lab-A/proofs/AuditLocalR2.lean
+8dcec745504d418344606c7d02e0c19f86bd5a720ca7c4beaec217eba4e336cb refs/lab-A/proofs/MobiusR2.lean
+a4fa845129193188b051b64dfd8e84e77e6d6f4fdae93e2f5e4a63472cda098e refs/lab-A/proofs/UpstreamR2.lean
+75c16e04cb392714bb714e9ba16bab0c8a6acb6c90df83db4d18ba401cd94a74 refs/lab-A/proofs/HeightR2.lean
+f04b372d89aadacb3c0e3d5c7d85056c4591a6a9b67b903d107645cf09e296d5 refs/lab-A/proofs/BudgetR2.lean
+24b981dc1550dd57c103ddb8b96e3a07b3fbdb132183a0908c2009d6374155cf refs/lab-D/proofs/Shadows.lean
+2dc09d1edc73838161cd1aebbe29e7077224a55a4acefcf88d70cd246aba16fb refs/lab-D/r2/Support.lean
+Support is the byte concatenation of Shadows and Support, as in lab-D.
+8e9ec8594893e1f9c11aac47b37cbf2852417b914526e25f0dbb2161fcb6fc05 refs/main-odd/proofs/Source.lean
+ffbf27e6e32b4c3d4c22af2a92d86d9dcacab7cbbf70991cecaf6ef77f42055d refs/main-odd/proofs/SourceGrowth.lean
+0b0dd988fb8a2d2dbcdbdbfe221ebf6f2b3cbd5dc67248052133acbeb7c8ae8f refs/main-odd/proofs/Aggregate.lean
+869d7fcf6d04233ad10bcd872c84e5301697b24dfff47c51495dc40be8998b26 refs/main-odd/proofs/SourceSquares.lean
+c77307f99bdd387231ba9ba9f5a9682b9e893fc0467d5cbf95a8087bf9a5efd5 refs/main-odd/proofs/Crossing.lean
+ffa9bd49cd3b9a43a2544c951e102ab74b88c6df8a70f333989c2274089aef22 refs/main-odd/proofs/R2Gain.lean
+b680597ee856d03f9d8ad84ffb769e3662ad300408303ac16020ea5f0d5c20a4 refs/main-odd/proofs/R2Budget.lean
+3093f5be55b7f4ae8d71581115abd540cb35246282c6f553721076b1a2bcd116 refs/main-odd/proofs/UpstreamSource.lean
+f3cfe2b29c5be62fbb1283684fb1cc7c03c3393780cba9dad7189be7e10ce6ea refs/main-odd/proofs/Rotation.lean
+befbe8fd47099b5b146a7fb9e7cea0ac983ed6c4550d91895d3a2dd03bec31a8 refs/main-odd/proofs/R3Pair.lean
+4f30b8ec92692345c8524c864ff56223cebc895713b379d7559fba808ee44946 refs/main-odd/proofs/R3Reciprocity.lean
+29d323fbc57497215b2d92850290c82550c6d68d7d36bd0e0ca69f1fdff12266 refs/main-odd/proofs/R3Window.lean
+ae09a3ab9e38c07982d2dd4d5b294cd20d32936e3d038846d065b3c55af17bee refs/main-odd/proofs/IntersectionCritical.lean
+R3Window exposes center, small_next, small and tight. All proof terms are unchanged.
+53dc59b5a25e835117d4471d3fdb40acc3996b7914a657ef65ba7e5df3d58a55 proofs/FourAlt.lean
+4e0acb6f2288786e34d86ee2fbae58c3c4dd357a1ac2b1cbcfad729099ff8832 proofs/FourCore.lean
+fa01358255bce408a32475f3f341f6624cc7c4bd87384334923d069996bf18d5 proofs/FourEscape.lean
+6603ce859dd51f9b3dccfcb3c2727c98849266c12471458a5c45ca96a118ca4c proofs/FourLow.lean
+76ed88218f46a87a669ffc83f0c804b1604224be590c0940cd9fbdf6c53db718 proofs/FourPeak.lean
+fa9ecca440c053c0b8a0f7e25ea1b9d5cdae7bfb90ea3b5e86da91c748bbf74d proofs/FourSign.lean
+9120a23e18b6015f07b6fccad18494136b3f8147494d8fce8115431fa284c261 proofs/FourWindow.lean
+0685e6e0562f1096be6b0d1af652eb780f21a751d90e6bdb866db8f6474fa398 proofs/IntersectionBranch.lean
+a4175c1964541abd75aa9bd995fa8dfc83b356077792977f2bdfbe5284bb1901 proofs/IntersectionDecode.lean
+c9b040820935ef9b078df2ac76ef7e71658bd3207346c42713723694e88c8d09 proofs/IntersectionNew.lean
+95f8ee8da934fff6ee0c8275011a4694c07f8cbcfdb8c80a6737657d712622d0 proofs/IntersectionUpstream.lean
+537b8a1af8e1cc4190c0fbbb93c1d877fad27a0400da41ee1d0de6bd807ed99d proofs/LabelReturns.lean
+298566a2fb03cabb82711616f538e2abd0bce06e0c9c827fd6390a77c3d967aa proofs/Pincer.lean
+666a5cfc2041af669b650f390a73f83543579c9c46bc81d5066a561b5b5c7453 proofs/PincerHybrid.lean
+150e2844b018010507346b84d709b6c824d8c8639eb3b0b64d4def6f6091c0d0 proofs/PincerLoss.lean
+6180e4f30d544cbd78839765f6faa32c55d727773728f6c0606ee1f2b07977c7 proofs/PincerPowers.lean
+d804ca976591244d2b1078cc1ee946e6c393c7ab3ecef97d19548d5c82dd0f0d proofs/PincerWindow.lean
+1877b973e69687daf09a31b4363459365fa9290b407c0723ac78fbe502ba9e23 proofs/Potential.lean
+8f0d02a2813fe9cdf6761d962b9dcf586b3bf438334ae89c1e55aeeb864b486a proofs/Pressure.lean
+ccd821c314b239856b0e84906b291660873cf188f42ef0de24da5aac8d8525f0 proofs/PressureChoices.lean
+904c8e8488d696cd5ff693d1991323016d332aa0730ed5093eca81f6672457f9 proofs/PressureCore.lean
+e1f1a2b739be2349b0f1bc5b8a8272a92a9d12d568978ee169bee405d5142d6a proofs/PressureFirst.lean
+b1cfa709c74932815c385dd673e23998b807632349f1fbe48d4e454a7a5a86f9 proofs/PressureReturns.lean
+6560151fa950d7f38eda5108f61597bf2d4183b1117f02c9a47276a241a1cf2b proofs/ReciprocalDensity.lean
+514b8a6995b714ee097ccf7e4f67b1c07d5d0f2684becd820f73adf4b1dd83b6 proofs/RichRuns.lean
+7a7313d51e01d9cd688511e60d80cf53cd043c3b0105c6e060ba977fda2ecd14 proofs/Rounded.lean
+786c5f4042ccef6c37297a1f38f7d70cb73506b3e84b1b92fdd20f199c2224e1 proofs/Synthesis.lean
+Reusing verified input and object from this run FreshBridge ['ef57e24eeb61bf4082cba9b29fb2137a0aee07530c25eb9972fa659021e996c8', '37b6b25b86e2d1f384ab98d60e5cada2c4cf8d6fc972c91354262b9b130211a2', 54]
+Reusing verified input and object from this run AuditR2 ['48f4038b8097a02a5ad86d6755380732cab9dbde5c055452e457eb39e98571e0', '06666534ea7d8a6683d4dc20ad4bc5cb77501e95506929fe69217b9ecd0bc07f', 40]
+Reusing verified input and object from this run AuditLocalR2 ['8b6be7a2ac5596de2dee740ef86ae5415098bf995bd9516f32cce862b07b07fc', 'cdec4cf6c718715231607dadd0fafab25a86fc2fb1e8b777da1a0b5ee9c53771', 18]
+Reusing verified input and object from this run MobiusR2 ['8dcec745504d418344606c7d02e0c19f86bd5a720ca7c4beaec217eba4e336cb', 'b88f6f9ff35d9f98abbf0f3c1a580696589bdd73ec710bbaf759fea835cfc64c', 20]
+Reusing verified input and object from this run UpstreamR2 ['a4fa845129193188b051b64dfd8e84e77e6d6f4fdae93e2f5e4a63472cda098e', '0c88f44d1dc3c229609c28b7513b901d4244b1fbe397190da4788f0e92e70330', 3]
+Reusing verified input and object from this run HeightR2 ['75c16e04cb392714bb714e9ba16bab0c8a6acb6c90df83db4d18ba401cd94a74', '090f1ea6b6340a902a4c8621d9b1240b7834229e7195291d007c6e5499ca8887', 14]
+Reusing verified input and object from this run BudgetR2 ['f04b372d89aadacb3c0e3d5c7d85056c4591a6a9b67b903d107645cf09e296d5', '52923d1f011e9f516f3fc20566b6424a2357dd66a4077def3dc1604b6c0cd0f1', 10]
+Reusing verified input and object from this run Support ['734ed94764f99d1bcd4f6b9a9fcb55090c91531ad50524ae112193984165e03f', '628a6d088537d0336fb1d0a222e589e389a0acb5ee6bf8cbcceaa5e64715959a', 43]
+Reusing verified input and object from this run Source ['8e9ec8594893e1f9c11aac47b37cbf2852417b914526e25f0dbb2161fcb6fc05', '747a6d980763f39296a86b75d4b25fb2ba7ce95870b9461ec722d196577e22d5', 19]
+Reusing verified input and object from this run SourceGrowth ['ffbf27e6e32b4c3d4c22af2a92d86d9dcacab7cbbf70991cecaf6ef77f42055d', 'd59634d132b0c4249388346001bc0ea14df930fa7c84fa687456cad0c0262847', 14]
+Reusing verified input and object from this run Aggregate ['0b0dd988fb8a2d2dbcdbdbfe221ebf6f2b3cbd5dc67248052133acbeb7c8ae8f', '65c421854a188cff1ee5f2e944b58aea240caf0d42317e0a64113b572c62fe9b', 10]
+Reusing verified input and object from this run SourceSquares ['869d7fcf6d04233ad10bcd872c84e5301697b24dfff47c51495dc40be8998b26', '376fb3ddca5390a9902740a00abe02db535196d28da9994d8be94572ae846efa', 22]
+Reusing verified input and object from this run Crossing ['c77307f99bdd387231ba9ba9f5a9682b9e893fc0467d5cbf95a8087bf9a5efd5', '6576d531e0effb2fafec31e87005f5a46f013b79585d71edcdf2275da0d3fd4b', 22]
+Reusing verified input and object from this run R2Gain ['ffa9bd49cd3b9a43a2544c951e102ab74b88c6df8a70f333989c2274089aef22', 'e0b64c686af1e0bcf540bf9e8e7e7a4d598f1609856c94b4677125718bb4bc8d', 11]
+Reusing verified input and object from this run R2Budget ['b680597ee856d03f9d8ad84ffb769e3662ad300408303ac16020ea5f0d5c20a4', '0238cc7c0d2f8823fbb8e7ba211327ccf424c06e4d2403e17d81225718f5e730', 13]
+Reusing verified input and object from this run UpstreamSource ['3093f5be55b7f4ae8d71581115abd540cb35246282c6f553721076b1a2bcd116', 'e7efe7221ac610bac23ffda00f785d16bcd75c7b5c0ed71406c4f8499ab0b30e', 7]
+Reusing verified input and object from this run Rotation ['f3cfe2b29c5be62fbb1283684fb1cc7c03c3393780cba9dad7189be7e10ce6ea', '8137957fc24859a80f424e6640816c376f83b7dfaf4048fb2e97e69a4235e06f', 23]
+Reusing verified input and object from this run R3Pair ['befbe8fd47099b5b146a7fb9e7cea0ac983ed6c4550d91895d3a2dd03bec31a8', '24c8efdfac5a1280397519a1e54968d60eeec6ae90b8faa29515896ee89f176d', 5]
+Reusing verified input and object from this run R3Reciprocity ['4f30b8ec92692345c8524c864ff56223cebc895713b379d7559fba808ee44946', 'ef6f519c56acce906e94c65a1b92347837313de26b718ed32681a614a16725d5', 7]
+Reusing verified input and object from this run R3Window ['0708a79dcab0e1a41774491aff066a18ecdc9a57c29623e704fe91cc8a92502e', 'a9ac24a62aaaac26d467beaaffb7f29a51064384b5dfc885bc8be3742879c28f', 18]
+Reusing verified input and object from this run IntersectionCritical ['ae09a3ab9e38c07982d2dd4d5b294cd20d32936e3d038846d065b3c55af17bee', '256db154b6263d82e23400ff06362a62e57242448ecb47bed2479431acd13711', 9]
+Reusing verified input and object from this run FourCore ['4e0acb6f2288786e34d86ee2fbae58c3c4dd357a1ac2b1cbcfad729099ff8832', '28c15687366966f0b2e45aaf3d7247fc64bdc4ea26dd96d807509d098efe3720', 6]
+Reusing verified input and object from this run FourEscape ['fa01358255bce408a32475f3f341f6624cc7c4bd87384334923d069996bf18d5', 'a590c1554267636e9594f281646ddcb4cc0490120d5a8bbb481fc3f59d2036cf', 4]
+Reusing verified input and object from this run FourSign ['fa9ecca440c053c0b8a0f7e25ea1b9d5cdae7bfb90ea3b5e86da91c748bbf74d', 'cf0510503b002cd18424fc5496b8ea9e51017d90ae878726bef0eee4130dd52a', 12]
+Reusing verified input and object from this run FourAlt ['53dc59b5a25e835117d4471d3fdb40acc3996b7914a657ef65ba7e5df3d58a55', '97ee709f752b2a65254249b1d2f4ed370e265697b1125fc879bf29c85a053811', 8]
+Reusing verified input and object from this run FourLow ['6603ce859dd51f9b3dccfcb3c2727c98849266c12471458a5c45ca96a118ca4c', '0ae043e8d59ff0789870c212014719d5ab38313d63ad058fd29b1d83dc879a2b', 12]
+Reusing verified input and object from this run FourPeak ['76ed88218f46a87a669ffc83f0c804b1604224be590c0940cd9fbdf6c53db718', '1c176a7bdb41658dc3e088e44330a76eb2ab7e88bc2b7713f040f639b8fd72c1', 3]
+Reusing verified input and object from this run IntersectionBranch ['0685e6e0562f1096be6b0d1af652eb780f21a751d90e6bdb866db8f6474fa398', 'ce9e25ed0b7ba326a1bc5f3ff4ae4e164e6ee52b0a8e694cadec96bdc5da0c71', 8]
+Reusing verified input and object from this run IntersectionNew ['c9b040820935ef9b078df2ac76ef7e71658bd3207346c42713723694e88c8d09', '0dbc0fa27cbed99cbba7b7f029d7679394211d6335fd44043d2de0b1225445cb', 17]
+Reusing verified input and object from this run IntersectionUpstream ['95f8ee8da934fff6ee0c8275011a4694c07f8cbcfdb8c80a6737657d712622d0', '734835783063523f46260d9adb4c192767d8667c8dabc6b57c990d241fefa06f', 16]
+Reusing verified input and object from this run IntersectionDecode ['a4175c1964541abd75aa9bd995fa8dfc83b356077792977f2bdfbe5284bb1901', '6a6987f8d332ab215d62f22227821a600f04cfec83e1ec2d38a8592851a94fd8', 8]
+Reusing verified input and object from this run Pincer ['298566a2fb03cabb82711616f538e2abd0bce06e0c9c827fd6390a77c3d967aa', 'd05a512b74c3d24e60bb600d8e0f3c38ba9a0cbbe771b9ce50e577d337984448', 14]
+Reusing verified input and object from this run PincerLoss ['150e2844b018010507346b84d709b6c824d8c8639eb3b0b64d4def6f6091c0d0', '78d8c599901349a5340682151bc32b4056897e3a89c14992862a7255a7629b03', 8]
+Reusing verified input and object from this run PincerPowers ['6180e4f30d544cbd78839765f6faa32c55d727773728f6c0606ee1f2b07977c7', 'c48b42f1e4c52c166d2651a2f53dc95523c706069901c0507b6ea2198e905c05', 8]
+Reusing verified input and object from this run PincerWindow ['d804ca976591244d2b1078cc1ee946e6c393c7ab3ecef97d19548d5c82dd0f0d', '72240cdc55d41967f0a00a6e20e2f3540cb80ebd6d158f28b2a3e5ddc8535ac1', 22]
+Reusing verified input and object from this run PincerHybrid ['666a5cfc2041af669b650f390a73f83543579c9c46bc81d5066a561b5b5c7453', '1bca06e94982c829607ec0f840b65d9c0827bd8876e721c263b2d33a142b0b5d', 7]
+Reusing verified input and object from this run Potential ['1877b973e69687daf09a31b4363459365fa9290b407c0723ac78fbe502ba9e23', '9e6137e9834f7ca1df59ba4d85c6d7e364d6f13609f1cefe1f4c54d89c8f54f9', 9]
+Reusing verified input and object from this run PressureCore ['904c8e8488d696cd5ff693d1991323016d332aa0730ed5093eca81f6672457f9', 'a67fbcf2f42fd9dee2f50667f41a52fda4299258a636ce1ac6b33b791c7d37d8', 5]
+
+Checking Pressure with axiom reports on 11 named proofs
+483b1d8136a68ec8ef7c5eb10b550f81f55cb07afd1ad0d16693be2b019e929a Pressure.lean (with additional #print axioms)
+$ flock /tmp/math-sprint-lean-build.lock lake env lean --root=<workspace>/.lean/rebuild -o <workspace>/.lean/rebuild/Pressure.olean <workspace>/.lean/rebuild/Pressure.lean
+'OddGreedy.Pressure.height' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Pressure.crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Pressure.matching' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Pressure.pressure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Pressure.all_primes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Pressure.upstream_pressure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Pressure.four_thirds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.Pressure.0.OddGreedy.Pressure.pref' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.Pressure.0.OddGreedy.Pressure.lost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Pressure.barrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.Pressure.0.OddGreedy.Pressure.either_charged' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Pressure 11 named proofs
+
+Checking PressureReturns with axiom reports on 8 named proofs
+5c7ff096577643234613033635cf44295796b8a6358430b3348fcf2988220e93 PressureReturns.lean (with additional #print axioms)
+$ flock /tmp/math-sprint-lean-build.lock lake env lean --root=<workspace>/.lean/rebuild -o <workspace>/.lean/rebuild/PressureReturns.olean <workspace>/.lean/rebuild/PressureReturns.lean
+'OddGreedy.Pressure.from_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Pressure.from_fast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Pressure.returns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Pressure.fast_returns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.PressureReturns.0.OddGreedy.Pressure.rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.PressureReturns.0.OddGreedy.Pressure.pow_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.PressureReturns.0.OddGreedy.Pressure.growth' depends on axioms: [propext, Quot.sound]
+'_private.PressureReturns.0.OddGreedy.Pressure.rate_lemma' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS PressureReturns 8 named proofs
+Reusing verified input and object from this run RichRuns ['514b8a6995b714ee097ccf7e4f67b1c07d5d0f2684becd820f73adf4b1dd83b6', 'b4e6491afd84aab5b0111cdc2ec96cbd13530cd862d857c5fe6fcee05fc79ddd', 6]
+Reusing verified input and object from this run Rounded ['7a7313d51e01d9cd688511e60d80cf53cd043c3b0105c6e060ba977fda2ecd14', 'f6b951e3287f1551c4b2f17c0b7593b1cd6bf50489f4297d6cdf92f039e9045c', 15]
+Reusing verified input and object from this run FourWindow ['9120a23e18b6015f07b6fccad18494136b3f8147494d8fce8115431fa284c261', 'b7f0b950bb0cc3669c34076f8e564772332a1b97a764f819083a7a37efbd78dd', 13]
+
+Checking PressureChoices with axiom reports on 5 named proofs
+f5b49cf7ca8a22e555a015008e2154ec9c68766350183d8d640d06c003a33148 PressureChoices.lean (with additional #print axioms)
+$ flock /tmp/math-sprint-lean-build.lock lake env lean --root=<workspace>/.lean/rebuild -o <workspace>/.lean/rebuild/PressureChoices.olean <workspace>/.lean/rebuild/PressureChoices.lean
+'OddGreedy.Pressure.simple_of_wipe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Pressure.upstream_matching' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Pressure.many_splits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Pressure.bounded_of_split_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Pressure.bounded_of_powers_or_powerful' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS PressureChoices 5 named proofs
+
+Checking PressureFirst with axiom reports on 11 named proofs
+e20c041f1e9ea919c4265a7d5b4ddd2090ead96810f671de7c62afc6e2bc5a63 PressureFirst.lean (with additional #print axioms)
+$ flock /tmp/math-sprint-lean-build.lock lake env lean --root=<workspace>/.lean/rebuild -o <workspace>/.lean/rebuild/PressureFirst.olean <workspace>/.lean/rebuild/PressureFirst.lean
+'OddGreedy.Pressure.collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Pressure.first_losses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Pressure.power_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Pressure.upstream_power_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Pressure.terminate_of_many_powers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Pressure.mem_live' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.PressureFirst.0.OddGreedy.Pressure.subset_live' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Pressure.removed_wipe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Pressure.gain_live' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.PressureFirst.0.OddGreedy.Pressure.expensive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.PressureFirst.0.OddGreedy.Pressure.accounting' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS PressureFirst 11 named proofs
+Reusing verified input and object from this run ReciprocalDensity ['6560151fa950d7f38eda5108f61597bf2d4183b1117f02c9a47276a241a1cf2b', '1a7ad85a910b458514bef6521cde59be1aa349864450bb7f5ed8f03a9b1c4094', 6]
+
+Checking Synthesis with axiom reports on 4 named proofs
+9dcec13ea1951743cec63ff310c160ef78f03a581bfee1aaa94221255875ef07 Synthesis.lean (with additional #print axioms)
+$ flock /tmp/math-sprint-lean-build.lock lake env lean --root=<workspace>/.lean/rebuild -o <workspace>/.lean/rebuild/Synthesis.olean <workspace>/.lean/rebuild/Synthesis.lean
+'OddSynthesis.coupled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddSynthesis.fifth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddSynthesis.terminate_of_fifth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddSynthesis.split_drops' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Synthesis 4 named proofs
+
+Checking LabelReturns with axiom reports on 5 named proofs
+5d43780218c1be5f085f207e71b1c95b62e57e42b0c3db055670d997781b9612 LabelReturns.lean (with additional #print axioms)
+$ flock /tmp/math-sprint-lean-build.lock lake env lean --root=<workspace>/.lean/rebuild -o <workspace>/.lean/rebuild/LabelReturns.olean <workspace>/.lean/rebuild/LabelReturns.lean
+'OddSynthesis.many_fifths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddSynthesis.fifth_returns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddSynthesis.bounded_of_few_powers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.LabelReturns.0.OddSynthesis.height_bound' depends on axioms: [propext, Quot.sound]
+'_private.LabelReturns.0.OddSynthesis.bad_of_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS LabelReturns 5 named proofs
+PASS 21 dependency modules and 27 new modules with 633 named theorem/lemma reports.
+Only standard axioms. 2026-12-19T11:53:27.693070+00:00
+
+=== Unified import, joint termination criterion and marked fifth-root returns ===
+Odd greedy synthesis 2026-12-19T11:58:34.425151+00:00
+$FORMAL_CONJECTURES_DIR 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+4533688d6305f09fc60e33202f610d5ccc38b1cfcab7e52619b4f3bd43cae18a FormalConjectures/ErdosProblems/282.lean
+<workspace>/refs/main-odd/repo-latest e18ab15ef6c7294182db75e429f4eb4dc1375c1f
+ef57e24eeb61bf4082cba9b29fb2137a0aee07530c25eb9972fa659021e996c8 lean/forced_word.lean
+The upstream open theorem is inspected only for its type.
+Existing build configuration differences
+ M lakefile.toml
+$ flock /tmp/math-sprint-lean-build.lock lake env lean --version
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Original input SHA256 digests
+ef57e24eeb61bf4082cba9b29fb2137a0aee07530c25eb9972fa659021e996c8 refs/main-odd/repo-latest/lean/forced_word.lean
+c9a0a7c4337e2d04666e398fc85544e3381b361be7d8b21766c93a3768ad7690 refs/lab-A/proofs/AuditR2.lean
+AuditR2 imports FreshBridge and retains the complete OddAudit namespace.
+8b6be7a2ac5596de2dee740ef86ae5415098bf995bd9516f32cce862b07b07fc refs/lab-A/proofs/AuditLocalR2.lean
+8dcec745504d418344606c7d02e0c19f86bd5a720ca7c4beaec217eba4e336cb refs/lab-A/proofs/MobiusR2.lean
+a4fa845129193188b051b64dfd8e84e77e6d6f4fdae93e2f5e4a63472cda098e refs/lab-A/proofs/UpstreamR2.lean
+75c16e04cb392714bb714e9ba16bab0c8a6acb6c90df83db4d18ba401cd94a74 refs/lab-A/proofs/HeightR2.lean
+f04b372d89aadacb3c0e3d5c7d85056c4591a6a9b67b903d107645cf09e296d5 refs/lab-A/proofs/BudgetR2.lean
+24b981dc1550dd57c103ddb8b96e3a07b3fbdb132183a0908c2009d6374155cf refs/lab-D/proofs/Shadows.lean
+2dc09d1edc73838161cd1aebbe29e7077224a55a4acefcf88d70cd246aba16fb refs/lab-D/r2/Support.lean
+Support is the byte concatenation of Shadows and Support, as in lab-D.
+8e9ec8594893e1f9c11aac47b37cbf2852417b914526e25f0dbb2161fcb6fc05 refs/main-odd/proofs/Source.lean
+ffbf27e6e32b4c3d4c22af2a92d86d9dcacab7cbbf70991cecaf6ef77f42055d refs/main-odd/proofs/SourceGrowth.lean
+0b0dd988fb8a2d2dbcdbdbfe221ebf6f2b3cbd5dc67248052133acbeb7c8ae8f refs/main-odd/proofs/Aggregate.lean
+869d7fcf6d04233ad10bcd872c84e5301697b24dfff47c51495dc40be8998b26 refs/main-odd/proofs/SourceSquares.lean
+c77307f99bdd387231ba9ba9f5a9682b9e893fc0467d5cbf95a8087bf9a5efd5 refs/main-odd/proofs/Crossing.lean
+ffa9bd49cd3b9a43a2544c951e102ab74b88c6df8a70f333989c2274089aef22 refs/main-odd/proofs/R2Gain.lean
+b680597ee856d03f9d8ad84ffb769e3662ad300408303ac16020ea5f0d5c20a4 refs/main-odd/proofs/R2Budget.lean
+3093f5be55b7f4ae8d71581115abd540cb35246282c6f553721076b1a2bcd116 refs/main-odd/proofs/UpstreamSource.lean
+f3cfe2b29c5be62fbb1283684fb1cc7c03c3393780cba9dad7189be7e10ce6ea refs/main-odd/proofs/Rotation.lean
+befbe8fd47099b5b146a7fb9e7cea0ac983ed6c4550d91895d3a2dd03bec31a8 refs/main-odd/proofs/R3Pair.lean
+4f30b8ec92692345c8524c864ff56223cebc895713b379d7559fba808ee44946 refs/main-odd/proofs/R3Reciprocity.lean
+29d323fbc57497215b2d92850290c82550c6d68d7d36bd0e0ca69f1fdff12266 refs/main-odd/proofs/R3Window.lean
+ae09a3ab9e38c07982d2dd4d5b294cd20d32936e3d038846d065b3c55af17bee refs/main-odd/proofs/IntersectionCritical.lean
+R3Window exposes center, small_next, small and tight. All proof terms are unchanged.
+53dc59b5a25e835117d4471d3fdb40acc3996b7914a657ef65ba7e5df3d58a55 proofs/FourAlt.lean
+4e0acb6f2288786e34d86ee2fbae58c3c4dd357a1ac2b1cbcfad729099ff8832 proofs/FourCore.lean
+fa01358255bce408a32475f3f341f6624cc7c4bd87384334923d069996bf18d5 proofs/FourEscape.lean
+6603ce859dd51f9b3dccfcb3c2727c98849266c12471458a5c45ca96a118ca4c proofs/FourLow.lean
+76ed88218f46a87a669ffc83f0c804b1604224be590c0940cd9fbdf6c53db718 proofs/FourPeak.lean
+fa9ecca440c053c0b8a0f7e25ea1b9d5cdae7bfb90ea3b5e86da91c748bbf74d proofs/FourSign.lean
+9120a23e18b6015f07b6fccad18494136b3f8147494d8fce8115431fa284c261 proofs/FourWindow.lean
+0685e6e0562f1096be6b0d1af652eb780f21a751d90e6bdb866db8f6474fa398 proofs/IntersectionBranch.lean
+a4175c1964541abd75aa9bd995fa8dfc83b356077792977f2bdfbe5284bb1901 proofs/IntersectionDecode.lean
+c9b040820935ef9b078df2ac76ef7e71658bd3207346c42713723694e88c8d09 proofs/IntersectionNew.lean
+95f8ee8da934fff6ee0c8275011a4694c07f8cbcfdb8c80a6737657d712622d0 proofs/IntersectionUpstream.lean
+537b8a1af8e1cc4190c0fbbb93c1d877fad27a0400da41ee1d0de6bd807ed99d proofs/LabelReturns.lean
+298566a2fb03cabb82711616f538e2abd0bce06e0c9c827fd6390a77c3d967aa proofs/Pincer.lean
+666a5cfc2041af669b650f390a73f83543579c9c46bc81d5066a561b5b5c7453 proofs/PincerHybrid.lean
+150e2844b018010507346b84d709b6c824d8c8639eb3b0b64d4def6f6091c0d0 proofs/PincerLoss.lean
+6180e4f30d544cbd78839765f6faa32c55d727773728f6c0606ee1f2b07977c7 proofs/PincerPowers.lean
+d804ca976591244d2b1078cc1ee946e6c393c7ab3ecef97d19548d5c82dd0f0d proofs/PincerWindow.lean
+1877b973e69687daf09a31b4363459365fa9290b407c0723ac78fbe502ba9e23 proofs/Potential.lean
+8f0d02a2813fe9cdf6761d962b9dcf586b3bf438334ae89c1e55aeeb864b486a proofs/Pressure.lean
+ccd821c314b239856b0e84906b291660873cf188f42ef0de24da5aac8d8525f0 proofs/PressureChoices.lean
+904c8e8488d696cd5ff693d1991323016d332aa0730ed5093eca81f6672457f9 proofs/PressureCore.lean
+e1f1a2b739be2349b0f1bc5b8a8272a92a9d12d568978ee169bee405d5142d6a proofs/PressureFirst.lean
+b1cfa709c74932815c385dd673e23998b807632349f1fbe48d4e454a7a5a86f9 proofs/PressureReturns.lean
+6560151fa950d7f38eda5108f61597bf2d4183b1117f02c9a47276a241a1cf2b proofs/ReciprocalDensity.lean
+514b8a6995b714ee097ccf7e4f67b1c07d5d0f2684becd820f73adf4b1dd83b6 proofs/RichRuns.lean
+7a7313d51e01d9cd688511e60d80cf53cd043c3b0105c6e060ba977fda2ecd14 proofs/Rounded.lean
+786c5f4042ccef6c37297a1f38f7d70cb73506b3e84b1b92fdd20f199c2224e1 proofs/Synthesis.lean
+efecf7047697d7ed349af8a8f22e12fb60fde1c0f41749335e0f722f46bec740 proofs/Unified.lean
+Reusing verified input and object from this run FreshBridge ['ef57e24eeb61bf4082cba9b29fb2137a0aee07530c25eb9972fa659021e996c8', '37b6b25b86e2d1f384ab98d60e5cada2c4cf8d6fc972c91354262b9b130211a2', 54]
+Reusing verified input and object from this run AuditR2 ['48f4038b8097a02a5ad86d6755380732cab9dbde5c055452e457eb39e98571e0', '06666534ea7d8a6683d4dc20ad4bc5cb77501e95506929fe69217b9ecd0bc07f', 40]
+Reusing verified input and object from this run AuditLocalR2 ['8b6be7a2ac5596de2dee740ef86ae5415098bf995bd9516f32cce862b07b07fc', 'cdec4cf6c718715231607dadd0fafab25a86fc2fb1e8b777da1a0b5ee9c53771', 18]
+Reusing verified input and object from this run MobiusR2 ['8dcec745504d418344606c7d02e0c19f86bd5a720ca7c4beaec217eba4e336cb', 'b88f6f9ff35d9f98abbf0f3c1a580696589bdd73ec710bbaf759fea835cfc64c', 20]
+Reusing verified input and object from this run UpstreamR2 ['a4fa845129193188b051b64dfd8e84e77e6d6f4fdae93e2f5e4a63472cda098e', '0c88f44d1dc3c229609c28b7513b901d4244b1fbe397190da4788f0e92e70330', 3]
+Reusing verified input and object from this run HeightR2 ['75c16e04cb392714bb714e9ba16bab0c8a6acb6c90df83db4d18ba401cd94a74', '090f1ea6b6340a902a4c8621d9b1240b7834229e7195291d007c6e5499ca8887', 14]
+Reusing verified input and object from this run BudgetR2 ['f04b372d89aadacb3c0e3d5c7d85056c4591a6a9b67b903d107645cf09e296d5', '52923d1f011e9f516f3fc20566b6424a2357dd66a4077def3dc1604b6c0cd0f1', 10]
+Reusing verified input and object from this run Support ['734ed94764f99d1bcd4f6b9a9fcb55090c91531ad50524ae112193984165e03f', '628a6d088537d0336fb1d0a222e589e389a0acb5ee6bf8cbcceaa5e64715959a', 43]
+Reusing verified input and object from this run Source ['8e9ec8594893e1f9c11aac47b37cbf2852417b914526e25f0dbb2161fcb6fc05', '747a6d980763f39296a86b75d4b25fb2ba7ce95870b9461ec722d196577e22d5', 19]
+Reusing verified input and object from this run SourceGrowth ['ffbf27e6e32b4c3d4c22af2a92d86d9dcacab7cbbf70991cecaf6ef77f42055d', 'd59634d132b0c4249388346001bc0ea14df930fa7c84fa687456cad0c0262847', 14]
+Reusing verified input and object from this run Aggregate ['0b0dd988fb8a2d2dbcdbdbfe221ebf6f2b3cbd5dc67248052133acbeb7c8ae8f', '65c421854a188cff1ee5f2e944b58aea240caf0d42317e0a64113b572c62fe9b', 10]
+Reusing verified input and object from this run SourceSquares ['869d7fcf6d04233ad10bcd872c84e5301697b24dfff47c51495dc40be8998b26', '376fb3ddca5390a9902740a00abe02db535196d28da9994d8be94572ae846efa', 22]
+Reusing verified input and object from this run Crossing ['c77307f99bdd387231ba9ba9f5a9682b9e893fc0467d5cbf95a8087bf9a5efd5', '6576d531e0effb2fafec31e87005f5a46f013b79585d71edcdf2275da0d3fd4b', 22]
+Reusing verified input and object from this run R2Gain ['ffa9bd49cd3b9a43a2544c951e102ab74b88c6df8a70f333989c2274089aef22', 'e0b64c686af1e0bcf540bf9e8e7e7a4d598f1609856c94b4677125718bb4bc8d', 11]
+Reusing verified input and object from this run R2Budget ['b680597ee856d03f9d8ad84ffb769e3662ad300408303ac16020ea5f0d5c20a4', '0238cc7c0d2f8823fbb8e7ba211327ccf424c06e4d2403e17d81225718f5e730', 13]
+Reusing verified input and object from this run UpstreamSource ['3093f5be55b7f4ae8d71581115abd540cb35246282c6f553721076b1a2bcd116', 'e7efe7221ac610bac23ffda00f785d16bcd75c7b5c0ed71406c4f8499ab0b30e', 7]
+Reusing verified input and object from this run Rotation ['f3cfe2b29c5be62fbb1283684fb1cc7c03c3393780cba9dad7189be7e10ce6ea', '8137957fc24859a80f424e6640816c376f83b7dfaf4048fb2e97e69a4235e06f', 23]
+Reusing verified input and object from this run R3Pair ['befbe8fd47099b5b146a7fb9e7cea0ac983ed6c4550d91895d3a2dd03bec31a8', '24c8efdfac5a1280397519a1e54968d60eeec6ae90b8faa29515896ee89f176d', 5]
+Reusing verified input and object from this run R3Reciprocity ['4f30b8ec92692345c8524c864ff56223cebc895713b379d7559fba808ee44946', 'ef6f519c56acce906e94c65a1b92347837313de26b718ed32681a614a16725d5', 7]
+Reusing verified input and object from this run R3Window ['0708a79dcab0e1a41774491aff066a18ecdc9a57c29623e704fe91cc8a92502e', 'a9ac24a62aaaac26d467beaaffb7f29a51064384b5dfc885bc8be3742879c28f', 18]
+Reusing verified input and object from this run IntersectionCritical ['ae09a3ab9e38c07982d2dd4d5b294cd20d32936e3d038846d065b3c55af17bee', '256db154b6263d82e23400ff06362a62e57242448ecb47bed2479431acd13711', 9]
+Reusing verified input and object from this run FourCore ['4e0acb6f2288786e34d86ee2fbae58c3c4dd357a1ac2b1cbcfad729099ff8832', '28c15687366966f0b2e45aaf3d7247fc64bdc4ea26dd96d807509d098efe3720', 6]
+Reusing verified input and object from this run FourEscape ['fa01358255bce408a32475f3f341f6624cc7c4bd87384334923d069996bf18d5', 'a590c1554267636e9594f281646ddcb4cc0490120d5a8bbb481fc3f59d2036cf', 4]
+Reusing verified input and object from this run FourSign ['fa9ecca440c053c0b8a0f7e25ea1b9d5cdae7bfb90ea3b5e86da91c748bbf74d', 'cf0510503b002cd18424fc5496b8ea9e51017d90ae878726bef0eee4130dd52a', 12]
+Reusing verified input and object from this run FourAlt ['53dc59b5a25e835117d4471d3fdb40acc3996b7914a657ef65ba7e5df3d58a55', '97ee709f752b2a65254249b1d2f4ed370e265697b1125fc879bf29c85a053811', 8]
+Reusing verified input and object from this run FourLow ['6603ce859dd51f9b3dccfcb3c2727c98849266c12471458a5c45ca96a118ca4c', '0ae043e8d59ff0789870c212014719d5ab38313d63ad058fd29b1d83dc879a2b', 12]
+Reusing verified input and object from this run FourPeak ['76ed88218f46a87a669ffc83f0c804b1604224be590c0940cd9fbdf6c53db718', '1c176a7bdb41658dc3e088e44330a76eb2ab7e88bc2b7713f040f639b8fd72c1', 3]
+Reusing verified input and object from this run IntersectionBranch ['0685e6e0562f1096be6b0d1af652eb780f21a751d90e6bdb866db8f6474fa398', 'ce9e25ed0b7ba326a1bc5f3ff4ae4e164e6ee52b0a8e694cadec96bdc5da0c71', 8]
+Reusing verified input and object from this run IntersectionNew ['c9b040820935ef9b078df2ac76ef7e71658bd3207346c42713723694e88c8d09', '0dbc0fa27cbed99cbba7b7f029d7679394211d6335fd44043d2de0b1225445cb', 17]
+Reusing verified input and object from this run IntersectionUpstream ['95f8ee8da934fff6ee0c8275011a4694c07f8cbcfdb8c80a6737657d712622d0', '734835783063523f46260d9adb4c192767d8667c8dabc6b57c990d241fefa06f', 16]
+Reusing verified input and object from this run IntersectionDecode ['a4175c1964541abd75aa9bd995fa8dfc83b356077792977f2bdfbe5284bb1901', '6a6987f8d332ab215d62f22227821a600f04cfec83e1ec2d38a8592851a94fd8', 8]
+Reusing verified input and object from this run Pincer ['298566a2fb03cabb82711616f538e2abd0bce06e0c9c827fd6390a77c3d967aa', 'd05a512b74c3d24e60bb600d8e0f3c38ba9a0cbbe771b9ce50e577d337984448', 14]
+Reusing verified input and object from this run PincerLoss ['150e2844b018010507346b84d709b6c824d8c8639eb3b0b64d4def6f6091c0d0', '78d8c599901349a5340682151bc32b4056897e3a89c14992862a7255a7629b03', 8]
+Reusing verified input and object from this run PincerPowers ['6180e4f30d544cbd78839765f6faa32c55d727773728f6c0606ee1f2b07977c7', 'c48b42f1e4c52c166d2651a2f53dc95523c706069901c0507b6ea2198e905c05', 8]
+Reusing verified input and object from this run PincerWindow ['d804ca976591244d2b1078cc1ee946e6c393c7ab3ecef97d19548d5c82dd0f0d', '72240cdc55d41967f0a00a6e20e2f3540cb80ebd6d158f28b2a3e5ddc8535ac1', 22]
+Reusing verified input and object from this run PincerHybrid ['666a5cfc2041af669b650f390a73f83543579c9c46bc81d5066a561b5b5c7453', '1bca06e94982c829607ec0f840b65d9c0827bd8876e721c263b2d33a142b0b5d', 7]
+Reusing verified input and object from this run Potential ['1877b973e69687daf09a31b4363459365fa9290b407c0723ac78fbe502ba9e23', '9e6137e9834f7ca1df59ba4d85c6d7e364d6f13609f1cefe1f4c54d89c8f54f9', 9]
+Reusing verified input and object from this run PressureCore ['904c8e8488d696cd5ff693d1991323016d332aa0730ed5093eca81f6672457f9', 'a67fbcf2f42fd9dee2f50667f41a52fda4299258a636ce1ac6b33b791c7d37d8', 5]
+Reusing verified input and object from this run Pressure ['8f0d02a2813fe9cdf6761d962b9dcf586b3bf438334ae89c1e55aeeb864b486a', '6c599f22ca2d8551a58fe88b1ca54859d81ebc19a1fb428c10c23ec17d8cf482', 11]
+Reusing verified input and object from this run PressureReturns ['b1cfa709c74932815c385dd673e23998b807632349f1fbe48d4e454a7a5a86f9', '5babdce807632a145120cbeb9c3e44fa30a525c090e333de87b2fd094f8a25a4', 8]
+Reusing verified input and object from this run RichRuns ['514b8a6995b714ee097ccf7e4f67b1c07d5d0f2684becd820f73adf4b1dd83b6', 'b4e6491afd84aab5b0111cdc2ec96cbd13530cd862d857c5fe6fcee05fc79ddd', 6]
+Reusing verified input and object from this run Rounded ['7a7313d51e01d9cd688511e60d80cf53cd043c3b0105c6e060ba977fda2ecd14', 'f6b951e3287f1551c4b2f17c0b7593b1cd6bf50489f4297d6cdf92f039e9045c', 15]
+Reusing verified input and object from this run FourWindow ['9120a23e18b6015f07b6fccad18494136b3f8147494d8fce8115431fa284c261', 'b7f0b950bb0cc3669c34076f8e564772332a1b97a764f819083a7a37efbd78dd', 13]
+Reusing verified input and object from this run PressureChoices ['ccd821c314b239856b0e84906b291660873cf188f42ef0de24da5aac8d8525f0', 'fee6a2331d421c249e239d9a8ef72c34a8980538d8c734519ecf8f4814ff963d', 5]
+Reusing verified input and object from this run PressureFirst ['e1f1a2b739be2349b0f1bc5b8a8272a92a9d12d568978ee169bee405d5142d6a', '684288340084c558cb7ac4727ee40a8f34f55a972316882b0185eb4369c2329f', 11]
+Reusing verified input and object from this run ReciprocalDensity ['6560151fa950d7f38eda5108f61597bf2d4183b1117f02c9a47276a241a1cf2b', '1a7ad85a910b458514bef6521cde59be1aa349864450bb7f5ed8f03a9b1c4094', 6]
+Reusing verified input and object from this run Synthesis ['786c5f4042ccef6c37297a1f38f7d70cb73506b3e84b1b92fdd20f199c2224e1', 'f41abb93a33fadd4ff3420c9e48a22be1f5b6c3ca93291222a64389bc83386b6', 4]
+Reusing verified input and object from this run LabelReturns ['537b8a1af8e1cc4190c0fbbb93c1d877fad27a0400da41ee1d0de6bd807ed99d', '26280571f8de03577e534f95d614af5f944eafcefea906e1ab19e54a49a4216d', 5]
+
+Checking Unified with axiom reports on 4 named proofs
+ad042dd0a84bd857865c965fbac58b7271064a1c3c0aca577ec2d35a64553589 Unified.lean (with additional #print axioms)
+$ flock /tmp/math-sprint-lean-build.lock lake env lean --root=<workspace>/.lean/rebuild -o <workspace>/.lean/rebuild/Unified.olean <workspace>/.lean/rebuild/Unified.lean
+'OddGreedy.Unified.many_marked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Unified.bounded_of_quota' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Unified.cap_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Unified.terminate' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Unified 4 named proofs
+PASS 21 dependency modules and 28 new modules with 637 named theorem/lemma reports.
+Only standard axioms. 2026-12-19T11:58:39.662852+00:00
+
+=== Final audit including the trial-prime incidence bound ===
+Odd greedy synthesis 2026-12-19T12:00:48.123198+00:00
+$FORMAL_CONJECTURES_DIR 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+4533688d6305f09fc60e33202f610d5ccc38b1cfcab7e52619b4f3bd43cae18a FormalConjectures/ErdosProblems/282.lean
+<workspace>/refs/main-odd/repo-latest e18ab15ef6c7294182db75e429f4eb4dc1375c1f
+ef57e24eeb61bf4082cba9b29fb2137a0aee07530c25eb9972fa659021e996c8 lean/forced_word.lean
+The upstream open theorem is inspected only for its type.
+Existing build configuration differences
+ M lakefile.toml
+$ flock /tmp/math-sprint-lean-build.lock lake env lean --version
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Original input SHA256 digests
+ef57e24eeb61bf4082cba9b29fb2137a0aee07530c25eb9972fa659021e996c8 refs/main-odd/repo-latest/lean/forced_word.lean
+c9a0a7c4337e2d04666e398fc85544e3381b361be7d8b21766c93a3768ad7690 refs/lab-A/proofs/AuditR2.lean
+AuditR2 imports FreshBridge and retains the complete OddAudit namespace.
+8b6be7a2ac5596de2dee740ef86ae5415098bf995bd9516f32cce862b07b07fc refs/lab-A/proofs/AuditLocalR2.lean
+8dcec745504d418344606c7d02e0c19f86bd5a720ca7c4beaec217eba4e336cb refs/lab-A/proofs/MobiusR2.lean
+a4fa845129193188b051b64dfd8e84e77e6d6f4fdae93e2f5e4a63472cda098e refs/lab-A/proofs/UpstreamR2.lean
+75c16e04cb392714bb714e9ba16bab0c8a6acb6c90df83db4d18ba401cd94a74 refs/lab-A/proofs/HeightR2.lean
+f04b372d89aadacb3c0e3d5c7d85056c4591a6a9b67b903d107645cf09e296d5 refs/lab-A/proofs/BudgetR2.lean
+24b981dc1550dd57c103ddb8b96e3a07b3fbdb132183a0908c2009d6374155cf refs/lab-D/proofs/Shadows.lean
+2dc09d1edc73838161cd1aebbe29e7077224a55a4acefcf88d70cd246aba16fb refs/lab-D/r2/Support.lean
+Support is the byte concatenation of Shadows and Support, as in lab-D.
+8e9ec8594893e1f9c11aac47b37cbf2852417b914526e25f0dbb2161fcb6fc05 refs/main-odd/proofs/Source.lean
+ffbf27e6e32b4c3d4c22af2a92d86d9dcacab7cbbf70991cecaf6ef77f42055d refs/main-odd/proofs/SourceGrowth.lean
+0b0dd988fb8a2d2dbcdbdbfe221ebf6f2b3cbd5dc67248052133acbeb7c8ae8f refs/main-odd/proofs/Aggregate.lean
+869d7fcf6d04233ad10bcd872c84e5301697b24dfff47c51495dc40be8998b26 refs/main-odd/proofs/SourceSquares.lean
+c77307f99bdd387231ba9ba9f5a9682b9e893fc0467d5cbf95a8087bf9a5efd5 refs/main-odd/proofs/Crossing.lean
+ffa9bd49cd3b9a43a2544c951e102ab74b88c6df8a70f333989c2274089aef22 refs/main-odd/proofs/R2Gain.lean
+b680597ee856d03f9d8ad84ffb769e3662ad300408303ac16020ea5f0d5c20a4 refs/main-odd/proofs/R2Budget.lean
+3093f5be55b7f4ae8d71581115abd540cb35246282c6f553721076b1a2bcd116 refs/main-odd/proofs/UpstreamSource.lean
+f3cfe2b29c5be62fbb1283684fb1cc7c03c3393780cba9dad7189be7e10ce6ea refs/main-odd/proofs/Rotation.lean
+befbe8fd47099b5b146a7fb9e7cea0ac983ed6c4550d91895d3a2dd03bec31a8 refs/main-odd/proofs/R3Pair.lean
+4f30b8ec92692345c8524c864ff56223cebc895713b379d7559fba808ee44946 refs/main-odd/proofs/R3Reciprocity.lean
+29d323fbc57497215b2d92850290c82550c6d68d7d36bd0e0ca69f1fdff12266 refs/main-odd/proofs/R3Window.lean
+ae09a3ab9e38c07982d2dd4d5b294cd20d32936e3d038846d065b3c55af17bee refs/main-odd/proofs/IntersectionCritical.lean
+R3Window exposes center, small_next, small and tight. All proof terms are unchanged.
+53dc59b5a25e835117d4471d3fdb40acc3996b7914a657ef65ba7e5df3d58a55 proofs/FourAlt.lean
+4e0acb6f2288786e34d86ee2fbae58c3c4dd357a1ac2b1cbcfad729099ff8832 proofs/FourCore.lean
+fa01358255bce408a32475f3f341f6624cc7c4bd87384334923d069996bf18d5 proofs/FourEscape.lean
+6603ce859dd51f9b3dccfcb3c2727c98849266c12471458a5c45ca96a118ca4c proofs/FourLow.lean
+76ed88218f46a87a669ffc83f0c804b1604224be590c0940cd9fbdf6c53db718 proofs/FourPeak.lean
+fa9ecca440c053c0b8a0f7e25ea1b9d5cdae7bfb90ea3b5e86da91c748bbf74d proofs/FourSign.lean
+9120a23e18b6015f07b6fccad18494136b3f8147494d8fce8115431fa284c261 proofs/FourWindow.lean
+0685e6e0562f1096be6b0d1af652eb780f21a751d90e6bdb866db8f6474fa398 proofs/IntersectionBranch.lean
+a4175c1964541abd75aa9bd995fa8dfc83b356077792977f2bdfbe5284bb1901 proofs/IntersectionDecode.lean
+c9b040820935ef9b078df2ac76ef7e71658bd3207346c42713723694e88c8d09 proofs/IntersectionNew.lean
+95f8ee8da934fff6ee0c8275011a4694c07f8cbcfdb8c80a6737657d712622d0 proofs/IntersectionUpstream.lean
+537b8a1af8e1cc4190c0fbbb93c1d877fad27a0400da41ee1d0de6bd807ed99d proofs/LabelReturns.lean
+298566a2fb03cabb82711616f538e2abd0bce06e0c9c827fd6390a77c3d967aa proofs/Pincer.lean
+666a5cfc2041af669b650f390a73f83543579c9c46bc81d5066a561b5b5c7453 proofs/PincerHybrid.lean
+150e2844b018010507346b84d709b6c824d8c8639eb3b0b64d4def6f6091c0d0 proofs/PincerLoss.lean
+6180e4f30d544cbd78839765f6faa32c55d727773728f6c0606ee1f2b07977c7 proofs/PincerPowers.lean
+d804ca976591244d2b1078cc1ee946e6c393c7ab3ecef97d19548d5c82dd0f0d proofs/PincerWindow.lean
+1877b973e69687daf09a31b4363459365fa9290b407c0723ac78fbe502ba9e23 proofs/Potential.lean
+8f0d02a2813fe9cdf6761d962b9dcf586b3bf438334ae89c1e55aeeb864b486a proofs/Pressure.lean
+ccd821c314b239856b0e84906b291660873cf188f42ef0de24da5aac8d8525f0 proofs/PressureChoices.lean
+904c8e8488d696cd5ff693d1991323016d332aa0730ed5093eca81f6672457f9 proofs/PressureCore.lean
+e1f1a2b739be2349b0f1bc5b8a8272a92a9d12d568978ee169bee405d5142d6a proofs/PressureFirst.lean
+b1cfa709c74932815c385dd673e23998b807632349f1fbe48d4e454a7a5a86f9 proofs/PressureReturns.lean
+6560151fa950d7f38eda5108f61597bf2d4183b1117f02c9a47276a241a1cf2b proofs/ReciprocalDensity.lean
+514b8a6995b714ee097ccf7e4f67b1c07d5d0f2684becd820f73adf4b1dd83b6 proofs/RichRuns.lean
+7a7313d51e01d9cd688511e60d80cf53cd043c3b0105c6e060ba977fda2ecd14 proofs/Rounded.lean
+786c5f4042ccef6c37297a1f38f7d70cb73506b3e84b1b92fdd20f199c2224e1 proofs/Synthesis.lean
+284c25ed67e5cd10e1f09bf5b51793005a42d0f0ed3b17bb899f84f37ff363db proofs/Unified.lean
+Reusing verified input and object from this run FreshBridge ['ef57e24eeb61bf4082cba9b29fb2137a0aee07530c25eb9972fa659021e996c8', '37b6b25b86e2d1f384ab98d60e5cada2c4cf8d6fc972c91354262b9b130211a2', 54]
+Reusing verified input and object from this run AuditR2 ['48f4038b8097a02a5ad86d6755380732cab9dbde5c055452e457eb39e98571e0', '06666534ea7d8a6683d4dc20ad4bc5cb77501e95506929fe69217b9ecd0bc07f', 40]
+Reusing verified input and object from this run AuditLocalR2 ['8b6be7a2ac5596de2dee740ef86ae5415098bf995bd9516f32cce862b07b07fc', 'cdec4cf6c718715231607dadd0fafab25a86fc2fb1e8b777da1a0b5ee9c53771', 18]
+Reusing verified input and object from this run MobiusR2 ['8dcec745504d418344606c7d02e0c19f86bd5a720ca7c4beaec217eba4e336cb', 'b88f6f9ff35d9f98abbf0f3c1a580696589bdd73ec710bbaf759fea835cfc64c', 20]
+Reusing verified input and object from this run UpstreamR2 ['a4fa845129193188b051b64dfd8e84e77e6d6f4fdae93e2f5e4a63472cda098e', '0c88f44d1dc3c229609c28b7513b901d4244b1fbe397190da4788f0e92e70330', 3]
+Reusing verified input and object from this run HeightR2 ['75c16e04cb392714bb714e9ba16bab0c8a6acb6c90df83db4d18ba401cd94a74', '090f1ea6b6340a902a4c8621d9b1240b7834229e7195291d007c6e5499ca8887', 14]
+Reusing verified input and object from this run BudgetR2 ['f04b372d89aadacb3c0e3d5c7d85056c4591a6a9b67b903d107645cf09e296d5', '52923d1f011e9f516f3fc20566b6424a2357dd66a4077def3dc1604b6c0cd0f1', 10]
+Reusing verified input and object from this run Support ['734ed94764f99d1bcd4f6b9a9fcb55090c91531ad50524ae112193984165e03f', '628a6d088537d0336fb1d0a222e589e389a0acb5ee6bf8cbcceaa5e64715959a', 43]
+Reusing verified input and object from this run Source ['8e9ec8594893e1f9c11aac47b37cbf2852417b914526e25f0dbb2161fcb6fc05', '747a6d980763f39296a86b75d4b25fb2ba7ce95870b9461ec722d196577e22d5', 19]
+Reusing verified input and object from this run SourceGrowth ['ffbf27e6e32b4c3d4c22af2a92d86d9dcacab7cbbf70991cecaf6ef77f42055d', 'd59634d132b0c4249388346001bc0ea14df930fa7c84fa687456cad0c0262847', 14]
+Reusing verified input and object from this run Aggregate ['0b0dd988fb8a2d2dbcdbdbfe221ebf6f2b3cbd5dc67248052133acbeb7c8ae8f', '65c421854a188cff1ee5f2e944b58aea240caf0d42317e0a64113b572c62fe9b', 10]
+Reusing verified input and object from this run SourceSquares ['869d7fcf6d04233ad10bcd872c84e5301697b24dfff47c51495dc40be8998b26', '376fb3ddca5390a9902740a00abe02db535196d28da9994d8be94572ae846efa', 22]
+Reusing verified input and object from this run Crossing ['c77307f99bdd387231ba9ba9f5a9682b9e893fc0467d5cbf95a8087bf9a5efd5', '6576d531e0effb2fafec31e87005f5a46f013b79585d71edcdf2275da0d3fd4b', 22]
+Reusing verified input and object from this run R2Gain ['ffa9bd49cd3b9a43a2544c951e102ab74b88c6df8a70f333989c2274089aef22', 'e0b64c686af1e0bcf540bf9e8e7e7a4d598f1609856c94b4677125718bb4bc8d', 11]
+Reusing verified input and object from this run R2Budget ['b680597ee856d03f9d8ad84ffb769e3662ad300408303ac16020ea5f0d5c20a4', '0238cc7c0d2f8823fbb8e7ba211327ccf424c06e4d2403e17d81225718f5e730', 13]
+Reusing verified input and object from this run UpstreamSource ['3093f5be55b7f4ae8d71581115abd540cb35246282c6f553721076b1a2bcd116', 'e7efe7221ac610bac23ffda00f785d16bcd75c7b5c0ed71406c4f8499ab0b30e', 7]
+Reusing verified input and object from this run Rotation ['f3cfe2b29c5be62fbb1283684fb1cc7c03c3393780cba9dad7189be7e10ce6ea', '8137957fc24859a80f424e6640816c376f83b7dfaf4048fb2e97e69a4235e06f', 23]
+Reusing verified input and object from this run R3Pair ['befbe8fd47099b5b146a7fb9e7cea0ac983ed6c4550d91895d3a2dd03bec31a8', '24c8efdfac5a1280397519a1e54968d60eeec6ae90b8faa29515896ee89f176d', 5]
+Reusing verified input and object from this run R3Reciprocity ['4f30b8ec92692345c8524c864ff56223cebc895713b379d7559fba808ee44946', 'ef6f519c56acce906e94c65a1b92347837313de26b718ed32681a614a16725d5', 7]
+Reusing verified input and object from this run R3Window ['0708a79dcab0e1a41774491aff066a18ecdc9a57c29623e704fe91cc8a92502e', 'a9ac24a62aaaac26d467beaaffb7f29a51064384b5dfc885bc8be3742879c28f', 18]
+Reusing verified input and object from this run IntersectionCritical ['ae09a3ab9e38c07982d2dd4d5b294cd20d32936e3d038846d065b3c55af17bee', '256db154b6263d82e23400ff06362a62e57242448ecb47bed2479431acd13711', 9]
+Reusing verified input and object from this run FourCore ['4e0acb6f2288786e34d86ee2fbae58c3c4dd357a1ac2b1cbcfad729099ff8832', '28c15687366966f0b2e45aaf3d7247fc64bdc4ea26dd96d807509d098efe3720', 6]
+Reusing verified input and object from this run FourEscape ['fa01358255bce408a32475f3f341f6624cc7c4bd87384334923d069996bf18d5', 'a590c1554267636e9594f281646ddcb4cc0490120d5a8bbb481fc3f59d2036cf', 4]
+Reusing verified input and object from this run FourSign ['fa9ecca440c053c0b8a0f7e25ea1b9d5cdae7bfb90ea3b5e86da91c748bbf74d', 'cf0510503b002cd18424fc5496b8ea9e51017d90ae878726bef0eee4130dd52a', 12]
+Reusing verified input and object from this run FourAlt ['53dc59b5a25e835117d4471d3fdb40acc3996b7914a657ef65ba7e5df3d58a55', '97ee709f752b2a65254249b1d2f4ed370e265697b1125fc879bf29c85a053811', 8]
+Reusing verified input and object from this run FourLow ['6603ce859dd51f9b3dccfcb3c2727c98849266c12471458a5c45ca96a118ca4c', '0ae043e8d59ff0789870c212014719d5ab38313d63ad058fd29b1d83dc879a2b', 12]
+Reusing verified input and object from this run FourPeak ['76ed88218f46a87a669ffc83f0c804b1604224be590c0940cd9fbdf6c53db718', '1c176a7bdb41658dc3e088e44330a76eb2ab7e88bc2b7713f040f639b8fd72c1', 3]
+Reusing verified input and object from this run IntersectionBranch ['0685e6e0562f1096be6b0d1af652eb780f21a751d90e6bdb866db8f6474fa398', 'ce9e25ed0b7ba326a1bc5f3ff4ae4e164e6ee52b0a8e694cadec96bdc5da0c71', 8]
+Reusing verified input and object from this run IntersectionNew ['c9b040820935ef9b078df2ac76ef7e71658bd3207346c42713723694e88c8d09', '0dbc0fa27cbed99cbba7b7f029d7679394211d6335fd44043d2de0b1225445cb', 17]
+Reusing verified input and object from this run IntersectionUpstream ['95f8ee8da934fff6ee0c8275011a4694c07f8cbcfdb8c80a6737657d712622d0', '734835783063523f46260d9adb4c192767d8667c8dabc6b57c990d241fefa06f', 16]
+Reusing verified input and object from this run IntersectionDecode ['a4175c1964541abd75aa9bd995fa8dfc83b356077792977f2bdfbe5284bb1901', '6a6987f8d332ab215d62f22227821a600f04cfec83e1ec2d38a8592851a94fd8', 8]
+Reusing verified input and object from this run Pincer ['298566a2fb03cabb82711616f538e2abd0bce06e0c9c827fd6390a77c3d967aa', 'd05a512b74c3d24e60bb600d8e0f3c38ba9a0cbbe771b9ce50e577d337984448', 14]
+Reusing verified input and object from this run PincerLoss ['150e2844b018010507346b84d709b6c824d8c8639eb3b0b64d4def6f6091c0d0', '78d8c599901349a5340682151bc32b4056897e3a89c14992862a7255a7629b03', 8]
+Reusing verified input and object from this run PincerPowers ['6180e4f30d544cbd78839765f6faa32c55d727773728f6c0606ee1f2b07977c7', 'c48b42f1e4c52c166d2651a2f53dc95523c706069901c0507b6ea2198e905c05', 8]
+Reusing verified input and object from this run PincerWindow ['d804ca976591244d2b1078cc1ee946e6c393c7ab3ecef97d19548d5c82dd0f0d', '72240cdc55d41967f0a00a6e20e2f3540cb80ebd6d158f28b2a3e5ddc8535ac1', 22]
+Reusing verified input and object from this run PincerHybrid ['666a5cfc2041af669b650f390a73f83543579c9c46bc81d5066a561b5b5c7453', '1bca06e94982c829607ec0f840b65d9c0827bd8876e721c263b2d33a142b0b5d', 7]
+Reusing verified input and object from this run Potential ['1877b973e69687daf09a31b4363459365fa9290b407c0723ac78fbe502ba9e23', '9e6137e9834f7ca1df59ba4d85c6d7e364d6f13609f1cefe1f4c54d89c8f54f9', 9]
+Reusing verified input and object from this run PressureCore ['904c8e8488d696cd5ff693d1991323016d332aa0730ed5093eca81f6672457f9', 'a67fbcf2f42fd9dee2f50667f41a52fda4299258a636ce1ac6b33b791c7d37d8', 5]
+Reusing verified input and object from this run Pressure ['8f0d02a2813fe9cdf6761d962b9dcf586b3bf438334ae89c1e55aeeb864b486a', '6c599f22ca2d8551a58fe88b1ca54859d81ebc19a1fb428c10c23ec17d8cf482', 11]
+Reusing verified input and object from this run PressureReturns ['b1cfa709c74932815c385dd673e23998b807632349f1fbe48d4e454a7a5a86f9', '5babdce807632a145120cbeb9c3e44fa30a525c090e333de87b2fd094f8a25a4', 8]
+Reusing verified input and object from this run RichRuns ['514b8a6995b714ee097ccf7e4f67b1c07d5d0f2684becd820f73adf4b1dd83b6', 'b4e6491afd84aab5b0111cdc2ec96cbd13530cd862d857c5fe6fcee05fc79ddd', 6]
+Reusing verified input and object from this run Rounded ['7a7313d51e01d9cd688511e60d80cf53cd043c3b0105c6e060ba977fda2ecd14', 'f6b951e3287f1551c4b2f17c0b7593b1cd6bf50489f4297d6cdf92f039e9045c', 15]
+Reusing verified input and object from this run FourWindow ['9120a23e18b6015f07b6fccad18494136b3f8147494d8fce8115431fa284c261', 'b7f0b950bb0cc3669c34076f8e564772332a1b97a764f819083a7a37efbd78dd', 13]
+Reusing verified input and object from this run PressureChoices ['ccd821c314b239856b0e84906b291660873cf188f42ef0de24da5aac8d8525f0', 'fee6a2331d421c249e239d9a8ef72c34a8980538d8c734519ecf8f4814ff963d', 5]
+Reusing verified input and object from this run PressureFirst ['e1f1a2b739be2349b0f1bc5b8a8272a92a9d12d568978ee169bee405d5142d6a', '684288340084c558cb7ac4727ee40a8f34f55a972316882b0185eb4369c2329f', 11]
+Reusing verified input and object from this run ReciprocalDensity ['6560151fa950d7f38eda5108f61597bf2d4183b1117f02c9a47276a241a1cf2b', '1a7ad85a910b458514bef6521cde59be1aa349864450bb7f5ed8f03a9b1c4094', 6]
+Reusing verified input and object from this run Synthesis ['786c5f4042ccef6c37297a1f38f7d70cb73506b3e84b1b92fdd20f199c2224e1', 'f41abb93a33fadd4ff3420c9e48a22be1f5b6c3ca93291222a64389bc83386b6', 4]
+Reusing verified input and object from this run LabelReturns ['537b8a1af8e1cc4190c0fbbb93c1d877fad27a0400da41ee1d0de6bd807ed99d', '26280571f8de03577e534f95d614af5f944eafcefea906e1ab19e54a49a4216d', 5]
+
+Checking Unified with axiom reports on 5 named proofs
+0e7af062926f4540d8c983394db0361b8580fb3b5ee6e9c01cd0eb6122b95262 Unified.lean (with additional #print axioms)
+$ flock /tmp/math-sprint-lean-build.lock lake env lean --root=<workspace>/.lean/rebuild -o <workspace>/.lean/rebuild/Unified.olean <workspace>/.lean/rebuild/Unified.lean
+'OddGreedy.Unified.sieve_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Unified.many_marked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Unified.bounded_of_quota' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Unified.cap_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.Unified.terminate' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Unified 5 named proofs
+PASS 21 dependency modules and 28 new modules with 638 named theorem/lemma reports.
+Only standard axioms. 2026-12-19T12:00:53.289722+00:00

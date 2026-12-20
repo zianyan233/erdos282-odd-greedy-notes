@@ -1,0 +1,4 @@
+'OddAudit.Trace.transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddAudit.Trace.flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddAudit.Trace.edge_return' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddAudit.Trace.square_period' depends on axioms: [propext, Classical.choice, Quot.sound]

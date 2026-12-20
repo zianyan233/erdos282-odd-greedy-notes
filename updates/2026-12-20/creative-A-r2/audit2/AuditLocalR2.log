@@ -1,0 +1,7 @@
+'OddAudit.Trace.two_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddAudit.Trace.phase_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddAudit.Trace.phase_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddAudit.Trace.no_periodic_residues' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddAudit.Trace.no_sampled_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddAudit.Trace.no_finite_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddAudit.Trace.no_integer_polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]

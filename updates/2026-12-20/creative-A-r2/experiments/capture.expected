@@ -1,0 +1,8 @@
+length 2 maximal a 300 maximal g 299 support <= 300 closed 97 modulo rotation 97 first-hit 0 passed odd capture test 0
+length 4 maximal a 360 maximal g 359 support <= 360 closed 39876 modulo rotation 39615 first-hit 5 passed odd capture test 0
+length 6 maximal a 128 maximal g 127 support <= 128 closed 450858 modulo rotation 442934 first-hit 663 passed odd capture test 0
+length 8 maximal a 70 maximal g 69 support <= 70 closed 1421751 modulo rotation 1364615 first-hit 9788 passed odd capture test 0
+length 10 maximal a 51 maximal g 49 support <= 51 closed 1245984 modulo rotation 1171920 first-hit 19320 passed odd capture test 0
+length 12 maximal a 45 maximal g 45 support <= 45 closed 3925096 modulo rotation 3590978 first-hit 73805 passed odd capture test 0
+length 16 maximal a 90 maximal g 9 support <= 13 closed 2374630 modulo rotation 1993597 first-hit 876877 passed odd capture test 0
+length 8 maximal a 108 maximal g 1 support <= 108 closed 25086795 modulo rotation 24386015 first-hit 32079 passed odd capture test 0

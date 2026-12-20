@@ -23,3 +23,15 @@ This repository contains partial structural results, obstructions, Lean 4 formal
 - **`main-r1-r3/` (21 Lean modules, 123 standard-axiom reports)**: unrestricted `≥ 36.907%` (`1 - log_3 2`) pure-choice density (`UpstreamSource.lean`); single-prime gain bound `exp(O(p))` (`Crossing.lean`); mixed-growth + 3-prime local-window termination theorem (`R3Window.lean`); exact prime-count growth thresholds (`≤ 3` primes: `2`; `4` primes: `√2` via quadratic reciprocity; `≥ 5` primes: `1`); `90%` pure-choice density under rises `≤ 3` (`50%` in Lean); `abc`-free sparse radical bound `0.818168...`; ceiling-36 counting exponent `0.26961`.
 - **`creative-A/` (4 Lean modules, 13 axiom reports)**: Lean-verified global `2/5`-contraction Lyapunov height `H(a/b) = a · 2^{1_{v_3(b)=1}} / 5^{ω(b)}` (`Geometry.lean`), polynomial-certificate refutation harness (`Certificate.lean`), and 24.38M length-8 congruence exclusions.
 - **`creative-D-shadows/` (25 Lean theorems in `Shadows.lean`)**: odd-greedy analogue of the shadow/terminating-approximant barrier (finite prefixes, modular congruences, and denominator square classes cannot certify non-termination).
+
+
+## 2026-12-20 Core Breakthroughs Update (`updates/2026-12-20/`)
+
+**Still `OPEN_PARTIAL`** (`Erdos282.erdos_282` remains open; all new Lean 4 modules verified with `0 sorry`, `0 admit`, `0 native_decide`, `0 custom axioms`, and standard axioms `[propext, Classical.choice, Quot.sound]` against commit `9097e2f90e66d2f6244209cb1c07f7120d17ec53`):
+- **`core-transcendence/` (`33` Lean modules, `561` declarations)**:
+  - **Complete global algebraic exclusion (`Global.lean`)**: `test_transcendental (ha : Word a) (ht : Test a t) : Transcendental ℚ t` — proves unconditionally that *every* passing word (including unbounded and nonperiodic words) forces a transcendental real growth parameter `t`, completely eliminating `ℚ̄ ∩ ℝ` from `Erdos282.erdos_282`.
+  - **Dyadic irrationality measure (`UnitWindows.lean`)**: `RationalWindows.test_dyadic_measure` — excludes Liouville-type parameters at all `2^n` powers on the 8-cycle via the local expansion factor `2^10 · 11^2 · 13^2`.
+  - **Kernel-certified ceiling `33` unique collapse & ceiling `35` three-cycle collapse (`Ceiling.lean`, `Triple.lean`)**: `thirty_three_explicit`, `thirty_five_transcendental`, and `unrestricted_round_two`.
+  - **Universal `8 ∣ p` eventual-period law (`Period.lean`)**: `test_period_eight` (plus Python exclusion of all 8-cycle starts `b_0 < 2^112` in `experiments/diagonal.py`).
+- **`global-automaton/` (`18` declarations in `GlobalUnconditionalCore.lean`)**: universal 2-adic parity alternation and mod-4/mod-8 reflection automaton, doubly-exponential wave denominator exclusion, and universal input step-parity flip `odd_unit_sub_parity`.
+- **`synthesis-wave/` (`67` local modules, `885` declarations)** & **`crt-ladder/` (`MonotoneLogLog.lean`, `UncancelledBarrier.lean`, `RiseTwoBounded.lean`)**: single-real `PowerTest` equivalences, complex branch-point derivative bound (`IntersectionBranch.lean`), log-log growth endpoints, and unconditional `a_{i+1} ≤ a_i + 2` boundedness.

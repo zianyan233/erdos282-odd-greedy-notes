@@ -1,0 +1,152 @@
+Upstream 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+4533688d6305f09fc60e33202f610d5ccc38b1cfcab7e52619b4f3bd43cae18a  $FORMAL_CONJECTURES_DIR/FormalConjectures/ErdosProblems/282.lean
+leanprover/lean4:v4.33.1
+Python 3.12.3
+Local Lean sources passed proof-token check
+c9a0a7c4337e2d04666e398fc85544e3381b361be7d8b21766c93a3768ad7690  proofs/AuditR2.lean
+'OddAudit.upstream' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddAudit.Trace.periodic_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddAudit.Trace.even_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddAudit.Trace.period_mod_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddAudit.Trace.rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddAudit.Trace.two_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddAudit.Trace.two_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddAudit.Trace.two_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddAudit.Trace.two_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+proofs/AuditR2.lean: OK
+Lean passed proofs/AuditR2.lean  (9 axiom reports)
+0f1164416d1a8857acdb69898300cddf8a7ac2e23039ebcb3bb305307477ba7a  proofs/AuditSymbolR2.lean
+'OddAudit.Trace.transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddAudit.Trace.flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddAudit.Trace.edge_return' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddAudit.Trace.square_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+proofs/AuditSymbolR2.lean: OK
+Lean passed proofs/AuditSymbolR2.lean  (4 axiom reports)
+8dcec745504d418344606c7d02e0c19f86bd5a720ca7c4beaec217eba4e336cb  proofs/MobiusR2.lean
+'OddProjective.integral_coeffs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddProjective.gap_coeffs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddProjective.reciprocal_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.MobiusR2.0.OddProjective.cyclic_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddProjective.projective' depends on axioms: [propext, Classical.choice, Quot.sound]
+proofs/MobiusR2.lean: OK
+Lean passed proofs/MobiusR2.lean  (5 axiom reports)
+8b6be7a2ac5596de2dee740ef86ae5415098bf995bd9516f32cce862b07b07fc  proofs/AuditLocalR2.lean
+'OddAudit.Trace.two_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddAudit.Trace.phase_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddAudit.Trace.phase_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddAudit.Trace.no_periodic_residues' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddAudit.Trace.no_sampled_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddAudit.Trace.no_finite_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddAudit.Trace.no_integer_polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+proofs/AuditLocalR2.lean: OK
+Lean passed proofs/AuditLocalR2.lean  (7 axiom reports)
+75c16e04cb392714bb714e9ba16bab0c8a6acb6c90df83db4d18ba401cd94a74  proofs/HeightR2.lean
+'OddBlock.den_perturb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddBlock.same_den_between' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddBlock.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddTrunc.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddTrunc.prefix_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddTrunc.large_label' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddTrunc.cofactor_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+proofs/HeightR2.lean: OK
+Lean passed proofs/HeightR2.lean  (7 axiom reports)
+523d19b7ba52ccd177f648ca5bb7d3960fabcc309ee446001f3f035ccbdd41d1  proofs/InverseR2.lean
+'OddInverseR2.block_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddInverseR2.block_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddInverseR2.reverse_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+proofs/InverseR2.lean: OK
+Lean passed proofs/InverseR2.lean  (3 axiom reports)
+a4fa845129193188b051b64dfd8e84e77e6d6f4fdae93e2f5e4a63472cda098e  proofs/UpstreamR2.lean
+'OddProjective.label_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddProjective.law_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddProjective.termination_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+proofs/UpstreamR2.lean: OK
+Lean passed proofs/UpstreamR2.lean  (3 axiom reports)
+f04b372d89aadacb3c0e3d5c7d85056c4591a6a9b67b903d107645cf09e296d5  proofs/BudgetR2.lean
+'OddBudget.weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddBudget.support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddBudget.cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddBudget.terminate_of_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddBudget.terminate_of_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddBudget.terminate_of_two_primes' depends on axioms: [propext, Classical.choice, Quot.sound]
+proofs/BudgetR2.lean: OK
+Lean passed proofs/BudgetR2.lean  (6 axiom reports)
+All eight modules passed with 44 standard axiom reports
+
+Running python3 height2/check.py
+698c1a9dfa0e9b894786ced2f2ca2f8e0eb50eeb06756df622bb9e5a34657857  height2/check.py
+k | fixed block optimum or reciprocal bit length | tied words | search nodes
+1 | 2/5 | 1 | 3
+independent interval intersections for k=2 24 [(3, 9), (5, 9)]
+2 | 1/15 | 2 | 7
+independent interval intersections for k=3 770 [(3, 9, 35)]
+3 | 6/1645 | 1 | 8
+4 | 15/1197773 | 1 | 10
+5 | 830/5574025704417 | 1 | 10
+6 | floor(1/r) has 66 bits | 1 | 12
+7 | floor(1/r) has 131 bits | 1 | 14
+8 | floor(1/r) has 262 bits | 1 | 16
+9 | floor(1/r) has 524 bits | 1 | 18
+10 | floor(1/r) has 1047 bits | 1 | 20
+distinct prime examples | min r/a | exact fresh steps
+[17, 149, 11113, 61749397] | 1.7618907614 | 4
+[101, 5101, 13010143, 84631910440237] | 1.9617304712 | 4
+[997, 497011, 123509967083] | 1.9959779601 | 3
+[10007, 50070029, 1253503902030439] | 1.9996002599 | 3
+prime local ratios checked 750
+truncated-weight step checks 54552
+
+Running python3 inverse2/check.py
+a4892969fee76911b0ac6aa1897de897f8757d8fda52c9ab7896145e732240fb  inverse2/check.py
+fresh starts 1003
+blocks by length 1 through 4 869 645 410 234
+exact polynomial, degree, derivative and reciprocal checks passed
+
+Running python3 dynamics2/curves.py
+9a18ca73717f3c71b8c1af53e58d627db32a5b11bb39e489a7338efc1cdfef45  dynamics2/curves.py
+SymPy 1.14.0
+possible (norm,trace) [(-1, 1)]
+squarefree sextic -v**6 + 3*v**4 + 45*v**2 - 31
+squarefree sextic u**6 - 3*u**4 - 45*u**2 + 63
+quadratic example at p = 43, second discriminants [8, 12] both nonsquares
+symbolic checks passed
+
+Running python3 dynamics2/check.py
+72c2c08cb3c080eabdc86625ee895f858da3b24f093535a1146dba50d86c064e  dynamics2/check.py
+pairs with first numerator <100 39 first five [(26, 43), (26, 49), (37, 62), (38, 61), (38, 67)]
+A C 26 43 odd support [(13, 13), (43, 43)]
+cycles | number of classes | least initial label | least initial denominator
+1 8 357 9239
+2 32 60015 1560347
+3 128 2924331 76032563
+4 512 258320939 6716344371
+5 2048 2891910807 75189680939
+6 8192 11836390363727 307746149456859
+7 32768 4618387410681089 120078072677708271
+8 131072 155545967276138081 4044195149179590063
+9 524288 58548652684095171917 1522264969786474469799
+10 2097152 2587091536956909440217 67264379960879645445599
+11 8388608 1503136070866535778581435 39081537842529930243117267
+12 33554432 503463493993708873084347413 13090050843836430700193032695
+13 134217728 20700036116993234005324943681 538200939041824084138448535663
+direct replay through 6 cycles and exhaustive first cycle passed
+A C 26 49 odd support [(7, 49), (13, 13)]
+cycles | number of classes | least initial label | least initial denominator
+1 8 527 13653
+2 32 93333 2426609
+3 128 24645003 640770029
+4 512 1027345209 26710975385
+5 2048 224955406475 5848840568301
+6 8192 11748401185463 305458430821989
+direct replay through 6 cycles and exhaustive first cycle passed
+A C 37 62 odd support [(31, 31), (37, 37)]
+cycles | number of classes | least initial label | least initial denominator
+1 8 423 15589
+2 32 211989 7843531
+3 128 58981457 2182313847
+4 512 13479188853 498729987499
+5 2048 7254964759257 268433696092447
+6 8192 252216516242825 9332011100984463
+direct replay through 6 cycles and exhaustive first cycle passed
+all exact CRT checks passed
+Verification complete. The full problem is open here.
