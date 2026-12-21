@@ -35,3 +35,11 @@ This repository contains partial structural results, obstructions, Lean 4 formal
   - **Universal `8 ∣ p` eventual-period law (`Period.lean`)**: `test_period_eight` (plus Python exclusion of all 8-cycle starts `b_0 < 2^112` in `experiments/diagonal.py`).
 - **`global-automaton/` (`18` declarations in `GlobalUnconditionalCore.lean`)**: universal 2-adic parity alternation and mod-4/mod-8 reflection automaton, doubly-exponential wave denominator exclusion, and universal input step-parity flip `odd_unit_sub_parity`.
 - **`synthesis-wave/` (`67` local modules, `885` declarations)** & **`crt-ladder/` (`MonotoneLogLog.lean`, `UncancelledBarrier.lean`, `RiseTwoBounded.lean`)**: single-real `PowerTest` equivalences, complex branch-point derivative bound (`IntersectionBranch.lean`), log-log growth endpoints, and unconditional `a_{i+1} ≤ a_i + 2` boundedness.
+
+
+## 2026-12-21 5-Lane Core Update (`updates/2026-12-21/`)
+
+**Still `OPEN_PARTIAL`** (`1,663` new audited declarations, `0 sorry`, `0 native_decide`, `0` warnings, standard axioms `[propext, Classical.choice, Quot.sound]`):
+- **`ceiling42-and-prime-support/` (`1,395` declarations)**: kernel-certified ceiling `35 → 42` classification (`unrestricted_round_three`, threshold `43`) and universal two-odd-prime (`≥ 1` prime `≡ 3 mod 4`) period-`8m` support theorem (`PrimeSupport.lean`).
+- **`periodic-irrationality-and-cycles/` (`200` declarations)**: uniform polynomial irrationality measures and degree-256 integer-polynomial bounds for every eventually periodic word (`Periodic.lean`, `Ramification.lean`), plus Python CRT exclusion `b_0 ≥ 2^120` on cycles 1 and 2.
+- **`direct-slices-and-waves/` (`68` declarations)**: direct unconditional upstream termination for `20/21 ≈ 95.24%` of odd `b ≥ 3` on `2/b`, `20/21 ≈ 95.24%` of reduced odd `b > 3` (`61/63 ≈ 96.83%` of all odd `b > 3`) on `3/b`, `16/21 ≈ 76.19%` on `4/b`, sharp 3-step infinite families for all odd numerators `a ≥ 3` (`UpstreamDirectSlices.lean`), and all-word wave transcendence (`GlobalWaveTranscendence.lean`).

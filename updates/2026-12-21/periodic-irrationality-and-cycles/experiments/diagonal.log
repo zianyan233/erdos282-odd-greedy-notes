@@ -1,0 +1,15 @@
+cycle 1, p=5 depth=12, 512 classes
+cycle 1, p=17 depth=6, 512 classes
+cycle 1, p=19 depth=1, 1 classes
+cycle 1, p=2 depth=1, 1 classes
+cycle 1, p=29 depth=18, 524288 classes
+CRT modulus 47128231071983545788882728847255161621093750, pairs 137438953472, hits 3831, sum 2557204862434420939077331080111926100563, last rejection 26
+cycle 1 excludes all positive b0 below 2^120 for infinite chains
+cycle 2, p=13 depth=8, 512 classes
+cycle 2, p=2 depth=20, 16 classes
+cycle 2, p=17 depth=2, 12 classes
+cycle 2, p=19 depth=1, 2 classes
+cycle 2, p=23 depth=1, 2 classes
+cycle 2, p=29 depth=17, 131072 classes
+CRT modulus 783956518816653014833860284513626897333092352, pairs 51539607552, hits 115, sum 84720970521413259310287721623464356519, last rejection 50
+cycle 2 excludes all positive b0 below 2^120 for infinite chains

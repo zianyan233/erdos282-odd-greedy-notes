@@ -1,0 +1,972 @@
+Upstream 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+4533688d6305f09fc60e33202f610d5ccc38b1cfcab7e52619b4f3bd43cae18a  FormalConjectures/ErdosProblems/282.lean
+cycle 0: 32768 classes mod 712520605761536, 199 below 2^42, rejected by p=13
+cycle 1: 8192 classes mod 92237399311250, 434 below 2^42, rejected by p=29
+cycle 2: 16384 classes mod 189135192656330752, 98 below 2^50, rejected by p=29
+Using the compiled reference chain from <workspace>/../wsl-gemini-20261221-lane3-odd-global-slices/.build_cache
+110deba65adeedbde844b5ebff960b143abd5a161069e1b5e29f6f04be911f6a  Global.olean
+efe1146d8c93b660d7076d4b8456b2772f0c9f7505156a42086775ec381dd1ce  Period.olean
+Using cached ceiling and window support 74d2674e53949b5a7c91c4fb7b361a7e149d564aff89a7fd9948996356f0813d  -
+Source scan clean. Auditing 200 declarations in 19 source files.
+Compiling AllProofs with warningAsError
+06287f47c07cbeac6f645e7331990d2892aac83257497dacf5c6a4ab34874e6e  proofs/AlgebraicWindows.lean
+0248785926702b85806605a1746b896c91ad9f6d2d754c2f9f3defeddafa0020  proofs/Alternation.lean
+6c4ea209546ffa567918f7a28abbfe3e8bca22c928776d06b18f0087ec16d9c1  proofs/Binary.lean
+1a73adf951b8afdbeeefb1f136f26c572adce9f4fc330399f8c4bcd1b9aef956  proofs/Bound0.lean
+b10c32178022fa44daf0378e4c737f953f9281823db977753c6bd1be9e365dbc  proofs/Bound1.lean
+971aeb94d2ba5959850971faf3642a1dcbeb0d538a5be79614dce6f27682796d  proofs/Bound2.lean
+4dd767fa10792b00e906c3248ba2efdb90d2f93bd8ddbf57e558d24d67cb5701  proofs/Coupled.lean
+8b04cddd3ce037320d252004330732a089984ccbbe34c01076e005e658c066f4  proofs/CrtEngine.lean
+540062a5728e980dcad9bfa4e7ae7d1888a283c24671dfefdc0c6e078e529a81  proofs/CycleArithmetic.lean
+963d3af3bfbbccac7c011ee9620f4764b38c55c3b83be7cc4d7207170a99cd7c  proofs/ExpansionLaw.lean
+507ba1e31c9c8cfc708bd13ad5d4923586ee81a8b52e4846c97ab1c1a18c55ac  proofs/Isometry.lean
+b94b08cb48d7af43addba67d141a94a12a373b19ad8651c7d99675fbdd67068e  proofs/Joint.lean
+78f607d4f13d1aaa749f52410bdba13d3fc5fd61bbb7c4ac51a4533659d0cd1f  proofs/OutsidePrimes.lean
+d2e2898ef27e89a4a79acad095b87770eca9477d7e264b3e10f811e207a60111  proofs/Periodic.lean
+86fa23c7e23295770a2aae4487979de9ed1cb0d5e14b89b3f9f229d45dbdd08f  proofs/PolynomialValues.lean
+4b3d6b432e7a81247ef8a9758bcb4d71c4f4d867e4a08508019050373d87733b  proofs/Probe.lean
+ee11a05c449aab6fa56ff40eeb6f85ddf376c31315876c8acea404983092fcad  proofs/Ramification.lean
+53bb3e3838d35fb6a80e03d336016518453d7b4028e1bbb648d8fe21294a483d  proofs/Reduction.lean
+38d711e8db4a894af6aa0b83dff57af933a2e35a7927c3a5137dd00d372ee108  proofs/Seventeen.lean
+PASS AllProofs
+OddGreedy.PowerTest.Windows.Alternating (a : ℕ → ℕ) : Prop
+'OddGreedy.PowerTest.Windows.Alternating' does not depend on any axioms
+OddGreedy.PowerTest.Windows.parity_pair {a : ℕ → ℕ} (hb : OddGreedy.PowerTest.Windows.Alternating a) (i : ℕ) :
+  ∃ j, 2 * i ≤ j ∧ j < 2 * i + 2 ∧ OddGreedy.PowerTest.Moving.selected a j
+'OddGreedy.PowerTest.Windows.parity_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddGreedy.PowerTest.Windows.parity_many {a : ℕ → ℕ} (ha : OddGreedy.PowerTest.Word a)
+  (hb : OddGreedy.PowerTest.Windows.Alternating a) (m : ℕ) :
+  ∃ S,
+    S.card = m ∧
+      ∀ y ∈ S,
+        ∃ x,
+          (Polynomial.aeval x) (OddGreedy.PowerTest.Moving.block (OddGreedy.PowerTest.Moving.letter a ha) (2 * m)) = y ∧
+            (Polynomial.aeval x)
+                (Polynomial.derivative
+                  (OddGreedy.PowerTest.Moving.block (OddGreedy.PowerTest.Moving.letter a ha) (2 * m))) =
+              0
+'OddGreedy.PowerTest.Windows.parity_many' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddGreedy.PowerTest.Windows.parity_incompatible {a : ℕ → ℕ} {f g : ℕ → ℝ*} (h : OddGreedy.PowerTest.Moving.Frame a f g)
+  (hb : OddGreedy.PowerTest.Windows.Alternating a) {N : ℕ}
+  (hN :
+    ∀ (s : ℕ),
+      ∃ c, (∃ j, c j ≠ 0) ∧ ∑ j, (algebraMap ↥OddGreedy.PowerTest.Moving.F ℝ*) (c j) * (g s ^ ↑j.1 * f s ^ ↑j.2) = 0) :
+  False
+'OddGreedy.PowerTest.Windows.parity_incompatible' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddGreedy.PowerTest.Windows.Small (d : ℕ) (H y : ℝ) : Prop
+'OddGreedy.PowerTest.Windows.Small' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddGreedy.PowerTest.Windows.Small.rational {R : ℝ} {p : ℤ} {q : ℕ} (hp : |↑p / ↑q| ≤ R) (hq : 0 < q) (hl : ↑q ≤ R) :
+  OddGreedy.PowerTest.Windows.Small 1 R (↑p / ↑q)
+'OddGreedy.PowerTest.Windows.Small.rational' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddGreedy.PowerTest.Windows.Small.push {d : ℕ} {R x y : ℝ} (h : OddGreedy.PowerTest.Windows.Small d R y) (m Q : ℕ)
+  (hq : 0 < Q) (hl : R ^ m * ↑Q ≤ x) : OddGreedy.PowerTest.Windows.Small d x (y ^ m / ↑Q)
+'OddGreedy.PowerTest.Windows.Small.push' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddGreedy.PowerTest.Windows.Small.vanish {d : ℕ} {R y : ℝ} (h : OddGreedy.PowerTest.Windows.Small d R y) (hr : 1 ≤ R)
+  {b N : ℕ} (hb : ↑b ≤ R) {c : OddGreedy.PowerTest.Mahler.Box N → ℤ} (hc : ∑ j, |↑(c j)| ≤ R ^ N)
+  (hs : |(R ^ (1 + 5 * d)) ^ N * OddGreedy.PowerTest.Mahler.form c y b| < 1) : OddGreedy.PowerTest.Mahler.form c y b = 0
+'OddGreedy.PowerTest.Windows.Small.vanish' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddGreedy.PowerTest.Windows.incompatible {v : ℕ → ℕ} {f : ℕ → ℕ → ℕ} {g : ℕ → ℕ → ℝ}
+  (hf : OddGreedy.PowerTest.Moving.Frame v (fun s => Hyperreal.ofSeq fun n => ↑(f s n)) fun s => Hyperreal.ofSeq (g s))
+  (hb : OddGreedy.PowerTest.Windows.Alternating v) (d e : ℕ) (he : 1 ≤ e)
+  (height : ∀ (s n : ℕ), 2 ^ 2 ^ (n + s) ≤ ↑(f s n))
+  (hg : ∀ (s n : ℕ), OddGreedy.PowerTest.Windows.Small d (↑(f s n) ^ e) (g s n)) : False
+'OddGreedy.PowerTest.Windows.incompatible' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddGreedy.PowerTest.Windows.scale_le {a b : ℕ → ℕ} {t : ℝ} (h : OddGreedy.PowerTest.Moving.Data a b t) (i : ℕ) :
+  4 * OddGreedy.PowerTest.cap a i * OddGreedy.PowerTest.scale a i ≤ b i
+'OddGreedy.PowerTest.Windows.scale_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddGreedy.PowerTest.Windows.size {a b : ℕ → ℕ} {t : ℝ} (h : OddGreedy.PowerTest.Moving.Data a b t) (i : ℕ) :
+  2 ^ 2 ^ i ≤ ↑(b i) ∧ 2 ≤ t ^ 2 ^ i ∧ ↑(OddGreedy.PowerTest.scale a i) ≤ t ^ 2 ^ i ∧ t ^ 2 ^ i ≤ ↑(b i) ^ 3
+'OddGreedy.PowerTest.Windows.size' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddGreedy.PowerTest.Windows.suffix {a b v : ℕ → ℕ} {t : ℝ} (h : OddGreedy.PowerTest.Moving.Data a b t) (i : ℕ)
+  (hv : OddGreedy.PowerTest.Moving.tail a i = v) :
+  OddGreedy.PowerTest.Word v ∧ OddGreedy.PowerTest.Chain v (OddGreedy.PowerTest.Moving.tail b i)
+'OddGreedy.PowerTest.Windows.suffix' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddGreedy.PowerTest.Windows.aligned {a b v : ℕ → ℕ} {t : ℝ} (h : OddGreedy.PowerTest.Moving.Data a b t) (i : ℕ)
+  (hv : OddGreedy.PowerTest.Moving.tail a i = v) (k : ℕ) : v k * b (i + (k + 1)) = b (i + k) * (b (i + k) + v (k + 1))
+'OddGreedy.PowerTest.Windows.aligned' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddGreedy.PowerTest.Windows.shifted (a : ℕ → ℕ) (i k : ℕ) (y : ℝ) : ℝ
+'OddGreedy.PowerTest.Windows.shifted' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddGreedy.PowerTest.Windows.squared {a v : ℕ → ℕ} (ha : OddGreedy.PowerTest.Word a) (i : ℕ)
+  (hv : OddGreedy.PowerTest.Moving.tail a i = v) (k : ℕ) (y : ℝ) :
+  OddGreedy.PowerTest.Windows.shifted a i k y ^ 2 = 2 * ↑(v k) * OddGreedy.PowerTest.Windows.shifted a i (k + 1) y
+'OddGreedy.PowerTest.Windows.squared' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddGreedy.PowerTest.Windows.near {a b : ℕ → ℕ} {t : ℝ} (h : OddGreedy.PowerTest.Moving.Data a b t) (i k N : ℕ)
+  (hk : k ≤ N) {y : ℝ} (hy : |t ^ 2 ^ i - y| * (t ^ 2 ^ i) ^ (2 * 2 ^ N) ≤ 1) :
+  |OddGreedy.PowerTest.Windows.shifted a i k y - 2 * ↑(b (i + k)) - ↑(a (i + k + 1))| ≤ 2
+'OddGreedy.PowerTest.Windows.near' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddGreedy.PowerTest.Windows.push_height {a b : ℕ → ℕ} {t : ℝ} (h : OddGreedy.PowerTest.Moving.Data a b t) (i k C d : ℕ)
+  {y : ℝ} (hy : OddGreedy.PowerTest.Windows.Small d ((t ^ 2 ^ i) ^ C) y) :
+  OddGreedy.PowerTest.Windows.Small d (↑(b (i + k)) ^ (3 * (C + 1))) (OddGreedy.PowerTest.Windows.shifted a i k y)
+'OddGreedy.PowerTest.Windows.push_height' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddGreedy.PowerTest.Windows.finite_value (u : ℕ → ℕ) (L : ℕ) (h : ∀ᶠ (n : ℕ) in OddGreedy.PowerTest.Moving.U, u n ≤ L) :
+  ∃ x, ∀ᶠ (n : ℕ) in OddGreedy.PowerTest.Moving.U, u n = x
+'OddGreedy.PowerTest.Windows.finite_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddGreedy.PowerTest.Windows.cluster (u : ℕ → ℕ → ℕ) (hu : ∀ (n : ℕ), OddGreedy.PowerTest.Word (u n)) (K : ℕ)
+  (hk : ∀ (n : ℕ), u n 0 ≤ K) (hp : ∀ (n : ℕ), OddGreedy.PowerTest.Windows.Alternating (u n)) :
+  ∃ v,
+    OddGreedy.PowerTest.Word v ∧
+      OddGreedy.PowerTest.Windows.Alternating v ∧ ∃ I, ∀ (n : ℕ), n ≤ I n ∧ ∀ k ≤ 2 * n + 1, u (I n) k = v k
+'OddGreedy.PowerTest.Windows.cluster' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddGreedy.PowerTest.Windows.bounded_symbol (K C d : ℕ) :
+  ∃ D,
+    ∀ (a : ℕ → ℕ),
+      OddGreedy.PowerTest.Word a →
+        ∀ (t : ℝ),
+          OddGreedy.PowerTest.Test a t →
+            ∀ (i : ℕ),
+              a i ≤ K →
+                ∀ (y : ℝ),
+                  OddGreedy.PowerTest.Windows.Small d ((t ^ 2 ^ i) ^ C) y → 1 < |t ^ 2 ^ i - y| * (t ^ 2 ^ i) ^ D
+'OddGreedy.PowerTest.Windows.bounded_symbol' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddGreedy.PowerTest.Windows.common_tail {a : ℕ → ℕ} (ha : OddGreedy.PowerTest.Word a) (v : ℕ → ℕ) (C d : ℕ) :
+  ∃ D,
+    ∀ (t : ℝ),
+      OddGreedy.PowerTest.Test a t →
+        ∀ (i : ℕ),
+          OddGreedy.PowerTest.Moving.tail a i = v →
+            ∀ (y : ℝ), OddGreedy.PowerTest.Windows.Small d ((t ^ 2 ^ i) ^ C) y → 1 < |t ^ 2 ^ i - y| * (t ^ 2 ^ i) ^ D
+'OddGreedy.PowerTest.Windows.common_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddGreedy.PowerTest.Windows.EventuallyPeriodic (a : ℕ → ℕ) : Prop
+'OddGreedy.PowerTest.Windows.EventuallyPeriodic' does not depend on any axioms
+OddGreedy.PowerTest.Windows.finite_tails {a : ℕ → ℕ} (hp : OddGreedy.PowerTest.Windows.EventuallyPeriodic a) :
+  ∃ L, ∀ (i : ℕ), ∃ j < L, OddGreedy.PowerTest.Moving.tail a i = OddGreedy.PowerTest.Moving.tail a j
+'OddGreedy.PowerTest.Windows.finite_tails' depends on axioms: [propext, Quot.sound]
+OddGreedy.PowerTest.Windows.algebraic_measure {a : ℕ → ℕ} (ha : OddGreedy.PowerTest.Word a)
+  (hp : OddGreedy.PowerTest.Windows.EventuallyPeriodic a) (C d : ℕ) :
+  ∃ D,
+    ∀ (t : ℝ),
+      OddGreedy.PowerTest.Test a t →
+        ∀ (n : ℕ) (y : ℝ),
+          OddGreedy.PowerTest.Windows.Small d ((t ^ 2 ^ n) ^ C) y → 1 < |t ^ 2 ^ n - y| * (t ^ 2 ^ n) ^ D
+'OddGreedy.PowerTest.Windows.algebraic_measure' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddGreedy.PowerTest.Windows.Bound (C D : ℕ) (t : ℝ) : Prop
+'OddGreedy.PowerTest.Windows.Bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddGreedy.PowerTest.Windows.test_dyadic_measure {a : ℕ → ℕ} (ha : OddGreedy.PowerTest.Word a)
+  (hp : OddGreedy.PowerTest.Windows.EventuallyPeriodic a) (C : ℕ) :
+  ∃ D,
+    ∀ (t : ℝ),
+      OddGreedy.PowerTest.Test a t →
+        ∀ (n : ℕ) (p : ℤ) (q : ℕ), 0 < q → ↑q ≤ (t ^ 2 ^ n) ^ C → 1 < |t ^ 2 ^ n - ↑p / ↑q| * (t ^ 2 ^ n) ^ D
+'OddGreedy.PowerTest.Windows.test_dyadic_measure' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddGreedy.PowerTest.Windows.periodic_cycle (r : ℕ) :
+  OddGreedy.PowerTest.Windows.EventuallyPeriodic (OddGreedy.Wide.cycle r)
+'OddGreedy.PowerTest.Windows.periodic_cycle' depends on axioms: [propext, Quot.sound]
+OddGreedy.PowerTest.Windows.cycles_measure (C : ℕ) :
+  ∃ D, ∀ r < 3, ∀ (t : ℝ), OddGreedy.PowerTest.Test (OddGreedy.Wide.cycle r) t → OddGreedy.PowerTest.Windows.Bound C D t
+'OddGreedy.PowerTest.Windows.cycles_measure' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddGreedy.PowerTest.Windows.heightAtMost (P : Polynomial ℤ) (H : ℝ) : Prop
+'OddGreedy.PowerTest.Windows.heightAtMost' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddGreedy.PowerTest.Windows.crossing {F : ℝ → ℝ} (hf : Continuous F) {a b : ℝ} (hab : a ≤ b)
+  (h : F a ≤ 0 ∧ 0 ≤ F b ∨ F b ≤ 0 ∧ 0 ≤ F a) : ∃ y ∈ Set.Icc a b, F y = 0
+'OddGreedy.PowerTest.Windows.crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddGreedy.PowerTest.Windows.local_step (P : Polynomial ℝ) {x δ B : ℝ} (hd : 0 < δ) (hb : 0 < B)
+  (hs : |Polynomial.eval x P| < B * δ) :
+  (∃ y, |x - y| ≤ δ ∧ Polynomial.eval y P = 0) ∨ ∃ y, |x - y| ≤ δ ∧ |Polynomial.eval y (Polynomial.derivative P)| < B
+'OddGreedy.PowerTest.Windows.local_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddGreedy.PowerTest.Windows.deriv_height {P : Polynomial ℤ} {H : ℝ} {d : ℕ}
+  (hh : OddGreedy.PowerTest.Windows.heightAtMost P H) (hd : P.natDegree ≤ d) :
+  OddGreedy.PowerTest.Windows.heightAtMost (Polynomial.derivative P) (H * ↑d)
+'OddGreedy.PowerTest.Windows.deriv_height' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddGreedy.PowerTest.Windows.toEval (P : Polynomial ℤ) (x : ℝ) :
+  (Polynomial.aeval x) P = Polynomial.eval x (Polynomial.map (algebraMap ℤ ℝ) P)
+'OddGreedy.PowerTest.Windows.toEval' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddGreedy.PowerTest.Windows.nearby_root {x δ H : ℝ} (hδ : 0 < δ) (hu : δ ≤ 1) (d : ℕ) {P : Polynomial ℤ} (hp : P ≠ 0)
+  (hd : P.natDegree ≤ d) (hh : OddGreedy.PowerTest.Windows.heightAtMost P H) (hs : |(Polynomial.aeval x) P| < δ ^ d) :
+  ∃ Q,
+    Q ≠ 0 ∧
+      Q.natDegree ≤ d ∧
+        OddGreedy.PowerTest.Windows.heightAtMost Q (H * ↑d.factorial) ∧
+          ∃ y, |x - y| ≤ ↑d * δ ∧ (Polynomial.aeval y) Q = 0
+'OddGreedy.PowerTest.Windows.nearby_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddGreedy.PowerTest.Windows.root_house {P : Polynomial ℤ} {H : ℝ} (hp : P ≠ 0)
+  (hh : OddGreedy.PowerTest.Windows.heightAtMost P H) {K : Type} [Field K] [NumberField K] (z : K)
+  (hz : (Polynomial.aeval z) P = 0) : NumberField.house z ≤ H + 1
+'OddGreedy.PowerTest.Windows.root_house' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddGreedy.PowerTest.Windows.small_of_root {P : Polynomial ℤ} {H y : ℝ} {d : ℕ} (hp : P ≠ 0) (hd : P.natDegree ≤ d)
+  (hh : OddGreedy.PowerTest.Windows.heightAtMost P H) (he : (Polynomial.aeval y) P = 0) :
+  OddGreedy.PowerTest.Windows.Small d (H + 1) y
+'OddGreedy.PowerTest.Windows.small_of_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddGreedy.PowerTest.Windows.value_of_separation {x : ℝ} {E C d : ℕ} (hx : 2 ≤ x)
+  (hE : ∀ (y : ℝ), OddGreedy.PowerTest.Windows.Small d (x ^ (C + d.factorial + 1)) y → 1 < |x - y| * x ^ E)
+  (P : Polynomial ℤ) (hne : P ≠ 0) (hd : P.natDegree ≤ d) (hh : OddGreedy.PowerTest.Windows.heightAtMost P (x ^ C)) :
+  1 < |(Polynomial.aeval x) P| * x ^ ((E + d) * d + 1)
+'OddGreedy.PowerTest.Windows.value_of_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddGreedy.PowerTest.Windows.polynomial_symbol (K C d : ℕ) :
+  ∃ D,
+    ∀ (a : ℕ → ℕ),
+      OddGreedy.PowerTest.Word a →
+        ∀ (t : ℝ),
+          OddGreedy.PowerTest.Test a t →
+            ∀ (n : ℕ),
+              a n ≤ K →
+                ∀ (P : Polynomial ℤ),
+                  P ≠ 0 →
+                    P.natDegree ≤ d →
+                      OddGreedy.PowerTest.Windows.heightAtMost P ((t ^ 2 ^ n) ^ C) →
+                        1 < |(Polynomial.aeval (t ^ 2 ^ n)) P| * (t ^ 2 ^ n) ^ D
+'OddGreedy.PowerTest.Windows.polynomial_symbol' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddGreedy.PowerTest.Windows.polynomial_measure {a : ℕ → ℕ} (ha : OddGreedy.PowerTest.Word a)
+  (hp : OddGreedy.PowerTest.Windows.EventuallyPeriodic a) (C d : ℕ) :
+  ∃ D,
+    ∀ (t : ℝ),
+      OddGreedy.PowerTest.Test a t →
+        ∀ (n : ℕ) (P : Polynomial ℤ),
+          P ≠ 0 →
+            P.natDegree ≤ d →
+              OddGreedy.PowerTest.Windows.heightAtMost P ((t ^ 2 ^ n) ^ C) →
+                1 < |(Polynomial.aeval (t ^ 2 ^ n)) P| * (t ^ 2 ^ n) ^ D
+'OddGreedy.PowerTest.Windows.polynomial_measure' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddGreedy.PowerTest.Returns.modulus (r : ℕ) : ℕ
+'OddGreedy.PowerTest.Returns.modulus' does not depend on any axioms
+OddGreedy.PowerTest.Returns.mass (r : ℕ) : ℕ
+'OddGreedy.PowerTest.Returns.mass' does not depend on any axioms
+OddGreedy.PowerTest.Returns.weight (r k : ℕ) : ℕ
+'OddGreedy.PowerTest.Returns.weight' depends on axioms: [propext]
+OddGreedy.PowerTest.Returns.cost (r k : ℕ) : ℕ
+'OddGreedy.PowerTest.Returns.cost' depends on axioms: [propext]
+OddGreedy.PowerTest.Returns.total (r : ℕ) : ℕ → ℕ
+'OddGreedy.PowerTest.Returns.total' depends on axioms: [propext]
+OddGreedy.PowerTest.Returns.tables {r : ℕ} (hr : r < 3) (k : ℕ) :
+  OddGreedy.PowerTest.Returns.weight r k * OddGreedy.Wide.cycle r k = OddGreedy.PowerTest.Returns.modulus r ∧
+    OddGreedy.PowerTest.Returns.cost r k * OddGreedy.Wide.cycle r k = OddGreedy.PowerTest.Returns.weight r (k + 1) ∧
+      OddGreedy.PowerTest.Returns.cost r k * OddGreedy.Wide.cycle r (k + 1) = OddGreedy.PowerTest.Returns.weight r k ∧
+        (OddGreedy.Wide.cycle r k).Coprime (OddGreedy.Wide.cycle r (k + 1))
+'OddGreedy.PowerTest.Returns.tables' depends on axioms: [propext, Quot.sound]
+OddGreedy.PowerTest.Returns.letter_dvd {r : ℕ} (hr : r < 3) (k : ℕ) :
+  OddGreedy.Wide.cycle r k ∣ OddGreedy.PowerTest.Returns.modulus r
+'OddGreedy.PowerTest.Returns.letter_dvd' depends on axioms: [propext, Quot.sound]
+OddGreedy.PowerTest.Returns.initial {r : ℕ} (hr : r < 3) :
+  0 < OddGreedy.PowerTest.Returns.weight r 0 ∧
+    OddGreedy.PowerTest.Returns.weight r 0 ∣ OddGreedy.PowerTest.Returns.modulus r ∧
+      286 ≤ 128 * OddGreedy.PowerTest.cap (OddGreedy.Wide.cycle r) 0 ^ 3 ∧
+        OddGreedy.PowerTest.Returns.total r 8 = OddGreedy.PowerTest.Returns.mass r
+'OddGreedy.PowerTest.Returns.initial' depends on axioms: [propext]
+OddGreedy.PowerTest.Returns.law {r : ℕ} {b : ℕ → ℕ} (h : OddGreedy.PowerTest.Chain (OddGreedy.Wide.cycle r) b)
+  (i k : ℕ) :
+  OddGreedy.Wide.cycle r k * b (8 * i + (k + 1)) = b (8 * i + k) * (b (8 * i + k) + OddGreedy.Wide.cycle r (k + 1))
+'OddGreedy.PowerTest.Returns.law' depends on axioms: [propext, Quot.sound]
+OddGreedy.PowerTest.Returns.divides {r : ℕ} {b : ℕ → ℕ} (hr : r < 3)
+  (h : OddGreedy.PowerTest.Chain (OddGreedy.Wide.cycle r) b) {i j : ℕ} (hij : i ≤ j) : b i ∣ b j
+'OddGreedy.PowerTest.Returns.divides' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddGreedy.PowerTest.Returns.strict {r : ℕ} {b : ℕ → ℕ} (hr : r < 3)
+  (h : OddGreedy.PowerTest.Chain (OddGreedy.Wide.cycle r) b) : StrictMono b
+'OddGreedy.PowerTest.Returns.strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddGreedy.PowerTest.Returns.increasing {r : ℕ} {b : ℕ → ℕ} (hr : r < 3)
+  (h : OddGreedy.PowerTest.Chain (OddGreedy.Wide.cycle r) b) : StrictMono (OddGreedy.PowerTest.Dyadic.point b)
+'OddGreedy.PowerTest.Returns.increasing' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddGreedy.PowerTest.Returns.margin {r : ℕ} {b : ℕ → ℕ} (hr : r < 3)
+  (h : OddGreedy.PowerTest.Chain (OddGreedy.Wide.cycle r) b) (i : ℕ) : 286 ≤ OddGreedy.PowerTest.Dyadic.point b i
+'OddGreedy.PowerTest.Returns.margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddGreedy.PowerTest.Returns.local_unit {r : ℕ} {b : ℕ → ℕ} (hr : r < 3)
+  (h : OddGreedy.PowerTest.Chain (OddGreedy.Wide.cycle r) b) (i : ℕ) : (b i).Coprime (OddGreedy.Wide.cycle r i)
+'OddGreedy.PowerTest.Returns.local_unit' depends on axioms: [propext, Quot.sound]
+OddGreedy.PowerTest.Returns.unit {r : ℕ} {b : ℕ → ℕ} (hr : r < 3)
+  (h : OddGreedy.PowerTest.Chain (OddGreedy.Wide.cycle r) b) (i : ℕ) :
+  (b i).Coprime (OddGreedy.PowerTest.Returns.modulus r)
+'OddGreedy.PowerTest.Returns.unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddGreedy.PowerTest.Returns.total_add (r i k : ℕ) :
+  OddGreedy.PowerTest.Returns.total r (8 * i + k) =
+    OddGreedy.PowerTest.Returns.total r (8 * i) + OddGreedy.PowerTest.Returns.total r k
+'OddGreedy.PowerTest.Returns.total_add' depends on axioms: [propext, Quot.sound]
+OddGreedy.PowerTest.Returns.sum_mass {r : ℕ} (hr : r < 3) (i : ℕ) :
+  OddGreedy.PowerTest.Returns.total r (8 * i) = OddGreedy.PowerTest.Returns.mass r * i
+'OddGreedy.PowerTest.Returns.sum_mass' depends on axioms: [propext, Quot.sound]
+OddGreedy.PowerTest.Returns.telescope {r : ℕ} {b : ℕ → ℕ} (hr : r < 3)
+  (h : OddGreedy.PowerTest.Chain (OddGreedy.Wide.cycle r) b) (i k : ℕ) :
+  OddGreedy.PowerTest.Returns.weight r (k + 1) * b (8 * i + (k + 1)) =
+    OddGreedy.PowerTest.Returns.weight r k * b (8 * i + k) + OddGreedy.PowerTest.Returns.cost r k * b (8 * i + k) ^ 2
+'OddGreedy.PowerTest.Returns.telescope' depends on axioms: [propext, Quot.sound]
+OddGreedy.PowerTest.Returns.expansion {r : ℕ} {b : ℕ → ℕ} (hr : r < 3)
+  (h : OddGreedy.PowerTest.Chain (OddGreedy.Wide.cycle r) b) (i k : ℕ) :
+  ∃ w,
+    OddGreedy.PowerTest.Returns.weight r k * b (8 * i + k) =
+        OddGreedy.PowerTest.Returns.weight r 0 * OddGreedy.PowerTest.Dyadic.point b i +
+          OddGreedy.PowerTest.Dyadic.point b i ^ 2 * w ∧
+      OddGreedy.Wide.cycle r 0 ^ 2 * w ≡ OddGreedy.PowerTest.Returns.total r k [MOD
+        OddGreedy.PowerTest.Dyadic.point b i]
+'OddGreedy.PowerTest.Returns.expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddGreedy.PowerTest.Returns.turns {r : ℕ} {b : ℕ → ℕ} (hr : r < 3)
+  (h : OddGreedy.PowerTest.Chain (OddGreedy.Wide.cycle r) b) (i l : ℕ) :
+  ∃ w,
+    OddGreedy.PowerTest.Dyadic.point b (i + l) =
+        OddGreedy.PowerTest.Dyadic.point b i + OddGreedy.PowerTest.Dyadic.point b i ^ 2 * w ∧
+      OddGreedy.Wide.cycle r 0 ^ 2 * (OddGreedy.PowerTest.Returns.weight r 0 * w) ≡
+        OddGreedy.PowerTest.Returns.mass r * l [MOD OddGreedy.PowerTest.Dyadic.point b i]
+'OddGreedy.PowerTest.Returns.turns' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddGreedy.PowerTest.Returns.square_dvd {r : ℕ} {b : ℕ → ℕ} (hr : r < 3)
+  (h : OddGreedy.PowerTest.Chain (OddGreedy.Wide.cycle r) b) {i j : ℕ} (hij : i < j) :
+  OddGreedy.PowerTest.Dyadic.point b i ^ 2 ∣ OddGreedy.PowerTest.Dyadic.point b j - OddGreedy.PowerTest.Dyadic.point b i
+'OddGreedy.PowerTest.Returns.square_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddGreedy.PowerTest.Returns.precision {m x y c : ℕ} (he : x ≡ y [MOD m]) :
+  x * (x + c) ≡ y * (y + c) [MOD m * m.gcd (2 * x + c)]
+'OddGreedy.PowerTest.Returns.precision' depends on axioms: [propext, Quot.sound]
+OddGreedy.PowerTest.Returns.inverse (p a d : ℕ) : ℕ
+'OddGreedy.PowerTest.Returns.inverse' depends on axioms: [propext]
+OddGreedy.PowerTest.Returns.probe (r p : ℕ) : ℕ → ℕ → ℕ → ℕ → Bool
+'OddGreedy.PowerTest.Returns.probe' depends on axioms: [propext]
+OddGreedy.PowerTest.Returns.probe_ok {r p : ℕ} {b : ℕ → ℕ} (hr : r < 3)
+  (h : OddGreedy.PowerTest.Chain (OddGreedy.Wide.cycle r) b) (hp : Nat.Prime p)
+  (hd : p ∣ OddGreedy.PowerTest.Returns.modulus r) (i k m n : ℕ) :
+  OddGreedy.PowerTest.Returns.probe r p k m (b (8 * i + k) % m) n = true
+'OddGreedy.PowerTest.Returns.probe_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddGreedy.PowerTest.Returns.liftCheck (r p m n : ℕ) (s : List ℕ) (f : ℕ → Bool) : Bool
+'OddGreedy.PowerTest.Returns.liftCheck' depends on axioms: [propext]
+OddGreedy.PowerTest.Returns.lift_ok {r p : ℕ} {b : ℕ → ℕ} (hr : r < 3)
+  (h : OddGreedy.PowerTest.Chain (OddGreedy.Wide.cycle r) b) (hp : Nat.Prime p)
+  (hd : p ∣ OddGreedy.PowerTest.Returns.modulus r) {m n : ℕ} (hm : 0 < m) {s : List ℕ} (hs : b 0 % m ∈ s) {f : ℕ → Bool}
+  (hc : OddGreedy.PowerTest.Returns.liftCheck r p m n s f = true) : f (b 0 % (m * p)) = true
+'OddGreedy.PowerTest.Returns.lift_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddGreedy.PowerTest.Returns.compare {r : ℕ} {b : ℕ → ℕ} (hr : r < 3)
+  (h : OddGreedy.PowerTest.Chain (OddGreedy.Wide.cycle r) b) {i j t : ℕ}
+  (ht : t.Coprime (OddGreedy.PowerTest.Returns.modulus r))
+  (he : OddGreedy.PowerTest.Dyadic.point b i ≡ OddGreedy.PowerTest.Dyadic.point b j [MOD t]) (k : ℕ) :
+  b (8 * i + k) ≡ b (8 * j + k) [MOD t]
+'OddGreedy.PowerTest.Returns.compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddGreedy.PowerTest.Returns.permanent {r : ℕ} {b : ℕ → ℕ} (hr : r < 3)
+  (h : OddGreedy.PowerTest.Chain (OddGreedy.Wide.cycle r) b) {i l t : ℕ} (hl : 0 < l)
+  (ht : t.Coprime (OddGreedy.PowerTest.Returns.modulus r)) (hi : t.Coprime (OddGreedy.PowerTest.Dyadic.point b i))
+  (he : OddGreedy.PowerTest.Dyadic.point b i ≡ OddGreedy.PowerTest.Dyadic.point b (i + l) [MOD t]) (n : ℕ) :
+  t.Coprime (b n)
+'OddGreedy.PowerTest.Returns.permanent' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddGreedy.PowerTest.Returns.select {r : ℕ} {b : ℕ → ℕ} {I : Type} [Fintype I] (hr : r < 3)
+  (h : OddGreedy.PowerTest.Chain (OddGreedy.Wide.cycle r) b) (S : Finset ℕ) (hS : ∀ p ∈ S, Nat.Prime p)
+  (hs : S.card < Fintype.card I) {n l : ℕ} (i : I → ℕ) (hi : Function.Injective i) (hil : ∀ (j : I), i j ≤ l)
+  (hin : ∀ (j : I), i j < n)
+  (hpr :
+    ∀ (j : I) (p : ℕ),
+      Nat.Prime p →
+        p ∣ OddGreedy.PowerTest.Returns.modulus r * OddGreedy.PowerTest.Returns.mass r * (n - i j) → p ∈ S) :
+  ∃ j t,
+    0 < t ∧
+      (∀ p ∈ S, ¬p ∣ t) ∧
+        t.Coprime (OddGreedy.PowerTest.Returns.modulus r) ∧
+          (∀ (k : ℕ), t.Coprime (b k)) ∧
+            t ∣ OddGreedy.PowerTest.Dyadic.point b n - OddGreedy.PowerTest.Dyadic.point b (i j) ∧
+              OddGreedy.PowerTest.Dyadic.point b n ≤
+                OddGreedy.PowerTest.Dyadic.point b l ^ 3 * (286 * OddGreedy.PowerTest.Dyadic.point b l) ^ S.card * t
+'OddGreedy.PowerTest.Returns.select' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddGreedy.PowerTest.Returns.square_step {r : ℕ} {b : ℕ → ℕ} (hr : r < 3)
+  (h : OddGreedy.PowerTest.Chain (OddGreedy.Wide.cycle r) b) (i : ℕ) :
+  OddGreedy.PowerTest.Dyadic.point b i ^ 2 ≤ OddGreedy.PowerTest.Dyadic.point b (i + 1)
+'OddGreedy.PowerTest.Returns.square_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddGreedy.PowerTest.Returns.grow_gap {r : ℕ} {b : ℕ → ℕ} (hr : r < 3)
+  (h : OddGreedy.PowerTest.Chain (OddGreedy.Wide.cycle r) b) (i k : ℕ) :
+  OddGreedy.PowerTest.Dyadic.point b i ^ 2 ^ k ≤ OddGreedy.PowerTest.Dyadic.point b (i + k)
+'OddGreedy.PowerTest.Returns.grow_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddGreedy.PowerTest.Returns.extras : Finset ℕ
+'OddGreedy.PowerTest.Returns.extras' depends on axioms: [propext, Quot.sound]
+OddGreedy.PowerTest.Returns.obstacle_primes {r : ℕ} (hr : r < 3) {n : ℕ} (hn : 512 ≤ n) (D : Finset ℕ) {j : ℕ}
+  (hj : j < n) (p : ℕ) (hp : Nat.Prime p)
+  (hd : p ∣ OddGreedy.PowerTest.Returns.modulus r * OddGreedy.PowerTest.Returns.mass r * (n - j)) :
+  p ∈ OddGreedy.PowerTest.Outside.obstacles n (D ∪ OddGreedy.PowerTest.Returns.extras)
+'OddGreedy.PowerTest.Returns.obstacle_primes' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddGreedy.PowerTest.Returns.wide_factor {r : ℕ} {b : ℕ → ℕ} (hr : r < 3)
+  (h : OddGreedy.PowerTest.Chain (OddGreedy.Wide.cycle r) b) (n : ℕ) (hn : 512 ≤ n) (D : Finset ℕ)
+  (hD : D.card ≤ n / 4) :
+  ∃ i ≤ n / 2 + 3 + n / 4,
+    ∃ t,
+      1 < t ∧
+        (∀ (p : ℕ), Nat.Prime p → p ∣ t → n < p ∧ p ∉ D) ∧
+          t.Coprime (OddGreedy.PowerTest.Returns.modulus r) ∧
+            (∀ (k : ℕ), t.Coprime (b k)) ∧
+              t ∣ OddGreedy.PowerTest.Dyadic.point b n - OddGreedy.PowerTest.Dyadic.point b i ∧
+                OddGreedy.PowerTest.Dyadic.point b n ^ n ≤ t ^ (n + 1)
+'OddGreedy.PowerTest.Returns.wide_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddGreedy.PowerTest.Returns.test_many_primes {r : ℕ} (hr : r < 3) {z : ℝ}
+  (hz : OddGreedy.PowerTest.Test (OddGreedy.Wide.cycle r) z) (n : ℕ) (hn : 512 ≤ n) :
+  have b := OddGreedy.PowerTest.witness (OddGreedy.Wide.cycle r) z;
+  ∃ S,
+    S.card = n / 4 + 1 ∧
+      ∀ p ∈ S,
+        Nat.Prime p ∧
+          n < p ∧
+            (∀ (l : ℕ), ¬p ∣ b l) ∧
+              ∃ i ≤ n / 2 + 3 + n / 4, p ∣ OddGreedy.PowerTest.Dyadic.point b n - OddGreedy.PowerTest.Dyadic.point b i
+'OddGreedy.PowerTest.Returns.test_many_primes' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddGreedy.PowerTest.Returns.regularPrimes (r : ℕ) : List ℕ
+'OddGreedy.PowerTest.Returns.regularPrimes' does not depend on any axioms
+OddGreedy.PowerTest.Returns.base (r : ℕ) : ℕ
+'OddGreedy.PowerTest.Returns.base' does not depend on any axioms
+OddGreedy.PowerTest.Returns.leading (r : ℕ) : ℕ → ℕ
+'OddGreedy.PowerTest.Returns.leading' depends on axioms: [propext]
+OddGreedy.PowerTest.Returns.active (r k : ℕ) : ℕ
+'OddGreedy.PowerTest.Returns.active' depends on axioms: [propext]
+OddGreedy.PowerTest.Returns.gain (r : ℕ) : ℕ
+'OddGreedy.PowerTest.Returns.gain' depends on axioms: [propext]
+OddGreedy.PowerTest.Returns.boundary (r : ℕ) : ℕ
+'OddGreedy.PowerTest.Returns.boundary' depends on axioms: [propext]
+OddGreedy.PowerTest.Returns.regularCheck (r p : ℕ) : Bool
+'OddGreedy.PowerTest.Returns.regularCheck' depends on axioms: [propext]
+OddGreedy.PowerTest.Returns.checked (r : Fin 3) :
+  ((OddGreedy.PowerTest.Returns.regularPrimes ↑r).all fun p =>
+      decide (Nat.Prime p ∧ p ∣ OddGreedy.PowerTest.Returns.modulus ↑r) &&
+        OddGreedy.PowerTest.Returns.regularCheck (↑r) p) =
+    true
+'OddGreedy.PowerTest.Returns.checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddGreedy.PowerTest.Returns.constants :
+  (OddGreedy.PowerTest.Returns.base 0, OddGreedy.PowerTest.Returns.gain 0, OddGreedy.PowerTest.Returns.boundary 0) =
+      (143, 20449, 224939) ∧
+    (OddGreedy.PowerTest.Returns.base 1, OddGreedy.PowerTest.Returns.gain 1, OddGreedy.PowerTest.Returns.boundary 1) =
+        (46835, 1890963125, 5209603409375) ∧
+      (OddGreedy.PowerTest.Returns.base 2, OddGreedy.PowerTest.Returns.gain 2, OddGreedy.PowerTest.Returns.boundary 2) =
+        (7163, 207727, 51308569)
+'OddGreedy.PowerTest.Returns.constants' depends on axioms: [propext]
+OddGreedy.PowerTest.Returns.regular {r p : ℕ} {b : ℕ → ℕ} (hr : r < 3)
+  (h : OddGreedy.PowerTest.Chain (OddGreedy.Wide.cycle r) b) (i k : ℕ) (hk : k < 8)
+  (hp : p ∈ OddGreedy.PowerTest.Returns.regularPrimes r) :
+  Nat.Prime p ∧ ¬p ∣ 2 * b (8 * i + k) + OddGreedy.Wide.cycle r (k + 1)
+'OddGreedy.PowerTest.Returns.regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddGreedy.PowerTest.Returns.gap (b : ℕ → ℕ) (i j k : ℕ) : ℕ
+'OddGreedy.PowerTest.Returns.gap' does not depend on any axioms
+OddGreedy.PowerTest.Returns.chord (r : ℕ) (b : ℕ → ℕ) (i j k : ℕ) : ℕ
+'OddGreedy.PowerTest.Returns.chord' depends on axioms: [propext]
+OddGreedy.PowerTest.Returns.chords (r : ℕ) (b : ℕ → ℕ) (i j : ℕ) : ℕ → ℕ
+'OddGreedy.PowerTest.Returns.chords' depends on axioms: [propext]
+OddGreedy.PowerTest.Returns.matchBlock (m : ℕ) (b : ℕ → ℕ) (i j : ℕ) : Prop
+'OddGreedy.PowerTest.Returns.matchBlock' does not depend on any axioms
+OddGreedy.PowerTest.Returns.secant_eq {r i j : ℕ} {b : ℕ → ℕ} (hr : r < 3)
+  (h : OddGreedy.PowerTest.Chain (OddGreedy.Wide.cycle r) b) (hij : i < j) (k : ℕ) :
+  OddGreedy.Wide.cycle r k * OddGreedy.PowerTest.Returns.gap b i j (k + 1) =
+    OddGreedy.PowerTest.Returns.chord r b i j k * OddGreedy.PowerTest.Returns.gap b i j k
+'OddGreedy.PowerTest.Returns.secant_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddGreedy.PowerTest.Returns.product_eq {r i j : ℕ} {b : ℕ → ℕ} (hr : r < 3)
+  (h : OddGreedy.PowerTest.Chain (OddGreedy.Wide.cycle r) b) (hij : i < j) (k : ℕ) :
+  OddGreedy.PowerTest.Returns.leading r k * OddGreedy.PowerTest.Returns.gap b i j k =
+    OddGreedy.PowerTest.Returns.chords r b i j k * OddGreedy.PowerTest.Returns.gap b i j 0
+'OddGreedy.PowerTest.Returns.product_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddGreedy.PowerTest.Returns.cop_prod {x : ℕ} {S : List ℕ} (hc : ∀ p ∈ S, x.Coprime p) : x.Coprime S.prod
+'OddGreedy.PowerTest.Returns.cop_prod' depends on axioms: [propext, Quot.sound]
+OddGreedy.PowerTest.Returns.chords_unit {r i j : ℕ} {b : ℕ → ℕ} (hr : r < 3)
+  (h : OddGreedy.PowerTest.Chain (OddGreedy.Wide.cycle r) b)
+  (hm : OddGreedy.PowerTest.Returns.matchBlock (OddGreedy.PowerTest.Returns.base r) b i j) (k : ℕ) (hk : k ≤ 8) :
+  (OddGreedy.PowerTest.Returns.chords r b i j k).Coprime (OddGreedy.PowerTest.Returns.base r)
+'OddGreedy.PowerTest.Returns.chords_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddGreedy.PowerTest.Returns.factors {r : ℕ} (hr : r < 3) (k : ℕ) (hk : k ≤ 8) :
+  0 < OddGreedy.PowerTest.Returns.active r k ∧
+    OddGreedy.PowerTest.Returns.active r k ∣ OddGreedy.PowerTest.Returns.base r ^ 6 ∧
+      (OddGreedy.PowerTest.Returns.leading r k / OddGreedy.PowerTest.Returns.active r k).Coprime
+          (OddGreedy.PowerTest.Returns.base r) ∧
+        OddGreedy.PowerTest.Returns.active r k *
+            (OddGreedy.PowerTest.Returns.leading r k / OddGreedy.PowerTest.Returns.active r k) =
+          OddGreedy.PowerTest.Returns.leading r k
+'OddGreedy.PowerTest.Returns.factors' depends on axioms: [propext, Quot.sound]
+OddGreedy.PowerTest.Returns.transport {r i j : ℕ} {b : ℕ → ℕ} (hr : r < 3)
+  (h : OddGreedy.PowerTest.Chain (OddGreedy.Wide.cycle r) b) (hij : i < j) (k : ℕ) (hk : k ≤ 8) {m e : ℕ}
+  (hd : m ∣ OddGreedy.PowerTest.Returns.base r ^ e) :
+  (OddGreedy.PowerTest.Returns.active r k * m ∣ OddGreedy.PowerTest.Returns.gap b i j 0 →
+      m ∣ OddGreedy.PowerTest.Returns.gap b i j k) ∧
+    (OddGreedy.PowerTest.Returns.matchBlock (OddGreedy.PowerTest.Returns.base r) b i j →
+      m ∣ OddGreedy.PowerTest.Returns.gap b i j k →
+        OddGreedy.PowerTest.Returns.active r k * m ∣ OddGreedy.PowerTest.Returns.gap b i j 0)
+'OddGreedy.PowerTest.Returns.transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddGreedy.PowerTest.Returns.match_iff {r i j : ℕ} {b : ℕ → ℕ} (hr : r < 3)
+  (h : OddGreedy.PowerTest.Chain (OddGreedy.Wide.cycle r) b) (hij : i < j) :
+  OddGreedy.PowerTest.Returns.matchBlock (OddGreedy.PowerTest.Returns.base r) b i j ↔
+    OddGreedy.PowerTest.Returns.boundary r ∣ OddGreedy.PowerTest.Dyadic.point b j - OddGreedy.PowerTest.Dyadic.point b i
+'OddGreedy.PowerTest.Returns.match_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddGreedy.PowerTest.Returns.code_dvd {r : ℕ} (hr : r < 3) (k : ℕ) :
+  OddGreedy.PowerTest.Returns.boundary r * OddGreedy.PowerTest.Returns.gain r ^ k ∣
+    OddGreedy.PowerTest.Returns.base r ^ (1 + 6 + 6 * k)
+'OddGreedy.PowerTest.Returns.code_dvd' depends on axioms: [propext, Quot.sound]
+OddGreedy.PowerTest.Returns.prefix_iff {r i j : ℕ} {b : ℕ → ℕ} (hr : r < 3)
+  (h : OddGreedy.PowerTest.Chain (OddGreedy.Wide.cycle r) b) (hij : i < j) (k : ℕ) :
+  (∀ u < k + 1, OddGreedy.PowerTest.Returns.matchBlock (OddGreedy.PowerTest.Returns.base r) b (i + u) (j + u)) ↔
+    OddGreedy.PowerTest.Returns.boundary r * OddGreedy.PowerTest.Returns.gain r ^ k ∣
+      OddGreedy.PowerTest.Dyadic.point b j - OddGreedy.PowerTest.Dyadic.point b i
+'OddGreedy.PowerTest.Returns.prefix_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddGreedy.PowerTest.Returns.advance {b : ℕ → ℕ} {i : ℕ} (h : OddGreedy.PowerTest.Chain (OddGreedy.Wide.cycle 2) b)
+  {k m x : ℕ} (he : b (8 * i + k) ≡ x [MOD m]) (y n M : ℕ) (hm : 0 < M)
+  (hd : M ∣ m * m.gcd (2 * x + OddGreedy.Wide.cycle 2 (k + 1)))
+  (hy : x * (x + OddGreedy.Wide.cycle 2 (k + 1)) ≡ OddGreedy.Wide.cycle 2 k * y [MOD M])
+  (hn : M / M.gcd (OddGreedy.Wide.cycle 2 k) = n) : b (8 * i + (k + 1)) ≡ y [MOD n]
+'OddGreedy.PowerTest.Returns.advance' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddGreedy.PowerTest.Returns.input23 {b : ℕ → ℕ} (h : OddGreedy.PowerTest.Chain (OddGreedy.Wide.cycle 2) b) (i : ℕ) :
+  b (8 * i + 1) ≡ 7 [MOD 23]
+'OddGreedy.PowerTest.Returns.input23' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddGreedy.PowerTest.Returns.ramified23 {b : ℕ → ℕ} (h : OddGreedy.PowerTest.Chain (OddGreedy.Wide.cycle 2) b) (i : ℕ) :
+  b (8 * i + 1) ≡ 7 [MOD 23] ∧
+    b (8 * i + 2) ≡ 432 [MOD 529] ∧
+      b (8 * i + 3) ≡ 140 [MOD 529] ∧
+        b (8 * i + 4) ≡ 17 [MOD 529] ∧
+          b (8 * i + 5) ≡ 311 [MOD 529] ∧
+            b (8 * i + 6) ≡ 19 [MOD 23] ∧
+              b (8 * i + 7) ≡ 16 [MOD 23] ∧ OddGreedy.PowerTest.Dyadic.point b (i + 1) ≡ 1 [MOD 23]
+'OddGreedy.PowerTest.Returns.ramified23' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddGreedy.PowerTest.Returns.unit23 {b : ℕ → ℕ} {i j : ℕ} (h : OddGreedy.PowerTest.Chain (OddGreedy.Wide.cycle 2) b)
+  (hi : 0 < i) (hj : 0 < j) (k : ℕ) (hk : k < 8) (hne : k ≠ 1) :
+  padicValNat 23 (OddGreedy.PowerTest.Returns.chord 2 b i j k) = 0
+'OddGreedy.PowerTest.Returns.unit23' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddGreedy.PowerTest.Returns.unit17 {b : ℕ → ℕ} {i j : ℕ} (h : OddGreedy.PowerTest.Chain (OddGreedy.Wide.cycle 2) b)
+  (hm : OddGreedy.PowerTest.Returns.matchBlock 17 b i j) (k : ℕ) (hk : k < 7) :
+  padicValNat 17 (OddGreedy.PowerTest.Returns.chord 2 b i j k) = 0
+'OddGreedy.PowerTest.Returns.unit17' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddGreedy.PowerTest.Returns.phaseSeven17 {b : ℕ → ℕ} (h : OddGreedy.PowerTest.Chain (OddGreedy.Wide.cycle 2) b)
+  (i : ℕ) : b (8 * i + 7) % 17 = 3 ∨ b (8 * i + 7) % 17 = 9 ∨ b (8 * i + 7) % 17 = 15
+'OddGreedy.PowerTest.Returns.phaseSeven17' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddGreedy.PowerTest.Returns.gap_pos {b : ℕ → ℕ} {i j r : ℕ} (hr : r < 3)
+  (h : OddGreedy.PowerTest.Chain (OddGreedy.Wide.cycle r) b) (hij : i < j) (k : ℕ) :
+  0 < OddGreedy.PowerTest.Returns.gap b i j k
+'OddGreedy.PowerTest.Returns.gap_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddGreedy.PowerTest.Returns.chord_pos {r : ℕ} (hr : r < 3) (b : ℕ → ℕ) (i j k : ℕ) :
+  0 < OddGreedy.PowerTest.Returns.chord r b i j k
+'OddGreedy.PowerTest.Returns.chord_pos' depends on axioms: [propext, Quot.sound]
+OddGreedy.PowerTest.Returns.valuation {b : ℕ → ℕ} {i j r : ℕ} (hr : r < 3)
+  (h : OddGreedy.PowerTest.Chain (OddGreedy.Wide.cycle r) b) (hij : i < j) (p : ℕ) [Fact (Nat.Prime p)] (k : ℕ) :
+  padicValNat p (OddGreedy.PowerTest.Returns.gap b i j k) +
+      padicValNat p (OddGreedy.PowerTest.Returns.chord r b i j k) =
+    padicValNat p (OddGreedy.PowerTest.Returns.gap b i j (k + 1)) + padicValNat p (OddGreedy.Wide.cycle r k)
+'OddGreedy.PowerTest.Returns.valuation' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddGreedy.PowerTest.Returns.level (p : ℕ) (b : ℕ → ℕ) (i j : ℕ) : ℕ
+'OddGreedy.PowerTest.Returns.level' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddGreedy.PowerTest.Returns.val_turn {b : ℕ → ℕ} {i j r : ℕ} (hr : r < 3)
+  (h : OddGreedy.PowerTest.Chain (OddGreedy.Wide.cycle r) b) (hij : i < j) (p : ℕ) [Fact (Nat.Prime p)] :
+  OddGreedy.PowerTest.Returns.level p b i j + padicValNat p (OddGreedy.PowerTest.Returns.chord r b i j 0) +
+                  padicValNat p (OddGreedy.PowerTest.Returns.chord r b i j 1) +
+                padicValNat p (OddGreedy.PowerTest.Returns.chord r b i j 2) +
+              padicValNat p (OddGreedy.PowerTest.Returns.chord r b i j 3) +
+            padicValNat p (OddGreedy.PowerTest.Returns.chord r b i j 4) +
+          padicValNat p (OddGreedy.PowerTest.Returns.chord r b i j 5) +
+        padicValNat p (OddGreedy.PowerTest.Returns.chord r b i j 6) +
+      padicValNat p (OddGreedy.PowerTest.Returns.chord r b i j 7) =
+    OddGreedy.PowerTest.Returns.level p b (i + 1) (j + 1) + padicValNat p (OddGreedy.Wide.cycle r 0) +
+                  padicValNat p (OddGreedy.Wide.cycle r 1) +
+                padicValNat p (OddGreedy.Wide.cycle r 2) +
+              padicValNat p (OddGreedy.Wide.cycle r 3) +
+            padicValNat p (OddGreedy.Wide.cycle r 4) +
+          padicValNat p (OddGreedy.Wide.cycle r 5) +
+        padicValNat p (OddGreedy.Wide.cycle r 6) +
+      padicValNat p (OddGreedy.Wide.cycle r 7)
+'OddGreedy.PowerTest.Returns.val_turn' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddGreedy.PowerTest.Returns.gain23 {b : ℕ → ℕ} {i j : ℕ} (h : OddGreedy.PowerTest.Chain (OddGreedy.Wide.cycle 2) b)
+  (hi : 0 < i) (hij : i < j) :
+  1 ≤ padicValNat 23 (OddGreedy.PowerTest.Returns.chord 2 b i j 1) ∧
+    OddGreedy.PowerTest.Returns.level 23 b (i + 1) (j + 1) + 1 =
+      OddGreedy.PowerTest.Returns.level 23 b i j + padicValNat 23 (OddGreedy.PowerTest.Returns.chord 2 b i j 1)
+'OddGreedy.PowerTest.Returns.gain23' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddGreedy.PowerTest.Returns.gain17 {b : ℕ → ℕ} {i j : ℕ} (h : OddGreedy.PowerTest.Chain (OddGreedy.Wide.cycle 2) b)
+  (hij : i < j) (hm : OddGreedy.PowerTest.Returns.matchBlock 17 b i j) :
+  OddGreedy.PowerTest.Returns.level 17 b (i + 1) (j + 1) + 1 =
+      OddGreedy.PowerTest.Returns.level 17 b i j + padicValNat 17 (OddGreedy.PowerTest.Returns.chord 2 b i j 7) ∧
+    (17 ∣ OddGreedy.PowerTest.Returns.chord 2 b i j 7 ↔ b (8 * i + 7) % 17 = 9)
+'OddGreedy.PowerTest.Returns.gain17' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddGreedy.PowerTest.Returns.binarySlope (k : ℕ) : ℕ
+'OddGreedy.PowerTest.Returns.binarySlope' depends on axioms: [propext]
+OddGreedy.PowerTest.Returns.binaryTable :
+  OddGreedy.Sieve.every
+      (fun k =>
+        OddGreedy.Sieve.every
+          (fun x =>
+            !OddGreedy.PowerTest.Returns.probe 2 2 k 16 x 12 ||
+              decide
+                (2 ^ (OddGreedy.PowerTest.Returns.binarySlope k + 1) ∣ 16 ∧
+                  2 ^ OddGreedy.PowerTest.Returns.binarySlope k ∣ 2 * x + OddGreedy.Wide.cycle 2 (k + 1) ∧
+                    ¬2 ^ (OddGreedy.PowerTest.Returns.binarySlope k + 1) ∣ 2 * x + OddGreedy.Wide.cycle 2 (k + 1)))
+          16)
+      8 =
+    true
+'OddGreedy.PowerTest.Returns.binaryTable' depends on axioms: [propext]
+OddGreedy.PowerTest.Returns.binary_chord {b : ℕ → ℕ} {i j : ℕ}
+  (h : OddGreedy.PowerTest.Chain (OddGreedy.Wide.cycle 2) b) (k : ℕ) (hk : k < 8)
+  (he : b (8 * i + k) ≡ b (8 * j + k) [MOD 16]) :
+  padicValNat 2 (OddGreedy.PowerTest.Returns.chord 2 b i j k) = OddGreedy.PowerTest.Returns.binarySlope k
+'OddGreedy.PowerTest.Returns.binary_chord' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddGreedy.PowerTest.Returns.binary_iff {b : ℕ → ℕ} {i j : ℕ} (h : OddGreedy.PowerTest.Chain (OddGreedy.Wide.cycle 2) b)
+  (hij : i < j) (k : ℕ) :
+  b (8 * i + k) ≡ b (8 * j + k) [MOD 16] ↔ 4 ≤ padicValNat 2 (OddGreedy.PowerTest.Returns.gap b i j k)
+'OddGreedy.PowerTest.Returns.binary_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddGreedy.PowerTest.Returns.binary_step {b : ℕ → ℕ} {i j : ℕ} (h : OddGreedy.PowerTest.Chain (OddGreedy.Wide.cycle 2) b)
+  (hij : i < j) (k : ℕ) (hk : k < 8) (hl : 4 ≤ padicValNat 2 (OddGreedy.PowerTest.Returns.gap b i j k)) :
+  padicValNat 2 (OddGreedy.PowerTest.Returns.gap b i j k) + OddGreedy.PowerTest.Returns.binarySlope k =
+    padicValNat 2 (OddGreedy.PowerTest.Returns.gap b i j (k + 1)) + padicValNat 2 (OddGreedy.Wide.cycle 2 k)
+'OddGreedy.PowerTest.Returns.binary_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddGreedy.PowerTest.Returns.loss (k : ℕ) : ℕ
+'OddGreedy.PowerTest.Returns.loss' depends on axioms: [propext]
+OddGreedy.PowerTest.Returns.loss_exact {b : ℕ → ℕ} {i j : ℕ} (h : OddGreedy.PowerTest.Chain (OddGreedy.Wide.cycle 2) b)
+  (hij : i < j) (k : ℕ) (hk : k ≤ 8) (hm : ∀ u < k, b (8 * i + u) ≡ b (8 * j + u) [MOD 16]) :
+  padicValNat 2 (OddGreedy.PowerTest.Returns.gap b i j k) + OddGreedy.PowerTest.Returns.loss k =
+    OddGreedy.PowerTest.Returns.level 2 b i j
+'OddGreedy.PowerTest.Returns.loss_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddGreedy.PowerTest.Returns.binary_match {b : ℕ → ℕ} {i j : ℕ}
+  (h : OddGreedy.PowerTest.Chain (OddGreedy.Wide.cycle 2) b) (hij : i < j) :
+  OddGreedy.PowerTest.Returns.matchBlock 16 b i j ↔ 12 ≤ OddGreedy.PowerTest.Returns.level 2 b i j
+'OddGreedy.PowerTest.Returns.binary_match' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddGreedy.PowerTest.Returns.binary_gain {b : ℕ → ℕ} {i j : ℕ} (h : OddGreedy.PowerTest.Chain (OddGreedy.Wide.cycle 2) b)
+  (hij : i < j) (hm : OddGreedy.PowerTest.Returns.matchBlock 16 b i j) :
+  OddGreedy.PowerTest.Returns.level 2 b (i + 1) (j + 1) + 3 = OddGreedy.PowerTest.Returns.level 2 b i j
+'OddGreedy.PowerTest.Returns.binary_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddGreedy.PowerTest.Returns.binary_prefix {b : ℕ → ℕ} {i j : ℕ}
+  (h : OddGreedy.PowerTest.Chain (OddGreedy.Wide.cycle 2) b) (hij : i < j) (k : ℕ) :
+  (∀ u < k + 1, OddGreedy.PowerTest.Returns.matchBlock 16 b (i + u) (j + u)) ↔
+    2 ^ (12 + 3 * k) ∣ OddGreedy.PowerTest.Dyadic.point b j - OddGreedy.PowerTest.Dyadic.point b i
+'OddGreedy.PowerTest.Returns.binary_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddGreedy.PowerTest.Returns.simple_binary {b : ℕ → ℕ} {i j : ℕ}
+  (h : OddGreedy.PowerTest.Chain (OddGreedy.Wide.cycle 1) b) (hm : OddGreedy.PowerTest.Returns.matchBlock 4 b i j)
+  {k : ℕ} (hk : k < 8) (hc : OddGreedy.Wide.cycle 1 (k + 1) = 20) :
+  padicValNat 2 (OddGreedy.PowerTest.Returns.chord 1 b i j k) = 1
+'OddGreedy.PowerTest.Returns.simple_binary' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddGreedy.PowerTest.Returns.deep_binary {b : ℕ → ℕ} {i j : ℕ} (h : OddGreedy.PowerTest.Chain (OddGreedy.Wide.cycle 1) b)
+  (hm : OddGreedy.PowerTest.Returns.matchBlock 4 b i j) {k : ℕ} (hk : k < 8)
+  (hc : OddGreedy.Wide.cycle 1 (k + 1) = 34) : 2 ≤ padicValNat 2 (OddGreedy.PowerTest.Returns.chord 1 b i j k)
+'OddGreedy.PowerTest.Returns.deep_binary' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddGreedy.PowerTest.Returns.binary_one {b : ℕ → ℕ} {i j : ℕ} (h : OddGreedy.PowerTest.Chain (OddGreedy.Wide.cycle 1) b)
+  (hij : i < j) (hm : OddGreedy.PowerTest.Returns.matchBlock 4 b i j) :
+  OddGreedy.PowerTest.Returns.level 2 b (i + 1) (j + 1) + 4 =
+      OddGreedy.PowerTest.Returns.level 2 b i j + padicValNat 2 (OddGreedy.PowerTest.Returns.chord 1 b i j 4) +
+        padicValNat 2 (OddGreedy.PowerTest.Returns.chord 1 b i j 6) ∧
+    2 ≤ padicValNat 2 (OddGreedy.PowerTest.Returns.chord 1 b i j 4) ∧
+      2 ≤ padicValNat 2 (OddGreedy.PowerTest.Returns.chord 1 b i j 6)
+'OddGreedy.PowerTest.Returns.binary_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddGreedy.PowerTest.Returns.roll (r p m x : ℕ) : ℕ → ℕ × ℕ
+'OddGreedy.PowerTest.Returns.roll' depends on axioms: [propext]
+OddGreedy.PowerTest.Returns.Reads (z : ℕ × ℕ) (m x : ℕ) : Prop
+'OddGreedy.PowerTest.Returns.Reads' does not depend on any axioms
+OddGreedy.PowerTest.Returns.roll_ok {r i : ℕ} {b : ℕ → ℕ} (h : OddGreedy.PowerTest.Chain (OddGreedy.Wide.cycle r) b)
+  {m x : ℕ} (he : OddGreedy.PowerTest.Dyadic.point b i ≡ x [MOD m]) (p k : ℕ) :
+  b (8 * i + k) ≡ (OddGreedy.PowerTest.Returns.roll r p m x k).2 [MOD (OddGreedy.PowerTest.Returns.roll r p m x k).1]
+'OddGreedy.PowerTest.Returns.roll_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddGreedy.PowerTest.Returns.read_ok {r i : ℕ} {b : ℕ → ℕ} (h : OddGreedy.PowerTest.Chain (OddGreedy.Wide.cycle r) b)
+  {m x p k q y : ℕ} (he : OddGreedy.PowerTest.Dyadic.point b i ≡ x [MOD m])
+  (hv : OddGreedy.PowerTest.Returns.Reads (OddGreedy.PowerTest.Returns.roll r p m x k) q y) : b (8 * i + k) ≡ y [MOD q]
+'OddGreedy.PowerTest.Returns.read_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddGreedy.PowerTest.Returns.return_ok {r i : ℕ} {b : ℕ → ℕ} (h : OddGreedy.PowerTest.Chain (OddGreedy.Wide.cycle r) b)
+  {m x p q y : ℕ} (he : OddGreedy.PowerTest.Dyadic.point b i ≡ x [MOD m])
+  (hv : OddGreedy.PowerTest.Returns.Reads (OddGreedy.PowerTest.Returns.roll r p m x 8) q y) :
+  OddGreedy.PowerTest.Dyadic.point b (i + 1) ≡ y [MOD q]
+'OddGreedy.PowerTest.Returns.return_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddGreedy.PowerTest.Returns.digit23 (b : ℕ → ℕ) (i : ℕ) : ℕ
+'OddGreedy.PowerTest.Returns.digit23' does not depend on any axioms
+OddGreedy.PowerTest.Returns.next23 (x : ℕ) : ℕ
+'OddGreedy.PowerTest.Returns.next23' does not depend on any axioms
+OddGreedy.PowerTest.Returns.critical23 (x : ℕ) : ℕ
+'OddGreedy.PowerTest.Returns.critical23' does not depend on any axioms
+OddGreedy.PowerTest.Returns.four23 (x : ℕ) : ℕ
+'OddGreedy.PowerTest.Returns.four23' does not depend on any axioms
+OddGreedy.PowerTest.Returns.digit_bound (b : ℕ → ℕ) (i : ℕ) : OddGreedy.PowerTest.Returns.digit23 b i < 23
+'OddGreedy.PowerTest.Returns.digit_bound' depends on axioms: [propext, Quot.sound]
+OddGreedy.PowerTest.Returns.check23 (x : Fin 23) :
+  OddGreedy.PowerTest.Returns.Reads (OddGreedy.PowerTest.Returns.roll 2 23 529 (1 + 23 * ↑x) 8) 529
+      (1 + 23 * OddGreedy.PowerTest.Returns.next23 ↑x) ∧
+    OddGreedy.PowerTest.Returns.Reads (OddGreedy.PowerTest.Returns.roll 2 23 529 (1 + 23 * ↑x) 1) 529
+      (OddGreedy.PowerTest.Returns.critical23 ↑x)
+'OddGreedy.PowerTest.Returns.check23' depends on axioms: [propext]
+OddGreedy.PowerTest.Returns.step23 {i : ℕ} {b : ℕ → ℕ} (h : OddGreedy.PowerTest.Chain (OddGreedy.Wide.cycle 2) b)
+  (hi : 1 ≤ i) :
+  OddGreedy.PowerTest.Returns.digit23 b (i + 1) =
+      OddGreedy.PowerTest.Returns.next23 (OddGreedy.PowerTest.Returns.digit23 b i) ∧
+    b (8 * i + 1) ≡ OddGreedy.PowerTest.Returns.critical23 (OddGreedy.PowerTest.Returns.digit23 b i) [MOD 529]
+'OddGreedy.PowerTest.Returns.step23' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddGreedy.PowerTest.Returns.after_four {i : ℕ} {b : ℕ → ℕ} (h : OddGreedy.PowerTest.Chain (OddGreedy.Wide.cycle 2) b)
+  (hi : 1 ≤ i) :
+  OddGreedy.PowerTest.Returns.digit23 b (i + 4) =
+    OddGreedy.PowerTest.Returns.four23 (OddGreedy.PowerTest.Returns.digit23 b i)
+'OddGreedy.PowerTest.Returns.after_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddGreedy.PowerTest.Returns.digits_period_three {i : ℕ} {b : ℕ → ℕ}
+  (h : OddGreedy.PowerTest.Chain (OddGreedy.Wide.cycle 2) b) (hi : 5 ≤ i) :
+  OddGreedy.PowerTest.Returns.digit23 b (i + 3) = OddGreedy.PowerTest.Returns.digit23 b i
+'OddGreedy.PowerTest.Returns.digits_period_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddGreedy.PowerTest.Returns.exclude23 {i j : ℕ} {b : ℕ → ℕ} (h : OddGreedy.PowerTest.Chain (OddGreedy.Wide.cycle 2) b)
+  (hi : 5 ≤ i) (hj : 5 ≤ j) : ¬529 ∣ OddGreedy.PowerTest.Returns.chord 2 b i j 1
+'OddGreedy.PowerTest.Returns.exclude23' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddGreedy.PowerTest.Returns.isometry23 {i j : ℕ} {b : ℕ → ℕ} (h : OddGreedy.PowerTest.Chain (OddGreedy.Wide.cycle 2) b)
+  (hi : 5 ≤ i) (hij : i < j) :
+  OddGreedy.PowerTest.Returns.level 23 b (i + 1) (j + 1) = OddGreedy.PowerTest.Returns.level 23 b i j ∧
+    padicValNat 23 (OddGreedy.PowerTest.Returns.gap b i j 6) = OddGreedy.PowerTest.Returns.level 23 b i j
+'OddGreedy.PowerTest.Returns.isometry23' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddGreedy.PowerTest.Returns.fixedBits (k : ℕ) : ℕ
+'OddGreedy.PowerTest.Returns.fixedBits' depends on axioms: [propext]
+OddGreedy.PowerTest.Returns.fixed32 {i : ℕ} {b : ℕ → ℕ} (h : OddGreedy.PowerTest.Chain (OddGreedy.Wide.cycle 1) b)
+  (hi : 2 ≤ i) :
+  OddGreedy.PowerTest.Dyadic.point b i ≡ 13 [MOD 32] ∧
+    ∀ k < 8, b (8 * i + k) ≡ OddGreedy.PowerTest.Returns.fixedBits k [MOD 8]
+'OddGreedy.PowerTest.Returns.fixed32' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddGreedy.PowerTest.Returns.isometry2 {i j : ℕ} {b : ℕ → ℕ} (h : OddGreedy.PowerTest.Chain (OddGreedy.Wide.cycle 1) b)
+  (hi : 2 ≤ i) (hij : i < j) :
+  OddGreedy.PowerTest.Returns.level 2 b (i + 1) (j + 1) = OddGreedy.PowerTest.Returns.level 2 b i j
+'OddGreedy.PowerTest.Returns.isometry2' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddGreedy.PowerTest.Returns.critical17 (b : ℕ → ℕ) (i : ℕ) : Prop
+'OddGreedy.PowerTest.Returns.critical17' does not depend on any axioms
+OddGreedy.PowerTest.Returns.digit17 (b : ℕ → ℕ) (i : ℕ) : ℕ
+'OddGreedy.PowerTest.Returns.digit17' does not depend on any axioms
+OddGreedy.PowerTest.Returns.next17 (x : ℕ) : ℕ
+'OddGreedy.PowerTest.Returns.next17' does not depend on any axioms
+OddGreedy.PowerTest.Returns.fixed17 (k : ℕ) : ℕ
+'OddGreedy.PowerTest.Returns.fixed17' depends on axioms: [propext]
+OddGreedy.PowerTest.Returns.start17 (x : ℕ) : ℕ
+'OddGreedy.PowerTest.Returns.start17' depends on axioms: [propext]
+OddGreedy.PowerTest.Returns.six17 (x : ℕ) : ℕ
+'OddGreedy.PowerTest.Returns.six17' does not depend on any axioms
+OddGreedy.PowerTest.Returns.digit17_bound (b : ℕ → ℕ) (i : ℕ) : OddGreedy.PowerTest.Returns.digit17 b i < 17
+'OddGreedy.PowerTest.Returns.digit17_bound' depends on axioms: [propext, Quot.sound]
+OddGreedy.PowerTest.Returns.split17 {b : ℕ → ℕ} {i : ℕ} (hc : OddGreedy.PowerTest.Returns.critical17 b i) :
+  b (8 * i + 7) ≡ 9 + 17 * OddGreedy.PowerTest.Returns.digit17 b i [MOD 289]
+'OddGreedy.PowerTest.Returns.split17' depends on axioms: [propext, Quot.sound]
+OddGreedy.PowerTest.Returns.check17 (x : Fin 17) :
+  4913 ∣ 289 * Nat.gcd 289 (2 * (9 + 17 * ↑x) + OddGreedy.Wide.cycle 2 8) ∧
+    (9 + 17 * ↑x) * (9 + 17 * ↑x + OddGreedy.Wide.cycle 2 8) ≡
+        OddGreedy.Wide.cycle 2 7 * OddGreedy.PowerTest.Returns.start17 ↑x [MOD 4913] ∧
+      OddGreedy.PowerTest.Returns.Reads
+          (OddGreedy.PowerTest.Returns.roll 2 17 4913 (OddGreedy.PowerTest.Returns.start17 ↑x) 7) 289
+          (9 + 17 * OddGreedy.PowerTest.Returns.next17 ↑x) ∧
+        ∀ (k : Fin 8),
+          OddGreedy.PowerTest.Returns.Reads
+            (OddGreedy.PowerTest.Returns.roll 2 17 4913 (OddGreedy.PowerTest.Returns.start17 ↑x) ↑k) 17
+            (OddGreedy.PowerTest.Returns.fixed17 ↑k)
+'OddGreedy.PowerTest.Returns.check17' depends on axioms: [propext]
+OddGreedy.PowerTest.Returns.step17 {b : ℕ → ℕ} {i : ℕ} (h : OddGreedy.PowerTest.Chain (OddGreedy.Wide.cycle 2) b)
+  (hc : OddGreedy.PowerTest.Returns.critical17 b i) :
+  OddGreedy.PowerTest.Returns.critical17 b (i + 1) ∧
+    OddGreedy.PowerTest.Returns.digit17 b (i + 1) =
+        OddGreedy.PowerTest.Returns.next17 (OddGreedy.PowerTest.Returns.digit17 b i) ∧
+      ∀ k < 8, b (8 * (i + 1) + k) ≡ OddGreedy.PowerTest.Returns.fixed17 k [MOD 17]
+'OddGreedy.PowerTest.Returns.step17' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddGreedy.PowerTest.Returns.persistent17 {b : ℕ → ℕ} {s i : ℕ}
+  (h : OddGreedy.PowerTest.Chain (OddGreedy.Wide.cycle 2) b) (hc : OddGreedy.PowerTest.Returns.critical17 b s)
+  (hi : s ≤ i) : OddGreedy.PowerTest.Returns.critical17 b i
+'OddGreedy.PowerTest.Returns.persistent17' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddGreedy.PowerTest.Returns.six_steps {b : ℕ → ℕ} {i : ℕ} (h : OddGreedy.PowerTest.Chain (OddGreedy.Wide.cycle 2) b)
+  (hc : OddGreedy.PowerTest.Returns.critical17 b i) :
+  OddGreedy.PowerTest.Returns.digit17 b (i + 6) =
+    OddGreedy.PowerTest.Returns.six17 (OddGreedy.PowerTest.Returns.digit17 b i)
+'OddGreedy.PowerTest.Returns.six_steps' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddGreedy.PowerTest.Returns.matching17 {b : ℕ → ℕ} {s i j : ℕ}
+  (h : OddGreedy.PowerTest.Chain (OddGreedy.Wide.cycle 2) b) (hc : OddGreedy.PowerTest.Returns.critical17 b s)
+  (hi : s < i) (hj : s < j) : OddGreedy.PowerTest.Returns.matchBlock 17 b i j
+'OddGreedy.PowerTest.Returns.matching17' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddGreedy.PowerTest.Returns.exclude17 {b : ℕ → ℕ} {s i j : ℕ} (h : OddGreedy.PowerTest.Chain (OddGreedy.Wide.cycle 2) b)
+  (hc : OddGreedy.PowerTest.Returns.critical17 b s) (hi : s + 6 ≤ i) (hj : s + 6 ≤ j) :
+  ¬289 ∣ OddGreedy.PowerTest.Returns.chord 2 b i j 7
+'OddGreedy.PowerTest.Returns.exclude17' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddGreedy.PowerTest.Returns.isometry17 {b : ℕ → ℕ} {s i j : ℕ}
+  (h : OddGreedy.PowerTest.Chain (OddGreedy.Wide.cycle 2) b) (hc : OddGreedy.PowerTest.Returns.critical17 b s)
+  (hi : s + 6 ≤ i) (hij : i < j) :
+  OddGreedy.PowerTest.Returns.matchBlock 17 b i j ∧
+    OddGreedy.PowerTest.Returns.level 17 b (i + 1) (j + 1) = OddGreedy.PowerTest.Returns.level 17 b i j
+'OddGreedy.PowerTest.Returns.isometry17' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddGreedy.PowerTest.Returns.test_dichotomy17 {t : ℝ} (ht : OddGreedy.PowerTest.Test (OddGreedy.Wide.cycle 2) t) :
+  have b := OddGreedy.PowerTest.witness (OddGreedy.Wide.cycle 2) t;
+  ((∀ (i : ℕ), ¬OddGreedy.PowerTest.Returns.critical17 b i) ∧
+      ∀ (i j : ℕ),
+        i < j →
+          OddGreedy.PowerTest.Returns.matchBlock 17 b i j →
+            OddGreedy.PowerTest.Returns.level 17 b (i + 1) (j + 1) + 1 = OddGreedy.PowerTest.Returns.level 17 b i j) ∨
+    ∃ s,
+      OddGreedy.PowerTest.Returns.critical17 b s ∧
+        ∀ (i j : ℕ),
+          s + 6 ≤ i →
+            i < j →
+              OddGreedy.PowerTest.Returns.matchBlock 17 b i j ∧
+                OddGreedy.PowerTest.Returns.level 17 b (i + 1) (j + 1) = OddGreedy.PowerTest.Returns.level 17 b i j
+'OddGreedy.PowerTest.Returns.test_dichotomy17' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddGreedy.PowerTest.Returns.gain_data {r : ℕ} (hr : r < 3) :
+  2 ≤ OddGreedy.PowerTest.Returns.gain r ∧
+    OddGreedy.PowerTest.Returns.gain r ∣ OddGreedy.PowerTest.Returns.boundary r ∧
+      OddGreedy.PowerTest.Returns.gain r ∣ OddGreedy.PowerTest.Returns.modulus r ^ 6
+'OddGreedy.PowerTest.Returns.gain_data' depends on axioms: [propext]
+OddGreedy.PowerTest.Returns.together {b : ℕ → ℕ} {r i j : ℕ} (hr : r < 3)
+  (h : OddGreedy.PowerTest.Chain (OddGreedy.Wide.cycle r) b) (hij : i < j) (k : ℕ)
+  (hm : ∀ u < k, OddGreedy.PowerTest.Returns.matchBlock (OddGreedy.PowerTest.Returns.base r) b (i + u) (j + u)) {T : ℕ}
+  (hc : T.Coprime (OddGreedy.PowerTest.Returns.modulus r)) (hu : T.Coprime (OddGreedy.PowerTest.Dyadic.point b i))
+  (hd : T ∣ OddGreedy.PowerTest.Dyadic.point b j - OddGreedy.PowerTest.Dyadic.point b i) :
+  OddGreedy.PowerTest.Dyadic.point b i +
+      T * (OddGreedy.PowerTest.Dyadic.point b i ^ 2 * OddGreedy.PowerTest.Returns.gain r ^ k) ≤
+    OddGreedy.PowerTest.Dyadic.point b j
+'OddGreedy.PowerTest.Returns.together' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddGreedy.PowerTest.Returns.test_joint {r : ℕ} (hr : r < 3) {t : ℝ}
+  (ht : OddGreedy.PowerTest.Test (OddGreedy.Wide.cycle r) t) (n : ℕ) (hn : 512 ≤ n) (D : Finset ℕ)
+  (hD : D.card ≤ n / 4) :
+  have b := OddGreedy.PowerTest.witness (OddGreedy.Wide.cycle r) t;
+  ∃ i ≤ n / 2 + 3 + n / 4,
+    ∃ T,
+      1 < T ∧
+        (∀ (p : ℕ), Nat.Prime p → p ∣ T → n < p ∧ p ∉ D) ∧
+          T.Coprime (OddGreedy.PowerTest.Returns.modulus r) ∧
+            (∀ (l : ℕ), T.Coprime (b l)) ∧
+              T ∣ OddGreedy.PowerTest.Dyadic.point b n - OddGreedy.PowerTest.Dyadic.point b i ∧
+                OddGreedy.PowerTest.Dyadic.point b n ^ n ≤ T ^ (n + 1) ∧
+                  ∃ k,
+                    (∀ u < k,
+                        OddGreedy.PowerTest.Returns.matchBlock (OddGreedy.PowerTest.Returns.base r) b (i + u) (n + u)) ∧
+                      ¬OddGreedy.PowerTest.Returns.matchBlock (OddGreedy.PowerTest.Returns.base r) b (i + k) (n + k) ∧
+                        ¬OddGreedy.PowerTest.Returns.boundary r * OddGreedy.PowerTest.Returns.gain r ^ k ∣
+                              OddGreedy.PowerTest.Dyadic.point b n - OddGreedy.PowerTest.Dyadic.point b i ∧
+                          OddGreedy.PowerTest.Dyadic.point b i +
+                              T * (OddGreedy.PowerTest.Dyadic.point b i ^ 2 * OddGreedy.PowerTest.Returns.gain r ^ k) ≤
+                            OddGreedy.PowerTest.Dyadic.point b n
+'OddGreedy.PowerTest.Returns.test_joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddGreedy.PowerTest.Returns.cover (r m : ℕ) (s : List ℕ) : Prop
+'OddGreedy.PowerTest.Returns.cover' depends on axioms: [propext]
+OddGreedy.PowerTest.Returns.seed (r : ℕ) : OddGreedy.PowerTest.Returns.cover r 1 [0]
+'OddGreedy.PowerTest.Returns.seed' depends on axioms: [propext]
+OddGreedy.PowerTest.Returns.refine_cover {r p : ℕ} (hr : r < 3) (hp : Nat.Prime p)
+  (hd : p ∣ OddGreedy.PowerTest.Returns.modulus r) {m : ℕ} (hm : 0 < m) {s : List ℕ}
+  (hs : OddGreedy.PowerTest.Returns.cover r m s) (n : ℕ) (z : List ℕ)
+  (hc : (OddGreedy.PowerTest.Returns.liftCheck r p m n s fun y => z.contains y) = true) :
+  OddGreedy.PowerTest.Returns.cover r (m * p) z
+'OddGreedy.PowerTest.Returns.refine_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddGreedy.PowerTest.Returns.crt (m n u v a b : ℕ) : ℕ
+'OddGreedy.PowerTest.Returns.crt' does not depend on any axioms
+OddGreedy.PowerTest.Returns.merge (m n u v : ℕ) (s z : List ℕ) : List ℕ
+'OddGreedy.PowerTest.Returns.merge' does not depend on any axioms
+OddGreedy.PowerTest.Returns.merged {r m n : ℕ} {s z : List ℕ} (hs : OddGreedy.PowerTest.Returns.cover r m s)
+  (hz : OddGreedy.PowerTest.Returns.cover r n z) (u v : ℕ)
+  (hc : m.Coprime n ∧ u ≡ 1 [MOD m] ∧ v ≡ 0 [MOD m] ∧ u ≡ 0 [MOD n] ∧ v ≡ 1 [MOD n]) :
+  OddGreedy.PowerTest.Returns.cover r (m * n) (OddGreedy.PowerTest.Returns.merge m n u v s z)
+'OddGreedy.PowerTest.Returns.merged' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddGreedy.PowerTest.Returns.replayPrime (r : ℕ) : ℕ
+'OddGreedy.PowerTest.Returns.replayPrime' does not depend on any axioms
+OddGreedy.PowerTest.Returns.replay (r x : ℕ) : Bool
+'OddGreedy.PowerTest.Returns.replay' depends on axioms: [propext]
+OddGreedy.PowerTest.Returns.replay_ok {r : ℕ} {b : ℕ → ℕ} (hr : r < 3)
+  (h : OddGreedy.PowerTest.Chain (OddGreedy.Wide.cycle r) b) : OddGreedy.PowerTest.Returns.replay r (b 0) = true
+'OddGreedy.PowerTest.Returns.replay_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddGreedy.PowerTest.Returns.screen (r _m limit : ℕ) (s : List ℕ) : Bool
+'OddGreedy.PowerTest.Returns.screen' depends on axioms: [propext]
+OddGreedy.PowerTest.Returns.excluded {r : ℕ} {b : ℕ → ℕ} (hr : r < 3) {m : ℕ} {s : List ℕ}
+  (hs : OddGreedy.PowerTest.Returns.cover r m s) (L : ℕ) (hl : L ≤ m)
+  (hc : OddGreedy.PowerTest.Returns.screen r m L s = true) (h : OddGreedy.PowerTest.Chain (OddGreedy.Wide.cycle r) b) :
+  L ≤ b 0
+'OddGreedy.PowerTest.Returns.excluded' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddGreedy.PowerTest.Returns.parameter_lower {r : ℕ} (hr : r < 3) {t : ℝ}
+  (ht : OddGreedy.PowerTest.Test (OddGreedy.Wide.cycle r) t) {L : ℕ}
+  (hb : L ≤ OddGreedy.PowerTest.witness (OddGreedy.Wide.cycle r) t 0) : 2 * ↑L + ↑(OddGreedy.Wide.cycle r 1) - 1 ≤ t
+'OddGreedy.PowerTest.Returns.parameter_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddGreedy.PowerTest.Returns.floor0 {b : ℕ → ℕ} (h : OddGreedy.PowerTest.Chain (OddGreedy.Wide.cycle 0) b) : 2 ^ 42 ≤ b 0
+'OddGreedy.PowerTest.Returns.floor0' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddGreedy.PowerTest.Returns.bound0 {t : ℝ} (ht : OddGreedy.PowerTest.Test (OddGreedy.Wide.cycle 0) t) :
+  2 ^ 42 ≤ OddGreedy.PowerTest.witness (OddGreedy.Wide.cycle 0) t 0 ∧ 2 ^ 43 + 10 ≤ t
+'OddGreedy.PowerTest.Returns.bound0' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddGreedy.PowerTest.Returns.floor1 {b : ℕ → ℕ} (h : OddGreedy.PowerTest.Chain (OddGreedy.Wide.cycle 1) b) : 2 ^ 42 ≤ b 0
+'OddGreedy.PowerTest.Returns.floor1' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddGreedy.PowerTest.Returns.bound1 {t : ℝ} (ht : OddGreedy.PowerTest.Test (OddGreedy.Wide.cycle 1) t) :
+  2 ^ 42 ≤ OddGreedy.PowerTest.witness (OddGreedy.Wide.cycle 1) t 0 ∧ 2 ^ 43 + 19 ≤ t
+'OddGreedy.PowerTest.Returns.bound1' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddGreedy.PowerTest.Returns.floor2 {b : ℕ → ℕ} (h : OddGreedy.PowerTest.Chain (OddGreedy.Wide.cycle 2) b) : 2 ^ 50 ≤ b 0
+'OddGreedy.PowerTest.Returns.floor2' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddGreedy.PowerTest.Returns.bound2 {t : ℝ} (ht : OddGreedy.PowerTest.Test (OddGreedy.Wide.cycle 2) t) :
+  2 ^ 50 ≤ OddGreedy.PowerTest.witness (OddGreedy.Wide.cycle 2) t 0 ∧ 2 ^ 51 + 18 ≤ t
+'OddGreedy.PowerTest.Returns.bound2' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddGreedy.PowerTest.Windows.denominator_band {a : ℕ → ℕ} (ha : OddGreedy.PowerTest.Word a)
+  (hp : OddGreedy.PowerTest.Windows.EventuallyPeriodic a) (C L : ℕ) :
+  ∃ E,
+    ∀ (t : ℝ),
+      OddGreedy.PowerTest.Test a t →
+        ∀ (n : ℕ) (p : ℤ) (q : ℕ),
+          0 < q → ↑q ≤ (t ^ 2 ^ n) ^ C → t ^ 2 ^ n ≤ ↑q ^ L → 1 < |t ^ 2 ^ n - ↑p / ↑q| * ↑q ^ E
+'OddGreedy.PowerTest.Windows.denominator_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddGreedy.PowerTest.Windows.ValueBound (C d E : ℕ) (q x : ℝ) : Prop
+'OddGreedy.PowerTest.Windows.ValueBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddGreedy.PowerTest.Windows.polynomial_band {a : ℕ → ℕ} (ha : OddGreedy.PowerTest.Word a)
+  (hp : OddGreedy.PowerTest.Windows.EventuallyPeriodic a) (C d L : ℕ) :
+  ∃ E,
+    ∀ (t : ℝ),
+      OddGreedy.PowerTest.Test a t →
+        ∀ (n q : ℕ), ↑q ≤ t ^ 2 ^ n → t ^ 2 ^ n ≤ ↑q ^ L → OddGreedy.PowerTest.Windows.ValueBound C d E (↑q) (t ^ 2 ^ n)
+'OddGreedy.PowerTest.Windows.polynomial_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddGreedy.PowerTest.Windows.bracket {t : ℝ} (ht : 2 ≤ t) {q : ℕ} (hq : t ≤ ↑q) :
+  ∃ n, ↑q ≤ t ^ 2 ^ n ∧ t ^ 2 ^ n ≤ ↑q ^ 2
+'OddGreedy.PowerTest.Windows.bracket' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddGreedy.PowerTest.Windows.at_every_height {a : ℕ → ℕ} (ha : OddGreedy.PowerTest.Word a)
+  (hp : OddGreedy.PowerTest.Windows.EventuallyPeriodic a) (C d : ℕ) :
+  ∃ E,
+    ∀ (t : ℝ),
+      OddGreedy.PowerTest.Test a t →
+        ∀ (q : ℕ),
+          t ≤ ↑q →
+            ∃ n, ↑q ≤ t ^ 2 ^ n ∧ t ^ 2 ^ n ≤ ↑q ^ 2 ∧ OddGreedy.PowerTest.Windows.ValueBound C d E (↑q) (t ^ 2 ^ n)
+'OddGreedy.PowerTest.Windows.at_every_height' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddGreedy.PowerTest.Windows.comparable {X T n : ℕ} (ht : 1 < T) (hn : 512 ≤ n) (hb : X ^ n ≤ T ^ (n + 1)) : X ≤ T ^ 2
+'OddGreedy.PowerTest.Windows.comparable' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddGreedy.PowerTest.Windows.joint_measure {r : ℕ} (hr : r < 3) (C d : ℕ) :
+  ∃ E,
+    ∀ (t : ℝ),
+      OddGreedy.PowerTest.Test (OddGreedy.Wide.cycle r) t →
+        ∀ (n : ℕ),
+          512 ≤ n →
+            ∀ (D : Finset ℕ),
+              D.card ≤ n / 4 →
+                have b := OddGreedy.PowerTest.witness (OddGreedy.Wide.cycle r) t;
+                ∃ i ≤ n / 2 + 3 + n / 4,
+                  ∃ T,
+                    1 < T ∧
+                      (∀ (p : ℕ), Nat.Prime p → p ∣ T → n < p ∧ p ∉ D) ∧
+                        T.Coprime (OddGreedy.PowerTest.Returns.modulus r) ∧
+                          (∀ (l : ℕ), T.Coprime (b l)) ∧
+                            T ∣ OddGreedy.PowerTest.Dyadic.point b n - OddGreedy.PowerTest.Dyadic.point b i ∧
+                              OddGreedy.PowerTest.Dyadic.point b n ^ n ≤ T ^ (n + 1) ∧
+                                OddGreedy.PowerTest.Windows.ValueBound C d E (↑T) (t ^ 2 ^ (8 * n)) ∧
+                                  ∃ k,
+                                    (∀ u < k,
+                                        OddGreedy.PowerTest.Returns.matchBlock (OddGreedy.PowerTest.Returns.base r) b
+                                          (i + u) (n + u)) ∧
+                                      ¬OddGreedy.PowerTest.Returns.matchBlock (OddGreedy.PowerTest.Returns.base r) b
+                                            (i + k) (n + k) ∧
+                                        ¬OddGreedy.PowerTest.Returns.boundary r *
+                                                OddGreedy.PowerTest.Returns.gain r ^ k ∣
+                                              OddGreedy.PowerTest.Dyadic.point b n -
+                                                OddGreedy.PowerTest.Dyadic.point b i ∧
+                                          OddGreedy.PowerTest.Dyadic.point b i +
+                                              T *
+                                                (OddGreedy.PowerTest.Dyadic.point b i ^ 2 *
+                                                  OddGreedy.PowerTest.Returns.gain r ^ k) ≤
+                                            OddGreedy.PowerTest.Dyadic.point b n
+'OddGreedy.PowerTest.Windows.joint_measure' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddGreedy.PowerTest.Windows.bits (r : ℕ) : ℕ
+'OddGreedy.PowerTest.Windows.bits' does not depend on any axioms
+OddGreedy.PowerTest.Windows.test_size {r : ℕ} (hr : r < 3) {t : ℝ}
+  (ht : OddGreedy.PowerTest.Test (OddGreedy.Wide.cycle r) t) :
+  2 ^ OddGreedy.PowerTest.Windows.bits r ≤ OddGreedy.PowerTest.witness (OddGreedy.Wide.cycle r) t 0 ∧
+    2 ^ (OddGreedy.PowerTest.Windows.bits r + 1) + ↑(OddGreedy.Wide.cycle r 1 - 1) ≤ t
+'OddGreedy.PowerTest.Windows.test_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddGreedy.PowerTest.Windows.exponent (C : ℕ) : ℕ
+'OddGreedy.PowerTest.Windows.exponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddGreedy.PowerTest.Windows.polyExponent {a : ℕ → ℕ} (ha : OddGreedy.PowerTest.Word a)
+  (hp : OddGreedy.PowerTest.Windows.EventuallyPeriodic a) (C d : ℕ) : ℕ
+'OddGreedy.PowerTest.Windows.polyExponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddGreedy.PowerTest.Windows.PolynomialBounds {a : ℕ → ℕ} (ha : OddGreedy.PowerTest.Word a)
+  (hp : OddGreedy.PowerTest.Windows.EventuallyPeriodic a) (t : ℝ) : Prop
+'OddGreedy.PowerTest.Windows.PolynomialBounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddGreedy.PowerTest.Windows.test_polynomialBounds {a : ℕ → ℕ} (ha : OddGreedy.PowerTest.Word a)
+  (hp : OddGreedy.PowerTest.Windows.EventuallyPeriodic a) {t : ℝ} (ht : OddGreedy.PowerTest.Test a t) :
+  OddGreedy.PowerTest.Windows.PolynomialBounds ha hp t
+'OddGreedy.PowerTest.Windows.test_polynomialBounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddGreedy.PowerTest.Windows.symbolExponent (K C d : ℕ) : ℕ
+'OddGreedy.PowerTest.Windows.symbolExponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddGreedy.PowerTest.Windows.SymbolBounds (a : ℕ → ℕ) (t : ℝ) : Prop
+'OddGreedy.PowerTest.Windows.SymbolBounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddGreedy.PowerTest.Windows.test_symbolBounds {a : ℕ → ℕ} (ha : OddGreedy.PowerTest.Word a) {t : ℝ}
+  (ht : OddGreedy.PowerTest.Test a t) : OddGreedy.PowerTest.Windows.SymbolBounds a t
+'OddGreedy.PowerTest.Windows.test_symbolBounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddGreedy.PowerTest.Windows.Candidate (r : ℕ) (hr : r < 3) (t : ℝ) : Prop
+'OddGreedy.PowerTest.Windows.Candidate' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddGreedy.PowerTest.Windows.candidate {r : ℕ} (hr : r < 3) {t : ℝ}
+  (ht : OddGreedy.PowerTest.Test (OddGreedy.Wide.cycle r) t) : OddGreedy.PowerTest.Windows.Candidate r hr t
+'OddGreedy.PowerTest.Windows.candidate' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddGreedy.PowerTest.Windows.thirty_five_measured :
+  (∀ {x : ℚ},
+      x ∈ Set.Ioo 0 1 →
+        Odd x.den →
+          (∃ T, ∀ i ≥ T, OddGreedy.Forced.U x i ≤ 35) →
+            Erdos282.greedyUnitFractionRem {n | Odd n} x =ᶠ[Filter.atTop] 0) ↔
+    ∀ (r : ℕ) (hr : r < 3) (t : ℝ),
+      OddGreedy.PowerTest.Windows.Candidate r hr t → ¬OddGreedy.PowerTest.Test (OddGreedy.Wide.cycle r) t
+'OddGreedy.PowerTest.Windows.thirty_five_measured' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddGreedy.PowerTest.Windows.unrestricted_measured :
+  (∀ {x : ℚ}, x ∈ Set.Ioo 0 1 → Odd x.den → Erdos282.greedyUnitFractionRem {n | Odd n} x =ᶠ[Filter.atTop] 0) ↔
+    (∀ (r : ℕ) (hr : r < 3) (t : ℝ),
+        OddGreedy.PowerTest.Windows.Candidate r hr t → ¬OddGreedy.PowerTest.Test (OddGreedy.Wide.cycle r) t) ∧
+      ∀ (t : ℝ),
+        Transcendental ℚ t →
+          ∀ (k : ℕ),
+            36 ≤ k →
+              k ≤ ⌊t⌋₊ →
+                have a := OddGreedy.PowerTest.symbols t k;
+                ∀ (ha : OddGreedy.PowerTest.Word a),
+                  (a 0).Coprime (a 1) →
+                    (∀ (T : ℕ), ∃ i ≥ T, 36 ≤ OddGreedy.PowerTest.primitiveSymbol a i) →
+                      (∀ (s p : ℕ), (∀ i ≥ s, a (i + p) = a i) → 8 ∣ p) →
+                        OddGreedy.PowerTest.Windows.SymbolBounds a t →
+                          (∀ (hp : OddGreedy.PowerTest.Windows.EventuallyPeriodic a),
+                              OddGreedy.PowerTest.Windows.PolynomialBounds ha hp t) →
+                            ¬OddGreedy.PowerTest.Test a t
+'OddGreedy.PowerTest.Windows.unrestricted_measured' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS 200 declarations. Axiom union ['Classical.choice', 'Quot.sound', 'propext']

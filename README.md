@@ -1,6 +1,6 @@
 # Erdős Problem #282 (Odd Greedy): Structural Obstructions, Window Cutoff & Valuation-Ratchet Notes
 
-> **Status: `OPEN_PARTIAL` (Updated 2026-12-20).** [Erdős Problem #282](https://www.erdosproblems.com/282) (`Erdos282.erdos_282`, Stein's odd greedy Egyptian fraction conjecture) is **not solved** here. This repository records unconditional core reductions, transcendence theorems, Lean 4 formalizations, Python verification scripts, and structural research notes.
+> **Status: `OPEN_PARTIAL` (Updated 2026-12-21).** [Erdős Problem #282](https://www.erdosproblems.com/282) (`Erdos282.erdos_282`, Stein's odd greedy Egyptian fraction conjecture) is **not solved** here. This repository records unconditional core reductions, transcendence theorems, Lean 4 formalizations, Python verification scripts, and structural research notes.
 
 ## Summary of Results
 
@@ -35,7 +35,7 @@ lake env lean /path/to/this/repo/lean/WindowCutoff.lean
 
 ---
 
-Yuanhongde Wang · [ORCID](https://orcid.org/0009-0002-0915-1481) · MIT License.
+Yuanhongde Wang · [ORCID](https://orcid.org/0009-0002-0915-1481) · MIT + NO CLAUDE License (`MITNC-1.0`).
 AI-assisted research notes and formalization. No claim of solving Erdős Problem #282 or priority is made.
 
 ## 2026-12-19 Update
@@ -48,3 +48,10 @@ Over **1,470+ audited Lean 4 declarations** (`0 sorry`, `0 native_decide`, stand
 - [`core-transcendence/`](updates/2026-12-20/core-transcendence/) (`33` modules, `561` declarations): unconditional global transcendence `Word a → Test a t → Transcendental ℚ t` across **all** words (`Global.lean`), dyadic irrationality measure (`UnitWindows.lean`), Lean kernel-certified unique collapse through ceiling `33` and 3-cycle collapse through ceiling `35` (`Ceiling.lean`, `Triple.lean`), universal `8 ∣ p` eventual-period law (`Period.lean`), and computational exclusion of 8-cycle starts `b_0 < 2^112`.
 - [`global-automaton/`](updates/2026-12-20/global-automaton/) (`18` declarations): universal 2-adic mod-4/mod-8 reflection automaton, doubly-exponential wave rational exclusion, and step-parity law (`GlobalUnconditionalCore.lean`).
 - [`synthesis-wave/`](updates/2026-12-20/synthesis-wave/) (`67` local modules, `885` audited declarations) & [`crt-ladder/`](updates/2026-12-20/crt-ladder/) (`MonotoneLogLog.lean`, `UncancelledBarrier.lean`, `RiseTwoBounded.lean`). Erdős #282 remains open.
+
+## 2026-12-21 Update
+
+An additional **1,663 audited Lean 4 declarations** (`0 sorry`, `0 native_decide`, `0` warnings, standard axioms `[propext, Classical.choice, Quot.sound]`) are archived under [`updates/2026-12-21/`](updates/2026-12-21/):
+- [`ceiling42-and-prime-support/`](updates/2026-12-21/ceiling42-and-prime-support/) (`1,395` declarations): Lean kernel-certified ceiling expansion from `35` through **`42`** (the sharp unit-cancellation ceiling before `43`'s `(26, 43)` `g = (1, 3)` 2-cycle, lifting the unrestricted reduction threshold to **`43`** in `unrestricted_round_three`), plus the universal **two-odd-prime period-`8m` support theorem** (`PrimeSupport.lean`, excluding all dyadic and `{2, q}` single-odd-prime periodic words).
+- [`periodic-irrationality-and-cycles/`](updates/2026-12-21/periodic-irrationality-and-cycles/) (`200` declarations): uniform polynomial irrationality measures and degree-256 integer-polynomial value bounds generalized to **every eventually periodic word** (`Periodic.lean`, `PolynomialValues.lean`, `Ramification.lean`), plus Python CRT exclusion of `b_0 < 2^120` on cycles 1 and 2.
+- [`direct-slices-and-waves/`](updates/2026-12-21/direct-slices-and-waves/) (`68` declarations): zero-exception direct upstream termination for **`20/21 ≈ 95.24%`** of all odd `b ≥ 3` on `2/b`, **`20/21 ≈ 95.24%`** of reduced odd `b > 3` (**`61/63 ≈ 96.83%`** of all odd `b > 3`) on `3/b`, **`16/21 ≈ 76.19%`** of odd `b ≥ 5` on `4/b`, sharp 3-step infinite coprime families for every odd numerator `a ≥ 3` (`UpstreamDirectSlices.lean`), and all-word wave transcendence (`GlobalWaveTranscendence.lean`). Erdős #282 remains open.

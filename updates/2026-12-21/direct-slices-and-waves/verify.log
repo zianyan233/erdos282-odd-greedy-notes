@@ -1,0 +1,519 @@
+Upstream pin verified: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+4533688d6305f09fc60e33202f610d5ccc38b1cfcab7e52619b4f3bd43cae18a  FormalConjectures/ErdosProblems/282.lean
+PASS: Forbidden-token scan clean across proofs/*.lean
+=== Running Python identity & slice density verifications ===
+PASS: Universal odd numerator sharp 3-step families (all odd a in 3..99, k in 1..24)
+PASS: 3/b mod 90 master (all reduced odd b in 5..4999 with b % 90 not in {17, 89})
+PASS: 2/b mod 180 master (all odd b in 3..4999 with b % 180 not in {43,71,79,143,151,179})
+PASS: 4/b mod 40 master (13/20 = 65% of all odd b >= 5 terminate by t=3, <= 4 steps)
+ALL SLICE IDENTITIES & EXACT ASYMPTOTIC DENSITIES VERIFIED:
+  2/b (all odd b >= 3):        600 / 630 = 20 / 21 = 95.238095% (2-step: 2/3, 4-step: 2/15, 6-step: 16/105)
+  3/b (reduced odd b > 3):     200 / 210 = 20 / 21 = 95.238095% (sharp 3-step: 7/10, 5-step: 53/210)
+  3/b (all odd b > 3):         305 / 315 = 61 / 63 = 96.825397% (1-step: 1/3, sharp 3-step: 7/15, 5-step: 53/315)
+  4/b (all odd b >= 5, <=4st): 320 / 420 = 16 / 21 = 76.190476%
+  Universal odd a >= 3 sharp 3-step & universal 3-coprime even a >= 2 exact 4-step: PASS
+Prepared Audit.lean for 68 public theorems/lemmas.
+Compiling GlobalWaveTranscendence.lean...
+PASS GlobalWaveTranscendence
+Compiling UpstreamDirectSlices.lean...
+PASS UpstreamDirectSlices
+Running Audit.lean...
+@OddGreedy.GlobalWave.hits_transcendental : ∀ {a : ℕ → ℕ} {t : ℝ},
+  OddGreedy.PowerTest.Word a → OddGreedy.PowerTest.Hits a t → Transcendental ℚ t
+'OddGreedy.GlobalWave.hits_transcendental' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddGreedy.GlobalWave.no_hits_algebraic : ∀ (a : ℕ → ℕ),
+  OddGreedy.PowerTest.Word a → ∀ (t : ℝ), IsAlgebraic ℚ t → ¬OddGreedy.PowerTest.Hits a t
+'OddGreedy.GlobalWave.no_hits_algebraic' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddGreedy.GlobalWave.no_test_algebraic_all : ∀ (a : ℕ → ℕ),
+  OddGreedy.PowerTest.Word a → ∀ (t : ℝ), IsAlgebraic ℚ t → ¬OddGreedy.PowerTest.Test a t
+'OddGreedy.GlobalWave.no_test_algebraic_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OddGreedy.GlobalWave.hits_wave_transcendental : ∀ {a : ℕ → ℕ} {t : ℝ},
+  OddGreedy.PowerTest.Word a →
+    OddGreedy.PowerTest.Hits a t → ∀ (i : ℕ), Transcendental ℚ (OddGreedy.PowerTest.wave a i t)
+'OddGreedy.GlobalWave.hits_wave_transcendental' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddGreedy.GlobalWave.all_word_wave_transcendental : ∀ (a : ℕ → ℕ),
+  OddGreedy.PowerTest.Word a →
+    ∀ (t : ℝ), OddGreedy.PowerTest.Test a t → ∀ (i : ℕ), Transcendental ℚ (OddGreedy.PowerTest.wave a i t)
+'OddGreedy.GlobalWave.all_word_wave_transcendental' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddGreedy.GlobalWave.all_word_hits_wave_transcendental : ∀ (a : ℕ → ℕ),
+  OddGreedy.PowerTest.Word a →
+    ∀ (t : ℝ), OddGreedy.PowerTest.Hits a t → ∀ (i : ℕ), Transcendental ℚ (OddGreedy.PowerTest.wave a i t)
+'OddGreedy.GlobalWave.all_word_hits_wave_transcendental' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OddGreedy.GlobalWave.hits_wave_power_transcendental : ∀ {a : ℕ → ℕ} {t : ℝ},
+  OddGreedy.PowerTest.Word a →
+    OddGreedy.PowerTest.Hits a t → ∀ (i : ℕ) {m : ℕ}, 0 < m → Transcendental ℚ (OddGreedy.PowerTest.wave a i t ^ m)
+'OddGreedy.GlobalWave.hits_wave_power_transcendental' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OddGreedy.GlobalWave.test_wave_power_transcendental : ∀ {a : ℕ → ℕ} {t : ℝ},
+  OddGreedy.PowerTest.Word a →
+    OddGreedy.PowerTest.Test a t → ∀ (i : ℕ) {m : ℕ}, 0 < m → Transcendental ℚ (OddGreedy.PowerTest.wave a i t ^ m)
+'OddGreedy.GlobalWave.test_wave_power_transcendental' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OddGreedy.GlobalWave.hits_power_transcendental : ∀ {a : ℕ → ℕ} {t : ℝ},
+  OddGreedy.PowerTest.Word a → OddGreedy.PowerTest.Hits a t → ∀ {m : ℕ}, 0 < m → Transcendental ℚ (t ^ m)
+'OddGreedy.GlobalWave.hits_power_transcendental' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddGreedy.GlobalWave.all_word_hits_power_irrational : ∀ (a : ℕ → ℕ),
+  OddGreedy.PowerTest.Word a → ∀ (t : ℝ), OddGreedy.PowerTest.Hits a t → ∀ (m : ℕ), 0 < m → Irrational (t ^ m)
+'OddGreedy.GlobalWave.all_word_hits_power_irrational' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddGreedy.GlobalWave.all_word_test_power_irrational : ∀ (a : ℕ → ℕ),
+  OddGreedy.PowerTest.Word a → ∀ (t : ℝ), OddGreedy.PowerTest.Test a t → ∀ (m : ℕ), 0 < m → Irrational (t ^ m)
+'OddGreedy.GlobalWave.all_word_test_power_irrational' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddGreedy.GlobalWave.all_word_wave_power_irrational : ∀ (a : ℕ → ℕ),
+  OddGreedy.PowerTest.Word a →
+    ∀ (t : ℝ), OddGreedy.PowerTest.Hits a t → ∀ (i m : ℕ), 0 < m → Irrational (OddGreedy.PowerTest.wave a i t ^ m)
+'OddGreedy.GlobalWave.all_word_wave_power_irrational' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OddGreedy.GlobalWave.test_wave_irrational : ∀ {a : ℕ → ℕ} {t : ℝ},
+  OddGreedy.PowerTest.Word a → OddGreedy.PowerTest.Test a t → ∀ (i : ℕ), Irrational (OddGreedy.PowerTest.wave a i t)
+'OddGreedy.GlobalWave.test_wave_irrational' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OddGreedy.GlobalWave.test_wave_center_residual_transcendental : ∀ {a : ℕ → ℕ} {t : ℝ},
+  OddGreedy.PowerTest.Word a →
+    OddGreedy.PowerTest.Test a t →
+      ∀ (i : ℕ),
+        Transcendental ℚ (OddGreedy.PowerTest.wave a i t - ↑(2 * OddGreedy.PowerTest.witness a t i + a (i + 1)))
+'OddGreedy.GlobalWave.test_wave_center_residual_transcendental' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@OddGreedy.GlobalWave.test_wave_center_residual_irrational : ∀ {a : ℕ → ℕ} {t : ℝ},
+  OddGreedy.PowerTest.Word a →
+    OddGreedy.PowerTest.Test a t →
+      ∀ (i : ℕ), Irrational (OddGreedy.PowerTest.wave a i t - ↑(2 * OddGreedy.PowerTest.witness a t i + a (i + 1)))
+'OddGreedy.GlobalWave.test_wave_center_residual_irrational' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OddGreedy.GlobalWave.hits_wave_aeval_ne_zero : ∀ {a : ℕ → ℕ} {t : ℝ},
+  OddGreedy.PowerTest.Word a →
+    OddGreedy.PowerTest.Hits a t →
+      ∀ (i : ℕ) {P : Polynomial ℚ}, P ≠ 0 → (Polynomial.aeval (OddGreedy.PowerTest.wave a i t)) P ≠ 0
+'OddGreedy.GlobalWave.hits_wave_aeval_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OddGreedy.GlobalWave.no_hits_of_eventual_period_not_dvd_eight : ∀ {a : ℕ → ℕ},
+  OddGreedy.PowerTest.Word a →
+    ∀ {s p : ℕ}, ¬8 ∣ p → (∀ i ≥ s, a (i + p) = a i) → ∀ (t : ℝ), ¬OddGreedy.PowerTest.Hits a t
+'OddGreedy.GlobalWave.no_hits_of_eventual_period_not_dvd_eight' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+OddGreedy.GlobalWave.erdos_282_iff_transcendental_hits : (∀ {x : ℚ},
+    x ∈ Set.Ioo 0 1 → Odd x.den → Erdos282.greedyUnitFractionRem {n | Odd n} x =ᶠ[Filter.atTop] 0) ↔
+  ∀ (t : ℝ), Transcendental ℚ t → ∀ (a : ℕ → ℕ), OddGreedy.PowerTest.Word a → ¬OddGreedy.PowerTest.Hits a t
+'OddGreedy.GlobalWave.erdos_282_iff_transcendental_hits' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddGreedy.GlobalWave.erdos_282_iff_transcendental_test : (∀ {x : ℚ},
+    x ∈ Set.Ioo 0 1 → Odd x.den → Erdos282.greedyUnitFractionRem {n | Odd n} x =ᶠ[Filter.atTop] 0) ↔
+  ∀ (t : ℝ), Transcendental ℚ t → ∀ (a : ℕ → ℕ), OddGreedy.PowerTest.Word a → ¬OddGreedy.PowerTest.Test a t
+'OddGreedy.GlobalWave.erdos_282_iff_transcendental_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddGreedy.GlobalWave.erdos_282_iff_transcendental_decoded : (∀ {x : ℚ},
+    x ∈ Set.Ioo 0 1 → Odd x.den → Erdos282.greedyUnitFractionRem {n | Odd n} x =ᶠ[Filter.atTop] 0) ↔
+  ∀ (t : ℝ),
+    Transcendental ℚ t →
+      ∀ k ≤ ⌊t⌋₊,
+        OddGreedy.PowerTest.Word (OddGreedy.PowerTest.symbols t k) →
+          ¬OddGreedy.PowerTest.Test (OddGreedy.PowerTest.symbols t k) t
+'OddGreedy.GlobalWave.erdos_282_iff_transcendental_decoded' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddGreedy.GlobalWave.erdos_282_iff_transcendental_automaton_period_eight : ∀ (T₀ : ℝ),
+  (∀ {x : ℚ}, x ∈ Set.Ioo 0 1 → Odd x.den → Erdos282.greedyUnitFractionRem {n | Odd n} x =ᶠ[Filter.atTop] 0) ↔
+    ∀ (t : ℝ),
+      Transcendental ℚ t →
+        max T₀ 2049 < t →
+          ∀ (k : ℕ),
+            2 ≤ k →
+              Even k →
+                k ≤ ⌊t⌋₊ →
+                  256 * k ^ 3 + 2 ≤ OddGreedy.PowerTest.nearest t →
+                    OddGreedy.GlobalCore.AutomatonWord (OddGreedy.PowerTest.symbols t k) →
+                      (∀ (s p : ℕ),
+                          (∀ i ≥ s, OddGreedy.PowerTest.symbols t k (i + p) = OddGreedy.PowerTest.symbols t k i) →
+                            8 ∣ p) →
+                        ¬OddGreedy.PowerTest.Test (OddGreedy.PowerTest.symbols t k) t
+'OddGreedy.GlobalWave.erdos_282_iff_transcendental_automaton_period_eight' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+OddGreedy.DirectSlices.oddAbove_zero : OddGreedy.DirectSlices.OddAbove 0 {n | Odd n}
+'OddGreedy.DirectSlices.oddAbove_zero' depends on axioms: [propext]
+@OddGreedy.DirectSlices.oddAbove_erase : ∀ {L d : ℕ} {A : Set ℕ},
+  OddGreedy.DirectSlices.OddAbove L A → L < d → OddGreedy.DirectSlices.OddAbove d (A \ {d})
+'OddGreedy.DirectSlices.oddAbove_erase' depends on axioms: [propext]
+@OddGreedy.DirectSlices.greedy_one_step_above : ∀ {L b : ℕ} {A : Set ℕ},
+  OddGreedy.DirectSlices.OddAbove L A → Odd b → L < b → ∀ (t : ℕ), Erdos282.greedyUnitFractionRem A (1 / ↑b) t = 0
+'OddGreedy.DirectSlices.greedy_one_step_above' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OddGreedy.DirectSlices.sInf_oddAbove_eq : ∀ {L a b d : ℕ} {A : Set ℕ},
+  OddGreedy.DirectSlices.OddAbove L A →
+    0 < a → 0 < b → Odd d → L < d → b ≤ a * d → a * d < b + 2 * a → sInf {n | n ∈ A ∧ 1 / (↑a / ↑b) ≤ ↑n} = d
+'OddGreedy.DirectSlices.sInf_oddAbove_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OddGreedy.DirectSlices.greedy_step_above : ∀ {L a b d a' b' : ℕ} {A : Set ℕ},
+  OddGreedy.DirectSlices.OddAbove L A →
+    0 < a →
+      0 < b →
+        Odd d →
+          L < d →
+            b < a * d →
+              a * d < b + 2 * a →
+                0 < a' →
+                  0 < b' →
+                    (a * d - b) * b' = a' * (b * d) →
+                      OddGreedy.DirectSlices.OddAbove d (A \ {d}) ∧
+                        Erdos282.greedyUnitFractionRem A (↑a / ↑b) 0 = ↑a' / ↑b' ∧
+                          Erdos282.greedyUnitFractionRem A (↑a / ↑b) 0 ≠ 0 ∧
+                            ∀ (t : ℕ),
+                              Erdos282.greedyUnitFractionRem A (↑a / ↑b) (t + 1) =
+                                Erdos282.greedyUnitFractionRem (A \ {d}) (↑a' / ↑b') t
+'OddGreedy.DirectSlices.greedy_step_above' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OddGreedy.DirectSlices.next_above_of_lt_two_mul : ∀ {a b d a' b' d' : ℕ},
+  b < a * d → a * d < 2 * b → 0 < a' → (a * d - b) * b' = a' * (b * d) → b' ≤ a' * d' → d < d'
+'OddGreedy.DirectSlices.next_above_of_lt_two_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OddGreedy.DirectSlices.two_mul_lt_next_den : ∀ {a b d a' b' : ℕ},
+  a < b → Odd d → b < a * d → a * d < 2 * b → 0 < a' → (a * d - b) * b' = a' * (b * d) → 2 * a' < b'
+'OddGreedy.DirectSlices.two_mul_lt_next_den' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OddGreedy.DirectSlices.greedy_two_step_above : ∀ {L a b d₁ : ℕ} {A : Set ℕ},
+  OddGreedy.DirectSlices.OddAbove L A →
+    0 < a →
+      Odd b →
+        Odd d₁ →
+          L < d₁ →
+            b < a * d₁ →
+              a * d₁ < b + 2 * a →
+                a * d₁ < 2 * b →
+                  a * d₁ - b ∣ b * d₁ →
+                    Erdos282.greedyUnitFractionRem A (↑a / ↑b) 0 ≠ 0 ∧
+                      ∀ t ≥ 1, Erdos282.greedyUnitFractionRem A (↑a / ↑b) t = 0
+'OddGreedy.DirectSlices.greedy_two_step_above' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OddGreedy.DirectSlices.greedy_three_step_above : ∀ {L a b d₁ d₂ : ℕ} {A : Set ℕ},
+  OddGreedy.DirectSlices.OddAbove L A →
+    0 < a →
+      a < b →
+        Odd b →
+          Odd d₁ →
+            L < d₁ →
+              b < a * d₁ →
+                a * d₁ < b + 2 * a →
+                  a * d₁ < 2 * b →
+                    Odd d₂ →
+                      b * d₁ < (a * d₁ - b) * d₂ →
+                        (a * d₁ - b) * d₂ < b * d₁ + 2 * (a * d₁ - b) →
+                          (a * d₁ - b) * d₂ - b * d₁ ∣ b * d₁ * d₂ →
+                            Erdos282.greedyUnitFractionRem A (↑a / ↑b) 0 ≠ 0 ∧
+                              Erdos282.greedyUnitFractionRem A (↑a / ↑b) 1 ≠ 0 ∧
+                                ∀ t ≥ 2, Erdos282.greedyUnitFractionRem A (↑a / ↑b) t = 0
+'OddGreedy.DirectSlices.greedy_three_step_above' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OddGreedy.DirectSlices.greedy_four_step_above : ∀ {L a b d₁ d₂ d₃ : ℕ} {A : Set ℕ},
+  OddGreedy.DirectSlices.OddAbove L A →
+    0 < a →
+      a < b →
+        Odd b →
+          Odd d₁ →
+            L < d₁ →
+              b < a * d₁ →
+                a * d₁ < b + 2 * a →
+                  a * d₁ < 2 * b →
+                    Odd d₂ →
+                      b * d₁ < (a * d₁ - b) * d₂ →
+                        (a * d₁ - b) * d₂ < b * d₁ + 2 * (a * d₁ - b) →
+                          Odd d₃ →
+                            b * d₁ * d₂ < ((a * d₁ - b) * d₂ - b * d₁) * d₃ →
+                              ((a * d₁ - b) * d₂ - b * d₁) * d₃ < b * d₁ * d₂ + 2 * ((a * d₁ - b) * d₂ - b * d₁) →
+                                ((a * d₁ - b) * d₂ - b * d₁) * d₃ - b * d₁ * d₂ ∣ b * d₁ * d₂ * d₃ →
+                                  Erdos282.greedyUnitFractionRem A (↑a / ↑b) 0 ≠ 0 ∧
+                                    Erdos282.greedyUnitFractionRem A (↑a / ↑b) 1 ≠ 0 ∧
+                                      Erdos282.greedyUnitFractionRem A (↑a / ↑b) 2 ≠ 0 ∧
+                                        ∀ t ≥ 3, Erdos282.greedyUnitFractionRem A (↑a / ↑b) t = 0
+'OddGreedy.DirectSlices.greedy_four_step_above' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OddGreedy.DirectSlices.erdos_282_three_step_master : ∀ {a b d₁ d₂ : ℕ},
+  0 < a →
+    a < b →
+      Odd b →
+        Odd d₁ →
+          b < a * d₁ →
+            a * d₁ < b + 2 * a →
+              a * d₁ < 2 * b →
+                Odd d₂ →
+                  b * d₁ < (a * d₁ - b) * d₂ →
+                    (a * d₁ - b) * d₂ < b * d₁ + 2 * (a * d₁ - b) →
+                      (a * d₁ - b) * d₂ - b * d₁ ∣ b * d₁ * d₂ →
+                        ↑a / ↑b ∈ Set.Ioo 0 1 ∧
+                          Erdos282.greedyUnitFractionRem {n | Odd n} (↑a / ↑b) 0 ≠ 0 ∧
+                            Erdos282.greedyUnitFractionRem {n | Odd n} (↑a / ↑b) 1 ≠ 0 ∧
+                              (∀ t ≥ 2, Erdos282.greedyUnitFractionRem {n | Odd n} (↑a / ↑b) t = 0) ∧
+                                Erdos282.greedyUnitFractionRem {n | Odd n} (↑a / ↑b) =ᶠ[Filter.atTop] 0
+'OddGreedy.DirectSlices.erdos_282_three_step_master' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OddGreedy.DirectSlices.erdos_282_four_step_master : ∀ {a b d₁ d₂ d₃ : ℕ},
+  0 < a →
+    a < b →
+      Odd b →
+        Odd d₁ →
+          b < a * d₁ →
+            a * d₁ < b + 2 * a →
+              a * d₁ < 2 * b →
+                Odd d₂ →
+                  b * d₁ < (a * d₁ - b) * d₂ →
+                    (a * d₁ - b) * d₂ < b * d₁ + 2 * (a * d₁ - b) →
+                      Odd d₃ →
+                        b * d₁ * d₂ < ((a * d₁ - b) * d₂ - b * d₁) * d₃ →
+                          ((a * d₁ - b) * d₂ - b * d₁) * d₃ < b * d₁ * d₂ + 2 * ((a * d₁ - b) * d₂ - b * d₁) →
+                            ((a * d₁ - b) * d₂ - b * d₁) * d₃ - b * d₁ * d₂ ∣ b * d₁ * d₂ * d₃ →
+                              ↑a / ↑b ∈ Set.Ioo 0 1 ∧
+                                Erdos282.greedyUnitFractionRem {n | Odd n} (↑a / ↑b) 0 ≠ 0 ∧
+                                  Erdos282.greedyUnitFractionRem {n | Odd n} (↑a / ↑b) 1 ≠ 0 ∧
+                                    Erdos282.greedyUnitFractionRem {n | Odd n} (↑a / ↑b) 2 ≠ 0 ∧
+                                      (∀ t ≥ 3, Erdos282.greedyUnitFractionRem {n | Odd n} (↑a / ↑b) t = 0) ∧
+                                        Erdos282.greedyUnitFractionRem {n | Odd n} (↑a / ↑b) =ᶠ[Filter.atTop] 0
+'OddGreedy.DirectSlices.erdos_282_four_step_master' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OddGreedy.DirectSlices.erdos_282_odd_three_mod_four_sharp : ∀ {a k : ℕ},
+  a % 4 = 3 →
+    1 ≤ k →
+      have b := 2 * a * k + a - 2;
+      a.Coprime b ∧
+        Odd b ∧
+          Erdos282.greedyUnitFractionRem {n | Odd n} (↑a / ↑b) 0 ≠ 0 ∧
+            Erdos282.greedyUnitFractionRem {n | Odd n} (↑a / ↑b) 1 ≠ 0 ∧
+              (∀ t ≥ 2, Erdos282.greedyUnitFractionRem {n | Odd n} (↑a / ↑b) t = 0) ∧
+                Erdos282.greedyUnitFractionRem {n | Odd n} (↑a / ↑b) =ᶠ[Filter.atTop] 0
+'OddGreedy.DirectSlices.erdos_282_odd_three_mod_four_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OddGreedy.DirectSlices.erdos_282_odd_one_mod_four_sharp : ∀ {a : ℕ},
+  a % 4 = 1 →
+    5 ≤ a →
+      ∀ (k : ℕ),
+        have b := 6 * a * k + 3 * a - 2;
+        a.Coprime b ∧
+          Odd b ∧
+            Erdos282.greedyUnitFractionRem {n | Odd n} (↑a / ↑b) 0 ≠ 0 ∧
+              Erdos282.greedyUnitFractionRem {n | Odd n} (↑a / ↑b) 1 ≠ 0 ∧
+                (∀ t ≥ 2, Erdos282.greedyUnitFractionRem {n | Odd n} (↑a / ↑b) t = 0) ∧
+                  Erdos282.greedyUnitFractionRem {n | Odd n} (↑a / ↑b) =ᶠ[Filter.atTop] 0
+'OddGreedy.DirectSlices.erdos_282_odd_one_mod_four_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OddGreedy.DirectSlices.erdos_282_every_odd_num_sharp_three_step : ∀ {a : ℕ},
+  Odd a →
+    3 ≤ a →
+      ∀ (M : ℕ),
+        ∃ b,
+          M < b ∧
+            Odd b ∧
+              a.Coprime b ∧
+                Erdos282.greedyUnitFractionRem {n | Odd n} (↑a / ↑b) 0 ≠ 0 ∧
+                  Erdos282.greedyUnitFractionRem {n | Odd n} (↑a / ↑b) 1 ≠ 0 ∧
+                    (∀ t ≥ 2, Erdos282.greedyUnitFractionRem {n | Odd n} (↑a / ↑b) t = 0) ∧
+                      Erdos282.greedyUnitFractionRem {n | Odd n} (↑a / ↑b) =ᶠ[Filter.atTop] 0
+'OddGreedy.DirectSlices.erdos_282_every_odd_num_sharp_three_step' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@OddGreedy.DirectSlices.six_div_eleven_seven_above : ∀ {L B : ℕ} {A : Set ℕ},
+  OddGreedy.DirectSlices.OddAbove L A →
+    Odd B →
+      12 ≤ B →
+        6 * L ≤ B →
+          B % 12 = 11 →
+            7 ∣ B →
+              Erdos282.greedyUnitFractionRem A (6 / ↑B) 0 ≠ 0 ∧ ∀ t ≥ 1, Erdos282.greedyUnitFractionRem A (6 / ↑B) t = 0
+'OddGreedy.DirectSlices.six_div_eleven_seven_above' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OddGreedy.DirectSlices.two_div_two_step_above : ∀ {L B : ℕ} {A : Set ℕ},
+  OddGreedy.DirectSlices.OddAbove L A →
+    Odd B →
+      4 ≤ B →
+        2 * L ≤ B →
+          B % 12 = 1 ∨ B % 12 = 3 ∨ B % 12 = 5 ∨ B % 12 = 9 →
+            Erdos282.greedyUnitFractionRem A (2 / ↑B) 0 ≠ 0 ∧ ∀ t ≥ 1, Erdos282.greedyUnitFractionRem A (2 / ↑B) t = 0
+'OddGreedy.DirectSlices.two_div_two_step_above' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OddGreedy.DirectSlices.five_div_three_step_above : ∀ {L B : ℕ} {A : Set ℕ},
+  OddGreedy.DirectSlices.OddAbove L A →
+    Odd B →
+      10 ≤ B →
+        5 * L ≤ B →
+          (B % 30 = 11 ∨ B % 30 = 21) ∨ B % 30 = 9 ∨ B % 30 = 29 ∧ 7 ∣ B →
+            Erdos282.greedyUnitFractionRem A (5 / ↑B) 0 ≠ 0 ∧
+              Erdos282.greedyUnitFractionRem A (5 / ↑B) 1 ≠ 0 ∧ ∀ t ≥ 2, Erdos282.greedyUnitFractionRem A (5 / ↑B) t = 0
+'OddGreedy.DirectSlices.five_div_three_step_above' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OddGreedy.DirectSlices.four_div_seven_five_dvd_above : ∀ {L B : ℕ} {A : Set ℕ},
+  OddGreedy.DirectSlices.OddAbove L A →
+    Odd B →
+      7 ≤ B →
+        4 * L ≤ B →
+          B % 8 = 7 →
+            5 ∣ B * ((B + 5) / 4) →
+              Erdos282.greedyUnitFractionRem A (4 / ↑B) 0 ≠ 0 ∧ ∀ t ≥ 1, Erdos282.greedyUnitFractionRem A (4 / ↑B) t = 0
+'OddGreedy.DirectSlices.four_div_seven_five_dvd_above' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OddGreedy.DirectSlices.four_div_seven_four_step_above : ∀ {L B : ℕ} {A : Set ℕ},
+  OddGreedy.DirectSlices.OddAbove L A →
+    Odd B →
+      7 ≤ B →
+        4 * L ≤ B →
+          B % 8 = 7 →
+            (have B₁ := B * ((B + 5) / 4);
+              (B₁ % 30 = 11 ∨ B₁ % 30 = 21) ∨ B₁ % 30 = 9 ∨ B₁ % 30 = 29 ∧ 7 ∣ B₁) →
+              Erdos282.greedyUnitFractionRem A (4 / ↑B) 0 ≠ 0 ∧
+                Erdos282.greedyUnitFractionRem A (4 / ↑B) 1 ≠ 0 ∧
+                  Erdos282.greedyUnitFractionRem A (4 / ↑B) 2 ≠ 0 ∧
+                    ∀ t ≥ 3, Erdos282.greedyUnitFractionRem A (4 / ↑B) t = 0
+'OddGreedy.DirectSlices.four_div_seven_four_step_above' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OddGreedy.DirectSlices.three_div_one_mod_six_above : ∀ {L B : ℕ} {A : Set ℕ},
+  OddGreedy.DirectSlices.OddAbove L A →
+    Odd B →
+      5 ≤ B →
+        3 * L ≤ B →
+          B % 6 = 1 →
+            Erdos282.greedyUnitFractionRem A (3 / ↑B) 0 ≠ 0 ∧
+              Erdos282.greedyUnitFractionRem A (3 / ↑B) 1 ≠ 0 ∧ ∀ t ≥ 2, Erdos282.greedyUnitFractionRem A (3 / ↑B) t = 0
+'OddGreedy.DirectSlices.three_div_one_mod_six_above' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OddGreedy.DirectSlices.four_div_one_mod_eight_above : ∀ {L B : ℕ} {A : Set ℕ},
+  OddGreedy.DirectSlices.OddAbove L A →
+    Odd B → 8 ≤ B → 4 * L ≤ B → B % 8 = 1 → ∀ t ≥ 3, Erdos282.greedyUnitFractionRem A (4 / ↑B) t = 0
+'OddGreedy.DirectSlices.four_div_one_mod_eight_above' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OddGreedy.DirectSlices.three_div_sharp_three_step_above : ∀ {L B : ℕ} {A : Set ℕ},
+  OddGreedy.DirectSlices.OddAbove L A →
+    Odd B →
+      5 ≤ B →
+        3 * L ≤ B →
+          B % 6 = 1 ∨ B % 30 = 5 ∨ B % 30 = 11 →
+            Erdos282.greedyUnitFractionRem A (3 / ↑B) 0 ≠ 0 ∧
+              Erdos282.greedyUnitFractionRem A (3 / ↑B) 1 ≠ 0 ∧ ∀ t ≥ 2, Erdos282.greedyUnitFractionRem A (3 / ↑B) t = 0
+'OddGreedy.DirectSlices.three_div_sharp_three_step_above' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OddGreedy.DirectSlices.three_div_exact_five_step_above : ∀ {L B : ℕ} {A : Set ℕ},
+  OddGreedy.DirectSlices.OddAbove L A →
+    Odd B →
+      5 ≤ B →
+        3 * L ≤ B →
+          B % 30 = 23 ∨
+              (B % 90 = 29 ∨ B % 90 = 47 ∨ B % 90 = 59 ∨ B % 90 = 77) ∨
+                B % 630 = 17 ∨ B % 630 = 269 ∨ B % 630 = 287 ∨ B % 630 = 539 →
+            Erdos282.greedyUnitFractionRem A (3 / ↑B) 0 ≠ 0 ∧
+              Erdos282.greedyUnitFractionRem A (3 / ↑B) 1 ≠ 0 ∧
+                Erdos282.greedyUnitFractionRem A (3 / ↑B) 2 ≠ 0 ∧
+                  Erdos282.greedyUnitFractionRem A (3 / ↑B) 3 ≠ 0 ∧
+                    ∀ t ≥ 4, Erdos282.greedyUnitFractionRem A (3 / ↑B) t = 0
+'OddGreedy.DirectSlices.three_div_exact_five_step_above' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OddGreedy.DirectSlices.three_div_reduced_covered_above : ∀ {L B : ℕ} {A : Set ℕ},
+  OddGreedy.DirectSlices.OddAbove L A →
+    Odd B →
+      5 ≤ B →
+        3 * L ≤ B →
+          OddGreedy.DirectSlices.ThreeDivReducedCovered B → ∀ t ≥ 4, Erdos282.greedyUnitFractionRem A (3 / ↑B) t = 0
+'OddGreedy.DirectSlices.three_div_reduced_covered_above' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OddGreedy.DirectSlices.erdos_282_three_div_one_mod_six : ∀ {k : ℕ},
+  1 ≤ k →
+    Erdos282.greedyUnitFractionRem {n | Odd n} (3 / ↑(6 * k + 1)) 0 ≠ 0 ∧
+      Erdos282.greedyUnitFractionRem {n | Odd n} (3 / ↑(6 * k + 1)) 1 ≠ 0 ∧
+        (∀ t ≥ 2, Erdos282.greedyUnitFractionRem {n | Odd n} (3 / ↑(6 * k + 1)) t = 0) ∧
+          Erdos282.greedyUnitFractionRem {n | Odd n} (3 / ↑(6 * k + 1)) =ᶠ[Filter.atTop] 0
+'OddGreedy.DirectSlices.erdos_282_three_div_one_mod_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OddGreedy.DirectSlices.erdos_282_three_div_one_mod_twelve : ∀ {m : ℕ},
+  1 ≤ m → Erdos282.greedyUnitFractionRem {n | Odd n} (3 / ↑(12 * m + 1)) =ᶠ[Filter.atTop] 0
+'OddGreedy.DirectSlices.erdos_282_three_div_one_mod_twelve' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OddGreedy.DirectSlices.erdos_282_three_div_sharp_three_step : ∀ {b : ℕ},
+  Odd b →
+    5 ≤ b →
+      b % 6 = 1 ∨ b % 30 = 5 ∨ b % 30 = 11 →
+        3 / ↑b ∈ Set.Ioo 0 1 ∧
+          Erdos282.greedyUnitFractionRem {n | Odd n} (3 / ↑b) 0 ≠ 0 ∧
+            Erdos282.greedyUnitFractionRem {n | Odd n} (3 / ↑b) 1 ≠ 0 ∧
+              (∀ t ≥ 2, Erdos282.greedyUnitFractionRem {n | Odd n} (3 / ↑b) t = 0) ∧
+                Erdos282.greedyUnitFractionRem {n | Odd n} (3 / ↑b) =ᶠ[Filter.atTop] 0
+'OddGreedy.DirectSlices.erdos_282_three_div_sharp_three_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OddGreedy.DirectSlices.erdos_282_three_div_reduced_slice : ∀ {b : ℕ},
+  Odd b →
+    5 ≤ b →
+      OddGreedy.DirectSlices.ThreeDivReducedCovered b →
+        3 / ↑b ∈ Set.Ioo 0 1 ∧
+          (∀ t ≥ 4, Erdos282.greedyUnitFractionRem {n | Odd n} (3 / ↑b) t = 0) ∧
+            Erdos282.greedyUnitFractionRem {n | Odd n} (3 / ↑b) =ᶠ[Filter.atTop] 0
+'OddGreedy.DirectSlices.erdos_282_three_div_reduced_slice' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OddGreedy.DirectSlices.erdos_282_three_div_odd_slice : ∀ {b : ℕ},
+  Odd b →
+    3 < b →
+      OddGreedy.DirectSlices.ThreeDivOddCovered b →
+        3 / ↑b ∈ Set.Ioo 0 1 ∧ Erdos282.greedyUnitFractionRem {n | Odd n} (3 / ↑b) =ᶠ[Filter.atTop] 0
+'OddGreedy.DirectSlices.erdos_282_three_div_odd_slice' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddGreedy.DirectSlices.erdos_282_two_thirds : Erdos282.greedyUnitFractionRem {n | Odd n} (2 / 3) 0 ≠ 0 ∧
+  Erdos282.greedyUnitFractionRem {n | Odd n} (2 / 3) 1 ≠ 0 ∧
+    Erdos282.greedyUnitFractionRem {n | Odd n} (2 / 3) 2 ≠ 0 ∧
+      (∀ t ≥ 3, Erdos282.greedyUnitFractionRem {n | Odd n} (2 / 3) t = 0) ∧
+        Erdos282.greedyUnitFractionRem {n | Odd n} (2 / 3) =ᶠ[Filter.atTop] 0
+'OddGreedy.DirectSlices.erdos_282_two_thirds' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OddGreedy.DirectSlices.erdos_282_two_div_four_step_mod_sixty : ∀ {b : ℕ},
+  b % 60 = 7 ∨ b % 60 = 35 ∨ b % 60 = 47 ∨ b % 60 = 55 →
+    2 / ↑b ∈ Set.Ioo 0 1 ∧
+      Erdos282.greedyUnitFractionRem {n | Odd n} (2 / ↑b) 0 ≠ 0 ∧
+        Erdos282.greedyUnitFractionRem {n | Odd n} (2 / ↑b) 1 ≠ 0 ∧
+          Erdos282.greedyUnitFractionRem {n | Odd n} (2 / ↑b) 2 ≠ 0 ∧
+            (∀ t ≥ 3, Erdos282.greedyUnitFractionRem {n | Odd n} (2 / ↑b) t = 0) ∧
+              Erdos282.greedyUnitFractionRem {n | Odd n} (2 / ↑b) =ᶠ[Filter.atTop] 0
+'OddGreedy.DirectSlices.erdos_282_two_div_four_step_mod_sixty' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@OddGreedy.DirectSlices.erdos_282_two_div_odd_slice : ∀ {b : ℕ},
+  Odd b →
+    3 ≤ b →
+      OddGreedy.DirectSlices.TwoDivOddCovered b →
+        2 / ↑b ∈ Set.Ioo 0 1 ∧
+          (∀ t ≥ 5, Erdos282.greedyUnitFractionRem {n | Odd n} (2 / ↑b) t = 0) ∧
+            Erdos282.greedyUnitFractionRem {n | Odd n} (2 / ↑b) =ᶠ[Filter.atTop] 0
+'OddGreedy.DirectSlices.erdos_282_two_div_odd_slice' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OddGreedy.DirectSlices.erdos_282_four_div_four_step_slice : ∀ {b : ℕ},
+  Odd b →
+    5 ≤ b →
+      OddGreedy.DirectSlices.FourDivFourStepCovered b →
+        4 / ↑b ∈ Set.Ioo 0 1 ∧
+          (∀ t ≥ 3, Erdos282.greedyUnitFractionRem {n | Odd n} (4 / ↑b) t = 0) ∧
+            Erdos282.greedyUnitFractionRem {n | Odd n} (4 / ↑b) =ᶠ[Filter.atTop] 0
+'OddGreedy.DirectSlices.erdos_282_four_div_four_step_slice' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OddGreedy.DirectSlices.erdos_282_even_four_mod_six_four_step : ∀ {a k : ℕ},
+  a % 6 = 4 →
+    1 ≤ k →
+      have b := 6 * a * k + a - 3;
+      a.Coprime b ∧
+        Odd b ∧
+          Erdos282.greedyUnitFractionRem {n | Odd n} (↑a / ↑b) 0 ≠ 0 ∧
+            Erdos282.greedyUnitFractionRem {n | Odd n} (↑a / ↑b) 1 ≠ 0 ∧
+              Erdos282.greedyUnitFractionRem {n | Odd n} (↑a / ↑b) 2 ≠ 0 ∧
+                (∀ t ≥ 3, Erdos282.greedyUnitFractionRem {n | Odd n} (↑a / ↑b) t = 0) ∧
+                  Erdos282.greedyUnitFractionRem {n | Odd n} (↑a / ↑b) =ᶠ[Filter.atTop] 0
+'OddGreedy.DirectSlices.erdos_282_even_four_mod_six_four_step' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@OddGreedy.DirectSlices.erdos_282_even_two_mod_six_four_step : ∀ {a k : ℕ},
+  a % 6 = 2 →
+    1 ≤ k →
+      have b := 30 * a * k + 5 * a - 3;
+      a.Coprime b ∧
+        Odd b ∧
+          Erdos282.greedyUnitFractionRem {n | Odd n} (↑a / ↑b) 0 ≠ 0 ∧
+            Erdos282.greedyUnitFractionRem {n | Odd n} (↑a / ↑b) 1 ≠ 0 ∧
+              Erdos282.greedyUnitFractionRem {n | Odd n} (↑a / ↑b) 2 ≠ 0 ∧
+                (∀ t ≥ 3, Erdos282.greedyUnitFractionRem {n | Odd n} (↑a / ↑b) t = 0) ∧
+                  Erdos282.greedyUnitFractionRem {n | Odd n} (↑a / ↑b) =ᶠ[Filter.atTop] 0
+'OddGreedy.DirectSlices.erdos_282_even_two_mod_six_four_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OddGreedy.DirectSlices.threeDivReducedCovered_congr : ∀ {x y : ℕ},
+  x % 630 = y % 630 →
+    (OddGreedy.DirectSlices.ThreeDivReducedCovered x ↔ OddGreedy.DirectSlices.ThreeDivReducedCovered y)
+'OddGreedy.DirectSlices.threeDivReducedCovered_congr' depends on axioms: [propext, Quot.sound]
+OddGreedy.DirectSlices.threeDivReducedCovered_periodic : ∀ (b : ℕ),
+  OddGreedy.DirectSlices.ThreeDivReducedCovered (b + 630) ↔ OddGreedy.DirectSlices.ThreeDivReducedCovered b
+'OddGreedy.DirectSlices.threeDivReducedCovered_periodic' depends on axioms: [propext, Quot.sound]
+OddGreedy.DirectSlices.threeDivOddCovered_periodic : ∀ (b : ℕ),
+  OddGreedy.DirectSlices.ThreeDivOddCovered (b + 630) ↔ OddGreedy.DirectSlices.ThreeDivOddCovered b
+'OddGreedy.DirectSlices.threeDivOddCovered_periodic' depends on axioms: [propext, Quot.sound]
+OddGreedy.DirectSlices.twoDivOddCovered_periodic : ∀ (b : ℕ),
+  OddGreedy.DirectSlices.TwoDivOddCovered (b + 1260) ↔ OddGreedy.DirectSlices.TwoDivOddCovered b
+'OddGreedy.DirectSlices.twoDivOddCovered_periodic' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddGreedy.DirectSlices.fourDivFourStepCovered_periodic : ∀ (b : ℕ),
+  OddGreedy.DirectSlices.FourDivFourStepCovered (b + 840) ↔ OddGreedy.DirectSlices.FourDivFourStepCovered b
+'OddGreedy.DirectSlices.fourDivFourStepCovered_periodic' depends on axioms: [propext, Quot.sound]
+OddGreedy.DirectSlices.three_div_reduced_total_mod_630 : {k ∈ Finset.range 315 | (2 * k + 1) % 3 ≠ 0}.card = 210
+'OddGreedy.DirectSlices.three_div_reduced_total_mod_630' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddGreedy.DirectSlices.three_div_sharp_three_step_count_mod_630 : {k ∈ Finset.range 315 |
+      (2 * k + 1) % 3 ≠ 0 ∧ ((2 * k + 1) % 6 = 1 ∨ (2 * k + 1) % 30 = 5 ∨ (2 * k + 1) % 30 = 11)}.card =
+  147
+'OddGreedy.DirectSlices.three_div_sharp_three_step_count_mod_630' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+OddGreedy.DirectSlices.three_div_reduced_covered_count_mod_630 : {k ∈ Finset.range 315 |
+      (2 * k + 1) % 3 ≠ 0 ∧ OddGreedy.DirectSlices.ThreeDivReducedCovered (2 * k + 1)}.card =
+  200
+'OddGreedy.DirectSlices.three_div_reduced_covered_count_mod_630' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+OddGreedy.DirectSlices.three_div_odd_covered_count_mod_630 : {k ∈ Finset.range 315 |
+      OddGreedy.DirectSlices.ThreeDivOddCovered (2 * k + 1)}.card =
+  305
+'OddGreedy.DirectSlices.three_div_odd_covered_count_mod_630' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddGreedy.DirectSlices.two_div_odd_covered_count_mod_1260 : {k ∈ Finset.range 630 |
+      OddGreedy.DirectSlices.TwoDivOddCovered (2 * k + 1)}.card =
+  600
+'OddGreedy.DirectSlices.two_div_odd_covered_count_mod_1260' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddGreedy.DirectSlices.four_div_four_step_covered_count_mod_840 : {k ∈ Finset.range 420 |
+      OddGreedy.DirectSlices.FourDivFourStepCovered (2 * k + 1)}.card =
+  320
+'OddGreedy.DirectSlices.four_div_four_step_covered_count_mod_840' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ALL 68 DECLARATIONS VERIFIED CLEANLY. Axiom union: ['Classical.choice', 'Quot.sound', 'propext']
