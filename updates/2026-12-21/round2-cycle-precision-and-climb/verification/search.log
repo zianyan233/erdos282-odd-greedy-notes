@@ -1,0 +1,85 @@
+height prime_cap period cancellation_cap = 120 120 8 1
+10 [0.003311s] prefixes: 17 19 15 18 16 16 12 1 completed 1 critical 0 odd 0 all 0
+20 [0.003635s] prefixes: 76 143 200 377 518 886 1156 75 completed 75 critical 0 odd 0 all 0
+30 [0.01543s] prefixes: 171 433 881 2237 4424 9531 17861 2017 completed 2017 critical 6 odd 0 all 0
+40 [0.058061s] prefixes: 311 983 2472 8216 20192 61689 140084 14355 completed 14355 critical 14 odd 0 all 0
+50 [0.27064s] prefixes: 493 1882 5769 22715 70683 263413 777299 76375 completed 76375 critical 22 odd 0 all 0
+60 [1.09316s] prefixes: 707 3173 11375 51875 185062 781150 2689556 227059 completed 227059 critical 31 odd 0 all 0
+70 [3.53702s] prefixes: 967 4994 20567 107463 439499 2171609 8441221 707889 completed 707889 critical 55 odd 0 all 0
+80 [9.85908s] prefixes: 1274 7319 34124 199009 928796 5138071 22783004 1926598 completed 1926598 critical 89 odd 0 all 0
+90 [25.5849s] prefixes: 1611 10265 52762 338663 1753469 10709940 53408313 4631384 completed 4631384 critical 128 odd 0 all 0
+100 [52.1127s] prefixes: 1990 13857 77785 547891 3095297 20980774 111916345 8958487 completed 8958487 critical 179 odd 0 all 0
+110 [127.315s] prefixes: 2425 18346 112613 859820 5307836 39032764 232936946 19685240 completed 19685240 critical 238 odd 0 all 0
+120 [218.924s] prefixes: 2870 23463 154595 1274711 8395081 66295879 419956095 31970897 completed 31970897 critical 289 odd 0 all 0
+height prime_cap period cancellation_cap = 140 140 4 7
+10 [0.00767s] prefixes: 25 31 22 0 completed 0 critical 0 odd 0 all 0
+20 [0.007724s] prefixes: 127 255 361 0 completed 0 critical 0 odd 0 all 0
+30 [0.007833s] prefixes: 289 808 1673 3 completed 3 critical 0 odd 0 all 0
+40 [0.008039s] prefixes: 537 2014 4880 6 completed 6 critical 0 odd 0 all 0
+50 [0.008443s] prefixes: 863 3957 12550 15 completed 15 critical 0 odd 0 all 0
+60 [0.009067s] prefixes: 1238 6670 24366 31 completed 31 critical 0 odd 0 all 0
+70 [0.010198s] prefixes: 1701 10730 44962 62 completed 62 critical 0 odd 0 all 0
+80 [0.012165s] prefixes: 2256 15956 76337 117 completed 117 critical 0 odd 0 all 0
+90 [0.014445s] prefixes: 2859 22393 117710 174 completed 174 critical 0 odd 0 all 0
+100 [0.018565s] prefixes: 3530 30562 174260 248 completed 248 critical 0 odd 0 all 0
+110 [0.022938s] prefixes: 4329 40773 257371 377 completed 377 critical 0 odd 0 all 0
+120 [0.027636s] prefixes: 5107 52095 350952 491 completed 491 critical 0 odd 0 all 0
+130 [0.034983s] prefixes: 6039 66492 482161 720 completed 720 critical 0 odd 0 all 0
+140 [0.042683s] prefixes: 7030 82339 645619 960 completed 960 critical 0 odd 0 all 0
+height prime_cap period cancellation_cap = 90 90 6 5
+10 [0.00282s] prefixes: 24 30 22 19 16 0 completed 0 critical 0 odd 0 all 0
+20 [0.00297s] prefixes: 115 237 339 561 758 6 completed 6 critical 0 odd 0 all 0
+30 [0.003819s] prefixes: 260 739 1527 3635 7210 48 completed 48 critical 0 odd 0 all 0
+40 [0.007686s] prefixes: 479 1804 4386 14361 33574 195 completed 195 critical 0 odd 0 all 0
+50 [0.017807s] prefixes: 770 3521 11258 42791 131155 813 completed 813 critical 0 odd 0 all 0
+60 [0.037059s] prefixes: 1102 5921 21828 97111 345562 1754 completed 1754 critical 0 odd 0 all 0
+70 [0.082832s] prefixes: 1514 9514 40216 210652 838129 4382 completed 4382 critical 0 odd 0 all 0
+80 [0.182013s] prefixes: 2007 14048 68073 397266 1856656 10157 completed 10157 critical 0 odd 0 all 0
+90 [0.34155s] prefixes: 2534 19633 104025 665579 3432177 19920 completed 19920 critical 1 odd 0 all 0
+height prime_cap period cancellation_cap = 180 19 8 9
+10 [0.003747s] prefixes: 25 31 22 19 16 16 12 1 completed 1 critical 0 odd 0 all 0
+20 [0.00438s] prefixes: 132 265 369 618 843 1356 1836 83 completed 83 critical 0 odd 0 all 0
+30 [0.011946s] prefixes: 242 690 1106 2507 3628 7025 9669 381 completed 381 critical 3 odd 0 all 0
+40 [0.022169s] prefixes: 412 1492 2591 7008 10802 23689 34355 930 completed 930 critical 5 odd 0 all 0
+50 [0.035254s] prefixes: 543 2161 4214 11377 18600 41235 63140 1496 completed 1496 critical 7 odd 0 all 0
+60 [0.054957s] prefixes: 721 3048 6479 17843 32159 70423 114663 1700 completed 1700 critical 8 odd 0 all 0
+70 [0.079101s] prefixes: 910 4171 9226 27190 50232 119941 197697 2756 completed 2756 critical 9 odd 0 all 0
+80 [0.108294s] prefixes: 1101 5344 12292 37370 71970 175521 296150 3529 completed 3529 critical 10 odd 0 all 0
+90 [0.157385s] prefixes: 1268 6276 15373 46183 93232 226599 401969 4422 completed 4422 critical 14 odd 0 all 0
+100 [0.222647s] prefixes: 1530 7672 20308 61223 131431 313934 596762 5750 completed 5750 critical 17 odd 0 all 0
+110 [0.271668s] prefixes: 1681 8930 23154 74115 156170 393995 730063 6368 completed 6368 critical 19 odd 0 all 0
+120 [0.316488s] prefixes: 1880 10032 27272 86485 190890 476087 924770 7640 completed 7640 critical 19 odd 0 all 0
+130 [0.413094s] prefixes: 2186 12087 35470 114797 262108 667321 1327150 10047 completed 10047 critical 22 odd 0 all 0
+140 [0.51818s] prefixes: 2417 13775 41816 138651 324697 847096 1703022 11503 completed 11503 critical 24 odd 0 all 0
+150 [0.630169s] prefixes: 2607 14870 47737 156872 386453 979109 2078548 13241 completed 13241 critical 24 odd 0 all 0
+160 [0.796705s] prefixes: 2856 17223 54761 192334 465089 1267615 2609007 15256 completed 15256 critical 24 odd 0 all 0
+170 [0.931265s] prefixes: 3111 19029 63029 220449 547641 1483611 3124222 17089 completed 17089 critical 24 odd 0 all 0
+180 [1.1274s] prefixes: 3329 20684 70369 251580 632121 1729394 3709590 19926 completed 19926 critical 29 odd 0 all 0
+height prime_cap period cancellation_cap = 160 13 8 15
+10 [0.002402s] prefixes: 25 31 22 19 16 16 12 1 completed 1 critical 0 odd 0 all 0
+20 [0.002673s] prefixes: 96 196 195 367 385 615 566 31 completed 31 critical 0 odd 0 all 0
+30 [0.005686s] prefixes: 208 507 691 1374 1784 2867 3412 168 completed 168 critical 2 odd 0 all 0
+40 [0.009532s] prefixes: 326 874 1337 2802 4029 6724 8585 236 completed 236 critical 4 odd 0 all 0
+50 [0.012974s] prefixes: 465 1373 2311 4822 7077 12073 16108 354 completed 354 critical 5 odd 0 all 0
+60 [0.015505s] prefixes: 586 1906 3216 7441 10971 19280 24962 366 completed 366 critical 5 odd 0 all 0
+70 [0.019776s] prefixes: 729 2500 4435 10321 15293 27830 37300 456 completed 456 critical 6 odd 0 all 0
+80 [0.026432s] prefixes: 872 3073 5707 13280 20534 37335 50673 514 completed 514 critical 7 odd 0 all 0
+90 [0.030301s] prefixes: 982 3628 6883 16245 24859 46131 63154 570 completed 570 critical 7 odd 0 all 0
+100 [0.039148s] prefixes: 1186 4579 9074 21728 33602 62607 88128 671 completed 671 critical 8 odd 0 all 0
+110 [0.056324s] prefixes: 1303 5321 10396 26374 39844 77139 106012 732 completed 732 critical 10 odd 0 all 0
+120 [0.061226s] prefixes: 1405 5818 11528 29288 45188 87903 122330 745 completed 745 critical 10 odd 0 all 0
+130 [0.096093s] prefixes: 1707 7344 15794 40577 64737 127101 181394 902 completed 902 critical 12 odd 0 all 0
+140 [0.110046s] prefixes: 1780 7766 16903 43658 70059 136672 198257 926 completed 926 critical 13 odd 0 all 0
+150 [0.141126s] prefixes: 1962 8553 19990 50712 86608 161976 246229 1009 completed 1009 critical 13 odd 0 all 0
+160 [0.156195s] prefixes: 2059 9422 21639 57590 95945 187541 277563 1025 completed 1025 critical 13 odd 0 all 0
+height prime_cap period cancellation_cap = 95 11 12 9
+10 [0.002333s] prefixes: 25 31 22 19 16 16 12 10 3 4 3 0 completed 0 critical 0 odd 0 all 0
+20 [0.002662s] prefixes: 73 142 106 147 135 151 122 127 92 117 74 0 completed 0 critical 0 odd 0 all 0
+30 [0.003183s] prefixes: 147 304 343 455 440 485 417 419 352 408 356 0 completed 0 critical 0 odd 0 all 0
+40 [0.004016s] prefixes: 221 537 662 988 948 1077 933 958 833 957 876 0 completed 0 critical 0 odd 0 all 0
+50 [0.004896s] prefixes: 317 845 1140 1713 1619 1903 1726 1739 1501 1716 1621 0 completed 0 critical 0 odd 0 all 0
+60 [0.00571s] prefixes: 379 1058 1447 2298 2346 2663 2365 2450 2132 2352 2201 0 completed 0 critical 0 odd 0 all 0
+70 [0.006902s] prefixes: 442 1336 1834 3172 3236 3894 3463 3870 3362 3895 3617 0 completed 0 critical 0 odd 0 all 0
+80 [0.008622s] prefixes: 528 1613 2400 4072 4455 5368 5040 5424 4797 5534 5323 0 completed 0 critical 0 odd 0 all 0
+90 [0.010241s] prefixes: 601 1927 2970 5179 5410 6594 6200 6641 5828 7016 6922 0 completed 0 critical 0 odd 0 all 0
+95 [0.010255s] prefixes: 601 1927 2970 5179 5410 6594 6200 6641 5828 7016 6922 0 completed 0 critical 0 odd 0 all 0

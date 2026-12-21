@@ -1,0 +1,718 @@
+Verified upstream 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+4533688d6305f09fc60e33202f610d5ccc38b1cfcab7e52619b4f3bd43cae18a  $FORMAL_CONJECTURES_DIR/FormalConjectures/ErdosProblems/282.lean
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Branches reproduced byte for byte
+Masks reproduced byte for byte
+Clean source scan for 11 proof modules
+Using checked upstream dependencies in <PRIOR_WORK_ROOT>/wsl-gemini-20261221-lane3-odd-global-slices/ref-synthesis-odd/.lean
+d96c6c8a9b2287e87cc889bf2625a709b648fe7055c24f2b28cc278005aa72c8  <PRIOR_WORK_ROOT>/wsl-gemini-20261221-lane3-odd-global-slices/ref-gemini-global/proofs/GlobalUnconditionalCore.lean
+'OddGreedy.GlobalCore.path_parity_alt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.GlobalCore.path_mod4_reflect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.GlobalCore.path_mod8_reflect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.GlobalCore.no_hits_of_period_not_dvd_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.GlobalCore.no_test_of_period_not_dvd_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.GlobalCore.hits_nearest_wave_alignment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.GlobalCore.hits_no_wave_denominator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.GlobalCore.test_no_linear_denominator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.GlobalCore.no_test_le_2049' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.GlobalCore.erdos_282_iff_automaton_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.GlobalCore.erdos_282_unit_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.GlobalCore.erdos_282_two_step_master' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.GlobalCore.erdos_282_even_pred_mod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.GlobalCore.erdos_282_two_div_one_mod_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.GlobalCore.erdos_282_two_div_three_mod_twelve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.GlobalCore.odd_unit_sub_parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.GlobalCore.even_num_no_one_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.GlobalCore.odd_num_gt_one_no_two_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS GlobalUnconditionalCore
+85323ed1f163d90fdab3f341170a591a294d4d1111e895d3ffdc1542af2d6d67  <PRIOR_WORK_ROOT>/wsl-gemini-20261221-lane3-odd-global-slices/proofs/UpstreamDirectSlices.lean
+PASS UpstreamDirectSlices
+757f47f9c312f241ac5473c3d97f049ccedf3fcab117b5c00014c6e56ecdc3ee  <LANE_O2>/lean/Orbit.lean
+PASS Orbit
+08ccdc120ac186d89d3c3b9f2729d064248b0c6a6b46a341984e10dc0f11735b  <LANE_O2>/lean/Local.lean
+PASS Local
+4d28163751c81288c1deb5aeaedec31571a573a9b0377021f5f06d9e2c439439  <LANE_O2>/lean/Branches.lean
+PASS Branches
+03a530a3740c68fb83d5d8df095b6a18858fb19cf75d6279321049c05f17aa6f  <LANE_O2>/lean/Boxes.lean
+PASS Boxes
+6842439ed52d543ce14f9e8b98d8ea385535b68326f9f39301eceedd59731d1a  <LANE_O2>/lean/Masks.lean
+PASS Masks
+4b9f79997b416eed2e1b37d0a74c90b0c087be7bd984ae1439c37e56ce91cda9  <LANE_O2>/lean/Counting.lean
+PASS Counting
+738f69938764383e9c0be425b7924366ce6670d7d8f905dc23e75d5e055c0e82  <LANE_O2>/lean/Density.lean
+PASS Density
+67e37df8fc13567c88d8ecfbda993a68e1de01e0545e99327131c7d1b9a0e9c7  <LANE_O2>/lean/Ladder.lean
+PASS Ladder
+67ca0a2832373e03c8e23908e2d4a7ef3f0e8c5cbaeaa0a6096411160392c629  <LANE_O2>/lean/Obstruction.lean
+PASS Obstruction
+41a213808b9cb266bc5a59522cb764cbe437f7b71d8b439a0831bdaa43df0303  <LANE_O2>/lean/Progression.lean
+PASS Progression
+3fb6adf9e3b7e64fe86df002159871e187b687a40ae00b9c39ac5222ec02b922  <LANE_O2>/lean/Refinement.lean
+PASS Refinement
+OddGreedy.Descent.Box : Type
+'OddGreedy.Descent.Box' does not depend on any axioms
+OddGreedy.Descent.Edge : ℕ → ℕ → ℕ → ℕ → Prop
+'OddGreedy.Descent.Edge' depends on axioms: [propext]
+@OddGreedy.Descent.Edge.congr : ∀ {a b c y : ℕ}, OddGreedy.Descent.Edge a b c y → b + c ≡ a [MOD 2 * a]
+'OddGreedy.Descent.Edge.congr' depends on axioms: [propext]
+@OddGreedy.Descent.Edge.eqn : ∀ {a b c y : ℕ}, OddGreedy.Descent.Edge a b c y → a * y = b * (b + c)
+'OddGreedy.Descent.Edge.eqn' depends on axioms: [propext]
+OddGreedy.Descent.Exact : Set ℕ → ℕ → ℕ → ℕ → Prop
+'OddGreedy.Descent.Exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OddGreedy.Descent.Exact.finishes : ∀ {A : Set ℕ} {a b n : ℕ},
+  OddGreedy.Descent.Exact A a b n → Erdos282.greedyUnitFractionRem A (↑a / ↑b) =ᶠ[Filter.atTop] 0
+'OddGreedy.Descent.Exact.finishes' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddGreedy.Descent.Exceptional2 : ℕ → Prop
+'OddGreedy.Descent.Exceptional2' does not depend on any axioms
+OddGreedy.Descent.Exceptional3 : ℕ → Prop
+'OddGreedy.Descent.Exceptional3' does not depend on any axioms
+OddGreedy.Descent.Fork : ℕ → Prop
+'OddGreedy.Descent.Fork' depends on axioms: [propext]
+OddGreedy.Descent.Frame : Set ℕ → ℕ → ℕ → ℕ → Prop
+'OddGreedy.Descent.Frame' depends on axioms: [propext]
+@OddGreedy.Descent.Frame.advance : ∀ {A : Set ℕ} {L a b c : ℕ},
+  OddGreedy.Descent.Frame A L a b →
+    ∀ {d : ℕ},
+      Odd d →
+        b + c = a * d →
+          0 < c →
+            c < 2 * a →
+              OddGreedy.Descent.Frame (A \ {d}) d c (b * d) ∧
+                Erdos282.greedyUnitFractionRem A (↑a / ↑b) 0 = ↑c / ↑(b * d) ∧
+                  Erdos282.greedyUnitFractionRem A (↑a / ↑b) 0 ≠ 0 ∧
+                    ∀ (t : ℕ),
+                      Erdos282.greedyUnitFractionRem A (↑a / ↑b) (t + 1) =
+                        Erdos282.greedyUnitFractionRem (A \ {d}) (↑c / ↑(b * d)) t
+'OddGreedy.Descent.Frame.advance' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OddGreedy.Descent.Frame.close : ∀ {A : Set ℕ} {L a b : ℕ},
+  OddGreedy.Descent.Frame A L a b → a ∣ b → OddGreedy.Descent.Exact A a b 0
+'OddGreedy.Descent.Frame.close' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OddGreedy.Descent.Frame.ladder : ∀ {A : Set ℕ} {L a b p j M n : ℕ},
+  OddGreedy.Descent.Frame A L a b →
+    0 < j →
+      j < a →
+        (∀ (i : ℕ), 0 < i → i < p → 2 * i ∣ M) →
+          M * M ∣ (a - j) * (b + j) → p = a + n * j → p ∣ b → OddGreedy.Descent.Exact A a b n
+'OddGreedy.Descent.Frame.ladder' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OddGreedy.Descent.Frame.start : ∀ {a b : ℕ}, 0 < a → Odd b → 2 * a < b → OddGreedy.Descent.Frame {n | Odd n} 0 a b
+'OddGreedy.Descent.Frame.start' depends on axioms: [propext, Quot.sound]
+@OddGreedy.Descent.Frame.survives : ∀ {A : Set ℕ} {L a b : ℕ},
+  OddGreedy.Descent.Frame A L a b →
+    ∀ {n t : ℕ}, n ≤ t + 1 → Erdos282.greedyUnitFractionRem A (↑a / ↑b) t ≠ 0 → OddGreedy.Descent.Survives a b n
+'OddGreedy.Descent.Frame.survives' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddGreedy.Descent.Hint : Type
+'OddGreedy.Descent.Hint' does not depend on any axioms
+OddGreedy.Descent.Inside : ℕ → OddGreedy.Descent.Box → Prop
+'OddGreedy.Descent.Inside' does not depend on any axioms
+OddGreedy.Descent.M₂ : ℕ
+'OddGreedy.Descent.M₂' does not depend on any axioms
+OddGreedy.Descent.M₃ : ℕ
+'OddGreedy.Descent.M₃' does not depend on any axioms
+OddGreedy.Descent.ProgressionFree : (ℕ → ℕ) → Prop
+'OddGreedy.Descent.ProgressionFree' does not depend on any axioms
+@OddGreedy.Descent.Stable : {α : Type u_1} → (ℕ → ℕ → α) → (ℕ → α) → Prop
+'OddGreedy.Descent.Stable' does not depend on any axioms
+@OddGreedy.Descent.Stable.shadow : ∀ {α : Type u_1} {Ψ : ℕ → ℕ → α} {ρ : ℕ → α},
+  OddGreedy.Descent.Stable Ψ ρ →
+    ∀ (n a : ℕ),
+      2 ≤ a →
+        ∃ m B,
+          0 < m ∧
+            ∀ {A : Set ℕ} {L b : ℕ},
+              OddGreedy.Descent.Frame A L a b →
+                B < b →
+                  m ∣ b + 1 →
+                    a.Coprime b ∧
+                      Ψ a b = ρ a ∧
+                        ∀ t < n,
+                          ∃ y,
+                            Odd y ∧
+                              (a + t + 1).Coprime y ∧
+                                Ψ (a + t + 1) y = ρ (a + t + 1) ∧
+                                  Erdos282.greedyUnitFractionRem A (↑a / ↑b) t = ↑(a + t + 1) / ↑y
+'OddGreedy.Descent.Stable.shadow' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddGreedy.Descent.Survives : ℕ → ℕ → ℕ → Prop
+'OddGreedy.Descent.Survives' depends on axioms: [propext]
+OddGreedy.Descent.Walk : ℕ → List ℕ → ℕ → ℕ → Prop
+'OddGreedy.Descent.Walk' depends on axioms: [propext]
+@OddGreedy.Descent.Walk.check_sound : ∀ {b c y : ℕ} {w : List ℕ},
+  OddGreedy.Descent.Walk b w c y →
+    ∀ (r : ℕ) (Q : ℕ → Bool) (n : ℕ) (P : ℕ → Bool) (hs : List OddGreedy.Descent.Hint),
+      OddGreedy.Descent.check r Q w c n P hs = true → Q (b % r) = true ∨ P (y % n) = true
+'OddGreedy.Descent.Walk.check_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OddGreedy.Descent.Walk.first : ∀ {b c y : ℕ} {w : List ℕ},
+  OddGreedy.Descent.Walk b w c y →
+    ∀ (r : ℕ) (R : List ℕ) (hs : List OddGreedy.Descent.Hint),
+      OddGreedy.Descent.check r (fun x => R.contains x) w c 1 (fun x => false) hs = true → b % r ∈ R
+'OddGreedy.Descent.Walk.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OddGreedy.Descent.Walk.last : ∀ {b c y : ℕ} {w : List ℕ},
+  OddGreedy.Descent.Walk b w c y →
+    ∀ (n : ℕ) (S : List ℕ) (hs : List OddGreedy.Descent.Hint),
+      OddGreedy.Descent.check 1 (fun x => false) w c n (fun x => S.contains x) hs = true → y % n ∈ S
+'OddGreedy.Descent.Walk.last' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OddGreedy.Descent.Walk.odd : ∀ {a b : ℕ} {w : List ℕ} {x : ℕ}, OddGreedy.Descent.Walk b w a x → Odd x
+'OddGreedy.Descent.Walk.odd' depends on axioms: [propext]
+@OddGreedy.Descent.Walk.prepend : ∀ {b y : ℕ} {w : List ℕ} {c z : ℕ},
+  OddGreedy.Descent.Walk y w c z →
+    Odd b → OddGreedy.Descent.Edge 2 b (OddGreedy.Descent.origin w c) y → OddGreedy.Descent.Walk b (w ++ [2]) c z
+'OddGreedy.Descent.Walk.prepend' depends on axioms: [propext]
+OddGreedy.Descent.allOdd : ℕ → (ℕ → Bool) → Bool
+'OddGreedy.Descent.allOdd' does not depend on any axioms
+@OddGreedy.Descent.allOdd_sound : ∀ {b n : ℕ} {P : ℕ → Bool},
+  Odd b → OddGreedy.Descent.allOdd n P = true → P (b % n) = true
+'OddGreedy.Descent.allOdd_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OddGreedy.Descent.apart : ∀ {s t : OddGreedy.Descent.Box},
+  OddGreedy.Descent.separated s t = true →
+    ∀ {b : ℕ}, OddGreedy.Descent.Inside b s → OddGreedy.Descent.Inside b t → False
+'OddGreedy.Descent.apart' depends on axioms: [propext, Quot.sound]
+OddGreedy.Descent.base : ℕ → ℕ
+'OddGreedy.Descent.base' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OddGreedy.Descent.base_coprime : ∀ {p : ℕ},
+  Nat.Prime p → 2 < p → p.Coprime (OddGreedy.Descent.base p * OddGreedy.Descent.base p)
+'OddGreedy.Descent.base_coprime' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OddGreedy.Descent.base_dvd : ∀ {p i : ℕ}, 0 < i → i < p → 2 * i ∣ OddGreedy.Descent.base p
+'OddGreedy.Descent.base_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddGreedy.Descent.base_factorial : ∀ (p : ℕ), OddGreedy.Descent.base p ∣ 2 * (p - 1).factorial
+'OddGreedy.Descent.base_factorial' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddGreedy.Descent.base_pos : ∀ (p : ℕ), 0 < OddGreedy.Descent.base p
+'OddGreedy.Descent.base_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddGreedy.Descent.box2_0 : OddGreedy.Descent.Box
+'OddGreedy.Descent.box2_0' does not depend on any axioms
+@OddGreedy.Descent.box2_0_necessary : ∀ {b y : ℕ},
+  OddGreedy.Descent.Walk b [23, 22, 21, 20, 19, 18, 17, 16, 15, 14, 13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2] 24 y →
+    OddGreedy.Descent.Inside b OddGreedy.Descent.box2_0
+'OddGreedy.Descent.box2_0_necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddGreedy.Descent.box2_1 : OddGreedy.Descent.Box
+'OddGreedy.Descent.box2_1' does not depend on any axioms
+@OddGreedy.Descent.box2_1_necessary : ∀ {b y : ℕ},
+  OddGreedy.Descent.Walk b [21, 20, 19, 18, 17, 16, 15, 14, 13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2] 28 y →
+    OddGreedy.Descent.Inside b OddGreedy.Descent.box2_1
+'OddGreedy.Descent.box2_1_necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddGreedy.Descent.box2_2 : OddGreedy.Descent.Box
+'OddGreedy.Descent.box2_2' does not depend on any axioms
+@OddGreedy.Descent.box2_2_necessary : ∀ {b y : ℕ},
+  OddGreedy.Descent.Walk b [26, 17, 16, 15, 14, 13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2] 51 y →
+    OddGreedy.Descent.Inside b OddGreedy.Descent.box2_2
+'OddGreedy.Descent.box2_2_necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddGreedy.Descent.box3_0 : OddGreedy.Descent.Box
+'OddGreedy.Descent.box3_0' does not depend on any axioms
+@OddGreedy.Descent.box3_0_necessary : ∀ {b y : ℕ},
+  OddGreedy.Descent.Walk b [23, 22, 21, 20, 19, 18, 17, 16, 15, 14, 13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3] 24 y →
+    OddGreedy.Descent.Inside b OddGreedy.Descent.box3_0
+'OddGreedy.Descent.box3_0_necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddGreedy.Descent.box3_1 : OddGreedy.Descent.Box
+'OddGreedy.Descent.box3_1' does not depend on any axioms
+@OddGreedy.Descent.box3_1_necessary : ∀ {b y : ℕ},
+  OddGreedy.Descent.Walk b [21, 20, 19, 18, 17, 16, 15, 14, 13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3] 28 y →
+    OddGreedy.Descent.Inside b OddGreedy.Descent.box3_1
+'OddGreedy.Descent.box3_1_necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddGreedy.Descent.box3_2 : OddGreedy.Descent.Box
+'OddGreedy.Descent.box3_2' does not depend on any axioms
+@OddGreedy.Descent.box3_2_necessary : ∀ {b y : ℕ},
+  OddGreedy.Descent.Walk b [26, 17, 16, 15, 14, 13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3] 51 y →
+    OddGreedy.Descent.Inside b OddGreedy.Descent.box3_2
+'OddGreedy.Descent.box3_2_necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OddGreedy.Descent.case_3 : ∀ {b x : ℕ},
+  OddGreedy.Descent.Walk b [] 3 x → OddGreedy.Descent.Survives 3 x 21 → OddGreedy.Descent.Fork b
+'OddGreedy.Descent.case_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OddGreedy.Descent.case_3_2 : ∀ {b x : ℕ},
+  OddGreedy.Descent.Walk b [3] 2 x → OddGreedy.Descent.Survives 2 x 20 → OddGreedy.Descent.Fork b
+'OddGreedy.Descent.case_3_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OddGreedy.Descent.case_3_2_1 : ∀ {b x : ℕ},
+  OddGreedy.Descent.Walk b [2, 3] 1 x → OddGreedy.Descent.Survives 1 x 19 → OddGreedy.Descent.Fork b
+'OddGreedy.Descent.case_3_2_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OddGreedy.Descent.case_3_4 : ∀ {b x : ℕ},
+  OddGreedy.Descent.Walk b [3] 4 x → OddGreedy.Descent.Survives 4 x 20 → OddGreedy.Descent.Fork b
+'OddGreedy.Descent.case_3_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OddGreedy.Descent.case_3_4_5 : ∀ {b x : ℕ},
+  OddGreedy.Descent.Walk b [4, 3] 5 x → OddGreedy.Descent.Survives 5 x 19 → OddGreedy.Descent.Fork b
+'OddGreedy.Descent.case_3_4_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OddGreedy.Descent.case_3_4_5_4 : ∀ {b x : ℕ},
+  OddGreedy.Descent.Walk b [5, 4, 3] 4 x → OddGreedy.Descent.Survives 4 x 18 → OddGreedy.Descent.Fork b
+'OddGreedy.Descent.case_3_4_5_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OddGreedy.Descent.case_3_4_5_4_3 : ∀ {b x : ℕ},
+  OddGreedy.Descent.Walk b [4, 5, 4, 3] 3 x → OddGreedy.Descent.Survives 3 x 17 → OddGreedy.Descent.Fork b
+'OddGreedy.Descent.case_3_4_5_4_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OddGreedy.Descent.case_3_4_5_6 : ∀ {b x : ℕ},
+  OddGreedy.Descent.Walk b [5, 4, 3] 6 x → OddGreedy.Descent.Survives 6 x 18 → OddGreedy.Descent.Fork b
+'OddGreedy.Descent.case_3_4_5_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OddGreedy.Descent.case_3_4_5_6_3 : ∀ {b x : ℕ},
+  OddGreedy.Descent.Walk b [6, 5, 4, 3] 3 x → OddGreedy.Descent.Survives 3 x 17 → OddGreedy.Descent.Fork b
+'OddGreedy.Descent.case_3_4_5_6_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OddGreedy.Descent.case_3_4_5_6_7 : ∀ {b x : ℕ},
+  OddGreedy.Descent.Walk b [6, 5, 4, 3] 7 x → OddGreedy.Descent.Survives 7 x 17 → OddGreedy.Descent.Fork b
+'OddGreedy.Descent.case_3_4_5_6_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OddGreedy.Descent.case_3_4_5_6_7_2 : ∀ {b x : ℕ},
+  OddGreedy.Descent.Walk b [7, 6, 5, 4, 3] 2 x → OddGreedy.Descent.Survives 2 x 16 → OddGreedy.Descent.Fork b
+'OddGreedy.Descent.case_3_4_5_6_7_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OddGreedy.Descent.case_3_4_5_6_7_2_1 : ∀ {b x : ℕ},
+  OddGreedy.Descent.Walk b [2, 7, 6, 5, 4, 3] 1 x → OddGreedy.Descent.Survives 1 x 15 → OddGreedy.Descent.Fork b
+'OddGreedy.Descent.case_3_4_5_6_7_2_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OddGreedy.Descent.case_3_4_5_6_7_8 : ∀ {b x : ℕ},
+  OddGreedy.Descent.Walk b [7, 6, 5, 4, 3] 8 x → OddGreedy.Descent.Survives 8 x 16 → OddGreedy.Descent.Fork b
+'OddGreedy.Descent.case_3_4_5_6_7_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OddGreedy.Descent.case_3_4_5_6_7_8_9 : ∀ {b x : ℕ},
+  OddGreedy.Descent.Walk b [8, 7, 6, 5, 4, 3] 9 x → OddGreedy.Descent.Survives 9 x 15 → OddGreedy.Descent.Fork b
+'OddGreedy.Descent.case_3_4_5_6_7_8_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OddGreedy.Descent.case_3_4_5_6_7_8_9_10 : ∀ {b x : ℕ},
+  OddGreedy.Descent.Walk b [9, 8, 7, 6, 5, 4, 3] 10 x → OddGreedy.Descent.Survives 10 x 14 → OddGreedy.Descent.Fork b
+'OddGreedy.Descent.case_3_4_5_6_7_8_9_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OddGreedy.Descent.case_3_4_5_6_7_8_9_10_11 : ∀ {b x : ℕ},
+  OddGreedy.Descent.Walk b [10, 9, 8, 7, 6, 5, 4, 3] 11 x →
+    OddGreedy.Descent.Survives 11 x 13 → OddGreedy.Descent.Fork b
+'OddGreedy.Descent.case_3_4_5_6_7_8_9_10_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OddGreedy.Descent.case_3_4_5_6_7_8_9_10_11_12 : ∀ {b x : ℕ},
+  OddGreedy.Descent.Walk b [11, 10, 9, 8, 7, 6, 5, 4, 3] 12 x →
+    OddGreedy.Descent.Survives 12 x 12 → OddGreedy.Descent.Fork b
+'OddGreedy.Descent.case_3_4_5_6_7_8_9_10_11_12' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OddGreedy.Descent.case_3_4_5_6_7_8_9_10_11_12_13 : ∀ {b x : ℕ},
+  OddGreedy.Descent.Walk b [12, 11, 10, 9, 8, 7, 6, 5, 4, 3] 13 x →
+    OddGreedy.Descent.Survives 13 x 11 → OddGreedy.Descent.Fork b
+'OddGreedy.Descent.case_3_4_5_6_7_8_9_10_11_12_13' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OddGreedy.Descent.case_3_4_5_6_7_8_9_10_11_12_13_14 : ∀ {b x : ℕ},
+  OddGreedy.Descent.Walk b [13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3] 14 x →
+    OddGreedy.Descent.Survives 14 x 10 → OddGreedy.Descent.Fork b
+'OddGreedy.Descent.case_3_4_5_6_7_8_9_10_11_12_13_14' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OddGreedy.Descent.case_3_4_5_6_7_8_9_10_11_12_13_14_15 : ∀ {b x : ℕ},
+  OddGreedy.Descent.Walk b [14, 13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3] 15 x →
+    OddGreedy.Descent.Survives 15 x 9 → OddGreedy.Descent.Fork b
+'OddGreedy.Descent.case_3_4_5_6_7_8_9_10_11_12_13_14_15' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OddGreedy.Descent.case_3_4_5_6_7_8_9_10_11_12_13_14_15_10 : ∀ {b x : ℕ},
+  OddGreedy.Descent.Walk b [15, 14, 13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3] 10 x →
+    OddGreedy.Descent.Survives 10 x 8 → OddGreedy.Descent.Fork b
+'OddGreedy.Descent.case_3_4_5_6_7_8_9_10_11_12_13_14_15_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OddGreedy.Descent.case_3_4_5_6_7_8_9_10_11_12_13_14_15_10_5 : ∀ {b x : ℕ},
+  OddGreedy.Descent.Walk b [10, 15, 14, 13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3] 5 x →
+    OddGreedy.Descent.Survives 5 x 7 → OddGreedy.Descent.Fork b
+'OddGreedy.Descent.case_3_4_5_6_7_8_9_10_11_12_13_14_15_10_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OddGreedy.Descent.case_3_4_5_6_7_8_9_10_11_12_13_14_15_16 : ∀ {b x : ℕ},
+  OddGreedy.Descent.Walk b [15, 14, 13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3] 16 x →
+    OddGreedy.Descent.Survives 16 x 8 → OddGreedy.Descent.Fork b
+'OddGreedy.Descent.case_3_4_5_6_7_8_9_10_11_12_13_14_15_16' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OddGreedy.Descent.case_3_4_5_6_7_8_9_10_11_12_13_14_15_16_17 : ∀ {b x : ℕ},
+  OddGreedy.Descent.Walk b [16, 15, 14, 13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3] 17 x →
+    OddGreedy.Descent.Survives 17 x 7 → OddGreedy.Descent.Fork b
+'OddGreedy.Descent.case_3_4_5_6_7_8_9_10_11_12_13_14_15_16_17' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@OddGreedy.Descent.case_3_4_5_6_7_8_9_10_11_12_13_14_15_16_17_18 : ∀ {b x : ℕ},
+  OddGreedy.Descent.Walk b [17, 16, 15, 14, 13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3] 18 x →
+    OddGreedy.Descent.Survives 18 x 6 → OddGreedy.Descent.Fork b
+'OddGreedy.Descent.case_3_4_5_6_7_8_9_10_11_12_13_14_15_16_17_18' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@OddGreedy.Descent.case_3_4_5_6_7_8_9_10_11_12_13_14_15_16_17_18_19 : ∀ {b x : ℕ},
+  OddGreedy.Descent.Walk b [18, 17, 16, 15, 14, 13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3] 19 x →
+    OddGreedy.Descent.Survives 19 x 5 → OddGreedy.Descent.Fork b
+'OddGreedy.Descent.case_3_4_5_6_7_8_9_10_11_12_13_14_15_16_17_18_19' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@OddGreedy.Descent.case_3_4_5_6_7_8_9_10_11_12_13_14_15_16_17_18_19_20 : ∀ {b x : ℕ},
+  OddGreedy.Descent.Walk b [19, 18, 17, 16, 15, 14, 13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3] 20 x →
+    OddGreedy.Descent.Survives 20 x 4 → OddGreedy.Descent.Fork b
+'OddGreedy.Descent.case_3_4_5_6_7_8_9_10_11_12_13_14_15_16_17_18_19_20' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@OddGreedy.Descent.case_3_4_5_6_7_8_9_10_11_12_13_14_15_16_17_18_19_20_21 : ∀ {b x : ℕ},
+  OddGreedy.Descent.Walk b [20, 19, 18, 17, 16, 15, 14, 13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3] 21 x →
+    OddGreedy.Descent.Survives 21 x 3 → OddGreedy.Descent.Fork b
+'OddGreedy.Descent.case_3_4_5_6_7_8_9_10_11_12_13_14_15_16_17_18_19_20_21' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@OddGreedy.Descent.case_3_4_5_6_7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22 : ∀ {b x : ℕ},
+  OddGreedy.Descent.Walk b [21, 20, 19, 18, 17, 16, 15, 14, 13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3] 22 x →
+    OddGreedy.Descent.Survives 22 x 2 → OddGreedy.Descent.Fork b
+'OddGreedy.Descent.case_3_4_5_6_7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@OddGreedy.Descent.case_3_4_5_6_7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_11 : ∀ {b x : ℕ},
+  OddGreedy.Descent.Walk b [22, 21, 20, 19, 18, 17, 16, 15, 14, 13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3] 11 x →
+    OddGreedy.Descent.Survives 11 x 1 → OddGreedy.Descent.Fork b
+'OddGreedy.Descent.case_3_4_5_6_7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_11' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@OddGreedy.Descent.case_3_4_5_6_7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23 : ∀ {b x : ℕ},
+  OddGreedy.Descent.Walk b [22, 21, 20, 19, 18, 17, 16, 15, 14, 13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3] 23 x →
+    OddGreedy.Descent.Survives 23 x 1 → OddGreedy.Descent.Fork b
+'OddGreedy.Descent.case_3_4_5_6_7_8_9_10_11_12_13_14_15_16_17_18_19_20_21_22_23' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@OddGreedy.Descent.case_3_4_5_6_7_8_9_10_11_12_13_14_15_16_17_18_19_20_5 : ∀ {b x : ℕ},
+  OddGreedy.Descent.Walk b [20, 19, 18, 17, 16, 15, 14, 13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3] 5 x →
+    OddGreedy.Descent.Survives 5 x 3 → OddGreedy.Descent.Fork b
+'OddGreedy.Descent.case_3_4_5_6_7_8_9_10_11_12_13_14_15_16_17_18_19_20_5' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@OddGreedy.Descent.case_3_4_5_6_7_8_9_10_11_12_13_14_15_16_17_26 : ∀ {b x : ℕ},
+  OddGreedy.Descent.Walk b [17, 16, 15, 14, 13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3] 26 x →
+    OddGreedy.Descent.Survives 26 x 6 → OddGreedy.Descent.Fork b
+'OddGreedy.Descent.case_3_4_5_6_7_8_9_10_11_12_13_14_15_16_17_26' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@OddGreedy.Descent.case_3_4_5_6_7_8_9_10_11_12_13_14_15_16_17_26_3 : ∀ {b x : ℕ},
+  OddGreedy.Descent.Walk b [26, 17, 16, 15, 14, 13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3] 3 x →
+    OddGreedy.Descent.Survives 3 x 5 → OddGreedy.Descent.Fork b
+'OddGreedy.Descent.case_3_4_5_6_7_8_9_10_11_12_13_14_15_16_17_26_3' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@OddGreedy.Descent.case_3_4_5_6_7_8_9_10_11_12_13_14_15_16_17_26_35 : ∀ {b x : ℕ},
+  OddGreedy.Descent.Walk b [26, 17, 16, 15, 14, 13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3] 35 x →
+    OddGreedy.Descent.Survives 35 x 5 → OddGreedy.Descent.Fork b
+'OddGreedy.Descent.case_3_4_5_6_7_8_9_10_11_12_13_14_15_16_17_26_35' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@OddGreedy.Descent.case_3_4_5_6_7_8_9_10_11_12_13_14_15_16_17_26_35_14 : ∀ {b x : ℕ},
+  OddGreedy.Descent.Walk b [35, 26, 17, 16, 15, 14, 13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3] 14 x →
+    OddGreedy.Descent.Survives 14 x 4 → OddGreedy.Descent.Fork b
+'OddGreedy.Descent.case_3_4_5_6_7_8_9_10_11_12_13_14_15_16_17_26_35_14' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@OddGreedy.Descent.case_3_4_5_6_7_8_9_10_11_12_13_14_15_16_17_26_35_14_21 : ∀ {b x : ℕ},
+  OddGreedy.Descent.Walk b [14, 35, 26, 17, 16, 15, 14, 13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3] 21 x →
+    OddGreedy.Descent.Survives 21 x 3 → OddGreedy.Descent.Fork b
+'OddGreedy.Descent.case_3_4_5_6_7_8_9_10_11_12_13_14_15_16_17_26_35_14_21' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@OddGreedy.Descent.case_3_4_5_6_7_8_9_10_11_12_13_14_15_16_17_26_35_4 : ∀ {b x : ℕ},
+  OddGreedy.Descent.Walk b [35, 26, 17, 16, 15, 14, 13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3] 4 x →
+    OddGreedy.Descent.Survives 4 x 4 → OddGreedy.Descent.Fork b
+'OddGreedy.Descent.case_3_4_5_6_7_8_9_10_11_12_13_14_15_16_17_26_35_4' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@OddGreedy.Descent.case_3_4_5_6_7_8_9_10_11_12_13_14_15_16_17_26_35_4_5 : ∀ {b x : ℕ},
+  OddGreedy.Descent.Walk b [4, 35, 26, 17, 16, 15, 14, 13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3] 5 x →
+    OddGreedy.Descent.Survives 5 x 3 → OddGreedy.Descent.Fork b
+'OddGreedy.Descent.case_3_4_5_6_7_8_9_10_11_12_13_14_15_16_17_26_35_4_5' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@OddGreedy.Descent.case_3_4_5_6_7_8_9_10_11_12_13_14_15_16_17_26_35_4_5_4 : ∀ {b x : ℕ},
+  OddGreedy.Descent.Walk b [5, 4, 35, 26, 17, 16, 15, 14, 13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3] 4 x →
+    OddGreedy.Descent.Survives 4 x 2 → OddGreedy.Descent.Fork b
+'OddGreedy.Descent.case_3_4_5_6_7_8_9_10_11_12_13_14_15_16_17_26_35_4_5_4' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@OddGreedy.Descent.case_3_4_5_6_7_8_9_10_11_12_13_14_15_16_17_26_35_4_5_4_3 : ∀ {b x : ℕ},
+  OddGreedy.Descent.Walk b [4, 5, 4, 35, 26, 17, 16, 15, 14, 13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3] 3 x →
+    OddGreedy.Descent.Survives 3 x 1 → OddGreedy.Descent.Fork b
+'OddGreedy.Descent.case_3_4_5_6_7_8_9_10_11_12_13_14_15_16_17_26_35_4_5_4_3' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@OddGreedy.Descent.case_3_4_5_6_7_8_9_10_11_12_13_14_15_16_17_26_35_4_5_6 : ∀ {b x : ℕ},
+  OddGreedy.Descent.Walk b [5, 4, 35, 26, 17, 16, 15, 14, 13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3] 6 x →
+    OddGreedy.Descent.Survives 6 x 2 → OddGreedy.Descent.Fork b
+'OddGreedy.Descent.case_3_4_5_6_7_8_9_10_11_12_13_14_15_16_17_26_35_4_5_6' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@OddGreedy.Descent.case_3_4_5_6_7_8_9_10_11_12_13_14_15_16_17_26_35_4_5_6_3 : ∀ {b x : ℕ},
+  OddGreedy.Descent.Walk b [6, 5, 4, 35, 26, 17, 16, 15, 14, 13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3] 3 x →
+    OddGreedy.Descent.Survives 3 x 1 → OddGreedy.Descent.Fork b
+'OddGreedy.Descent.case_3_4_5_6_7_8_9_10_11_12_13_14_15_16_17_26_35_4_5_6_3' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@OddGreedy.Descent.case_3_4_5_6_7_8_9_10_11_12_13_14_15_16_17_26_35_60 : ∀ {b x : ℕ},
+  OddGreedy.Descent.Walk b [35, 26, 17, 16, 15, 14, 13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3] 60 x →
+    OddGreedy.Descent.Survives 60 x 4 → OddGreedy.Descent.Fork b
+'OddGreedy.Descent.case_3_4_5_6_7_8_9_10_11_12_13_14_15_16_17_26_35_60' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@OddGreedy.Descent.case_3_4_5_6_7_8_9_10_11_12_13_14_15_16_17_26_35_60_45 : ∀ {b x : ℕ},
+  OddGreedy.Descent.Walk b [60, 35, 26, 17, 16, 15, 14, 13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3] 45 x →
+    OddGreedy.Descent.Survives 45 x 3 → OddGreedy.Descent.Fork b
+'OddGreedy.Descent.case_3_4_5_6_7_8_9_10_11_12_13_14_15_16_17_26_35_60_45' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@OddGreedy.Descent.case_3_4_5_6_7_8_9_10_11_12_13_14_15_16_17_26_39 : ∀ {b x : ℕ},
+  OddGreedy.Descent.Walk b [26, 17, 16, 15, 14, 13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3] 39 x →
+    OddGreedy.Descent.Survives 39 x 5 → OddGreedy.Descent.Fork b
+'OddGreedy.Descent.case_3_4_5_6_7_8_9_10_11_12_13_14_15_16_17_26_39' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@OddGreedy.Descent.case_3_4_5_6_7_8_9_10_11_12_13_14_15_16_17_26_39_52 : ∀ {b x : ℕ},
+  OddGreedy.Descent.Walk b [39, 26, 17, 16, 15, 14, 13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3] 52 x →
+    OddGreedy.Descent.Survives 52 x 4 → OddGreedy.Descent.Fork b
+'OddGreedy.Descent.case_3_4_5_6_7_8_9_10_11_12_13_14_15_16_17_26_39_52' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@OddGreedy.Descent.case_3_4_5_6_7_8_9_10_11_12_13_14_15_16_17_26_39_52_65 : ∀ {b x : ℕ},
+  OddGreedy.Descent.Walk b [52, 39, 26, 17, 16, 15, 14, 13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3] 65 x →
+    OddGreedy.Descent.Survives 65 x 3 → OddGreedy.Descent.Fork b
+'OddGreedy.Descent.case_3_4_5_6_7_8_9_10_11_12_13_14_15_16_17_26_39_52_65' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@OddGreedy.Descent.case_3_4_5_6_7_8_9_10_11_12_13_14_15_16_17_26_3_4 : ∀ {b x : ℕ},
+  OddGreedy.Descent.Walk b [3, 26, 17, 16, 15, 14, 13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3] 4 x →
+    OddGreedy.Descent.Survives 4 x 4 → OddGreedy.Descent.Fork b
+'OddGreedy.Descent.case_3_4_5_6_7_8_9_10_11_12_13_14_15_16_17_26_3_4' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@OddGreedy.Descent.case_3_4_5_6_7_8_9_10_11_12_13_14_15_16_17_26_3_4_5 : ∀ {b x : ℕ},
+  OddGreedy.Descent.Walk b [4, 3, 26, 17, 16, 15, 14, 13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3] 5 x →
+    OddGreedy.Descent.Survives 5 x 3 → OddGreedy.Descent.Fork b
+'OddGreedy.Descent.case_3_4_5_6_7_8_9_10_11_12_13_14_15_16_17_26_3_4_5' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@OddGreedy.Descent.case_3_4_5_6_7_8_9_10_11_12_13_14_15_16_17_26_3_4_5_6 : ∀ {b x : ℕ},
+  OddGreedy.Descent.Walk b [5, 4, 3, 26, 17, 16, 15, 14, 13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3] 6 x →
+    OddGreedy.Descent.Survives 6 x 2 → OddGreedy.Descent.Fork b
+'OddGreedy.Descent.case_3_4_5_6_7_8_9_10_11_12_13_14_15_16_17_26_3_4_5_6' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@OddGreedy.Descent.case_3_4_5_6_7_8_9_10_11_12_13_14_15_16_17_26_3_4_5_6_3 : ∀ {b x : ℕ},
+  OddGreedy.Descent.Walk b [6, 5, 4, 3, 26, 17, 16, 15, 14, 13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3] 3 x →
+    OddGreedy.Descent.Survives 3 x 1 → OddGreedy.Descent.Fork b
+'OddGreedy.Descent.case_3_4_5_6_7_8_9_10_11_12_13_14_15_16_17_26_3_4_5_6_3' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@OddGreedy.Descent.case_3_4_5_6_7_8_9_10_11_12_13_14_7 : ∀ {b x : ℕ},
+  OddGreedy.Descent.Walk b [14, 13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3] 7 x →
+    OddGreedy.Descent.Survives 7 x 9 → OddGreedy.Descent.Fork b
+'OddGreedy.Descent.case_3_4_5_6_7_8_9_10_11_12_13_14_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OddGreedy.Descent.case_3_4_5_6_7_8_9_10_11_12_13_4 : ∀ {b x : ℕ},
+  OddGreedy.Descent.Walk b [13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3] 4 x →
+    OddGreedy.Descent.Survives 4 x 10 → OddGreedy.Descent.Fork b
+'OddGreedy.Descent.case_3_4_5_6_7_8_9_10_11_12_13_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OddGreedy.Descent.case_3_4_5_6_7_8_9_10_11_12_13_4_3 : ∀ {b x : ℕ},
+  OddGreedy.Descent.Walk b [4, 13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3] 3 x →
+    OddGreedy.Descent.Survives 3 x 9 → OddGreedy.Descent.Fork b
+'OddGreedy.Descent.case_3_4_5_6_7_8_9_10_11_12_13_4_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OddGreedy.Descent.case_3_4_5_6_7_8_9_10_15 : ∀ {b x : ℕ},
+  OddGreedy.Descent.Walk b [10, 9, 8, 7, 6, 5, 4, 3] 15 x →
+    OddGreedy.Descent.Survives 15 x 13 → OddGreedy.Descent.Fork b
+'OddGreedy.Descent.case_3_4_5_6_7_8_9_10_15' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OddGreedy.Descent.case_3_4_5_6_7_8_9_10_15_20 : ∀ {b x : ℕ},
+  OddGreedy.Descent.Walk b [15, 10, 9, 8, 7, 6, 5, 4, 3] 20 x →
+    OddGreedy.Descent.Survives 20 x 12 → OddGreedy.Descent.Fork b
+'OddGreedy.Descent.case_3_4_5_6_7_8_9_10_15_20' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OddGreedy.Descent.case_3_4_5_6_7_8_9_10_15_20_25 : ∀ {b x : ℕ},
+  OddGreedy.Descent.Walk b [20, 15, 10, 9, 8, 7, 6, 5, 4, 3] 25 x →
+    OddGreedy.Descent.Survives 25 x 11 → OddGreedy.Descent.Fork b
+'OddGreedy.Descent.case_3_4_5_6_7_8_9_10_15_20_25' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddGreedy.Descent.check : ℕ → (ℕ → Bool) → List ℕ → ℕ → ℕ → (ℕ → Bool) → List OddGreedy.Descent.Hint → Bool
+'OddGreedy.Descent.check' does not depend on any axioms
+@OddGreedy.Descent.count_box : ∀ {s : OddGreedy.Descent.Box},
+  OddGreedy.Descent.regular s = true → (OddGreedy.Descent.residues s).card = OddGreedy.Descent.volume s
+'OddGreedy.Descent.count_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OddGreedy.Descent.count_complement : ∀ {D E : ℕ → Prop} [inst : DecidablePred D] [inst_1 : DecidablePred E],
+  (∀ {b : ℕ}, E b → D b) →
+    ∀ (n : ℕ),
+      {b ∈ Finset.range n | D b ∧ ¬E b}.card =
+        (Finset.filter D (Finset.range n)).card - (Finset.filter E (Finset.range n)).card
+'OddGreedy.Descent.count_complement' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OddGreedy.Descent.count_mul : ∀ {s : OddGreedy.Descent.Box},
+  OddGreedy.Descent.regular s = true →
+    ∀ (k : ℕ),
+      {b ∈ Finset.range (OddGreedy.Descent.period s * k) | OddGreedy.Descent.Inside b s}.card =
+        OddGreedy.Descent.volume s * k
+'OddGreedy.Descent.count_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OddGreedy.Descent.count_three_boxes : ∀ {s t u : OddGreedy.Descent.Box} {m k₁ k₂ k₃ : ℕ},
+  OddGreedy.Descent.regular s = true ∧
+      OddGreedy.Descent.regular t = true ∧
+        OddGreedy.Descent.regular u = true ∧
+          OddGreedy.Descent.separated s t = true ∧
+            OddGreedy.Descent.separated s u = true ∧
+              OddGreedy.Descent.separated t u = true ∧
+                m = OddGreedy.Descent.period s * k₁ ∧
+                  m = OddGreedy.Descent.period t * k₂ ∧ m = OddGreedy.Descent.period u * k₃ →
+    ∀ (k : ℕ),
+      {b ∈ Finset.range (m * k) |
+            OddGreedy.Descent.Inside b s ∨ OddGreedy.Descent.Inside b t ∨ OddGreedy.Descent.Inside b u}.card =
+        (OddGreedy.Descent.volume s * k₁ + (OddGreedy.Descent.volume t * k₂ + OddGreedy.Descent.volume u * k₃)) * k
+'OddGreedy.Descent.count_three_boxes' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddGreedy.Descent.deep_exceptions : ∀ (H N B : ℕ),
+  0 < H →
+    (∃ b n, B < b ∧ H ∣ b + 1 ∧ OddGreedy.Descent.Exceptional2 b ∧ N < n ∧ OddGreedy.Descent.Exact {i | Odd i} 2 b n) ∧
+      ∃ b n, B < b ∧ H ∣ b + 1 ∧ OddGreedy.Descent.Exceptional3 b ∧ N < n ∧ OddGreedy.Descent.Exact {i | Odd i} 3 b n
+'OddGreedy.Descent.deep_exceptions' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddGreedy.Descent.erdos_282_iff_progression_free : (∀ {x : ℚ},
+    x ∈ Set.Ioo 0 1 → Odd x.den → Erdos282.greedyUnitFractionRem {n | Odd n} x =ᶠ[Filter.atTop] 0) ↔
+  ∀ (a : ℕ → ℕ),
+    OddGreedy.PowerTest.Word a → OddGreedy.Descent.ProgressionFree a → ∀ (t : ℝ), ¬OddGreedy.PowerTest.Hits a t
+'OddGreedy.Descent.erdos_282_iff_progression_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OddGreedy.Descent.escape : ∀ {a b : ℕ → ℕ},
+  OddGreedy.PowerTest.Word a →
+    OddGreedy.PowerTest.Path a b →
+      ∀ {j : ℕ},
+        0 < j →
+          ∃ i ≤ OddGreedy.Descent.potential j (a 0) (b 0) + 1,
+            ¬OddGreedy.Descent.weight j (a i) (b i) ∣ j * j ∨ ∃ d > 1, d ∣ b i ∧ j.Coprime d
+'OddGreedy.Descent.escape' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OddGreedy.Descent.exact_ladder : ∀ {a b p : ℕ},
+  2 ≤ a →
+    a < p →
+      2 * a < b →
+        OddGreedy.Descent.base p * OddGreedy.Descent.base p ∣ b + 1 →
+          p ∣ b → Odd b ∧ a.Coprime b ∧ OddGreedy.Descent.Exact {n | Odd n} a b (p - a)
+'OddGreedy.Descent.exact_ladder' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OddGreedy.Descent.fork_three : ∀ {b : ℕ}, Odd b → OddGreedy.Descent.Survives 3 b 21 → OddGreedy.Descent.Fork b
+'OddGreedy.Descent.fork_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OddGreedy.Descent.fork_two : ∀ {b : ℕ},
+  Odd b → OddGreedy.Descent.Survives 2 b 22 → ∃ y, OddGreedy.Descent.Edge 2 b 3 y ∧ OddGreedy.Descent.Fork y
+'OddGreedy.Descent.fork_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OddGreedy.Descent.hits_progression_free : ∀ {a : ℕ → ℕ} {t : ℝ},
+  OddGreedy.PowerTest.Word a → OddGreedy.PowerTest.Hits a t → OddGreedy.Descent.ProgressionFree a
+'OddGreedy.Descent.hits_progression_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OddGreedy.Descent.inside_congr : ∀ {a b : ℕ} (s : OddGreedy.Descent.Box),
+  a ≡ b [MOD OddGreedy.Descent.period s] → (OddGreedy.Descent.Inside a s ↔ OddGreedy.Descent.Inside b s)
+'OddGreedy.Descent.inside_congr' depends on axioms: [propext]
+OddGreedy.Descent.instExceptional2 : (b : ℕ) → Decidable (OddGreedy.Descent.Exceptional2 b)
+'OddGreedy.Descent.instExceptional2' depends on axioms: [propext, Quot.sound]
+OddGreedy.Descent.instExceptional3 : (b : ℕ) → Decidable (OddGreedy.Descent.Exceptional3 b)
+'OddGreedy.Descent.instExceptional3' depends on axioms: [propext, Quot.sound]
+OddGreedy.Descent.instInside : (b : ℕ) → (s : OddGreedy.Descent.Box) → Decidable (OddGreedy.Descent.Inside b s)
+'OddGreedy.Descent.instInside' depends on axioms: [propext, Quot.sound]
+@OddGreedy.Descent.ladder_progression : ∀ {a p : ℕ},
+  2 ≤ a →
+    Nat.Prime p →
+      a < p →
+        ∃ r,
+          ∀ (k : ℕ),
+            have b := r + p * (OddGreedy.Descent.base p * OddGreedy.Descent.base p) * k;
+            2 * a < b ∧
+              Odd b ∧
+                a.Coprime b ∧
+                  p ∣ b ∧
+                    OddGreedy.Descent.base p * OddGreedy.Descent.base p ∣ b + 1 ∧
+                      OddGreedy.Descent.Exact {n | Odd n} a b (p - a)
+'OddGreedy.Descent.ladder_progression' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OddGreedy.Descent.no_modular_descent : ∀ {α : Type u_1} {Ψ : ℕ → ℕ → α} {ρ : ℕ → α},
+  OddGreedy.Descent.Stable Ψ ρ →
+    ∀ {R : α → α → Prop},
+      WellFounded R →
+        ∀ (A : ℕ),
+          ∃ a ≥ max A 2,
+            ∀ (N B : ℕ),
+              ∃ b n,
+                B < b ∧
+                  2 * a < b ∧
+                    Odd b ∧
+                      a.Coprime b ∧
+                        N < n ∧
+                          OddGreedy.Descent.Exact {i | Odd i} a b n ∧
+                            ∀ t < N,
+                              ∃ y,
+                                Odd y ∧
+                                  (a + t + 1).Coprime y ∧
+                                    Erdos282.greedyUnitFractionRem {i | Odd i} (↑a / ↑b) t = ↑(a + t + 1) / ↑y ∧
+                                      ¬R (Ψ (a + t + 1) y) (Ψ a b)
+'OddGreedy.Descent.no_modular_descent' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddGreedy.Descent.odds_card : ∀ (k : ℕ), (Finset.filter Odd (Finset.range (2 * k))).card = k
+'OddGreedy.Descent.odds_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddGreedy.Descent.old_three : ∀ (b : ℕ),
+  Odd b ∧ ¬OddGreedy.DirectSlices.ThreeDivOddCovered b ↔ OddGreedy.Descent.Inside b OddGreedy.Descent.prior3
+'OddGreedy.Descent.old_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddGreedy.Descent.old_two : ∀ (b : ℕ),
+  Odd b ∧ ¬OddGreedy.DirectSlices.TwoDivOddCovered b ↔ OddGreedy.Descent.Inside b OddGreedy.Descent.prior2
+'OddGreedy.Descent.old_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddGreedy.Descent.origin : List ℕ → ℕ → ℕ
+'OddGreedy.Descent.origin' does not depend on any axioms
+OddGreedy.Descent.period : OddGreedy.Descent.Box → ℕ
+'OddGreedy.Descent.period' does not depend on any axioms
+@OddGreedy.Descent.periodic_reduce : ∀ {P : ℕ → Prop} {m : ℕ}, (∀ (b : ℕ), P (b + m) ↔ P b) → ∀ (b : ℕ), P b ↔ P (b % m)
+'OddGreedy.Descent.periodic_reduce' depends on axioms: [propext]
+OddGreedy.Descent.potential : ℕ → ℕ → ℕ → ℕ
+'OddGreedy.Descent.potential' does not depend on any axioms
+OddGreedy.Descent.prior2 : OddGreedy.Descent.Box
+'OddGreedy.Descent.prior2' does not depend on any axioms
+OddGreedy.Descent.prior3 : OddGreedy.Descent.Box
+'OddGreedy.Descent.prior3' does not depend on any axioms
+@OddGreedy.Descent.progression_free : ∀ {a b : ℕ → ℕ},
+  OddGreedy.PowerTest.Word a → OddGreedy.PowerTest.Path a b → OddGreedy.Descent.ProgressionFree a
+'OddGreedy.Descent.progression_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OddGreedy.Descent.project : ∀ {b : ℕ} {s t : OddGreedy.Descent.Box},
+  OddGreedy.Descent.Inside b s → OddGreedy.Descent.projects s t = true → OddGreedy.Descent.Inside b t
+'OddGreedy.Descent.project' depends on axioms: [propext, Quot.sound]
+OddGreedy.Descent.projects : OddGreedy.Descent.Box → OddGreedy.Descent.Box → Bool
+'OddGreedy.Descent.projects' does not depend on any axioms
+OddGreedy.Descent.pull : ℕ → ℕ → ℕ → (ℕ → Bool) → OddGreedy.Descent.Hint → ℕ → Bool
+'OddGreedy.Descent.pull' does not depend on any axioms
+@OddGreedy.Descent.pull_sound : ∀ {a b c y n : ℕ} {P : ℕ → Bool} {h : OddGreedy.Descent.Hint},
+  OddGreedy.Descent.Edge a b c y → OddGreedy.Descent.pull a c n P h (b % h.1) = true → P (y % n) = true
+'OddGreedy.Descent.pull_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OddGreedy.Descent.refines_three : ∀ {b : ℕ},
+  OddGreedy.Descent.Exceptional3 b → Odd b ∧ ¬OddGreedy.DirectSlices.ThreeDivOddCovered b
+'OddGreedy.Descent.refines_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OddGreedy.Descent.refines_two : ∀ {b : ℕ},
+  OddGreedy.Descent.Exceptional2 b → Odd b ∧ ¬OddGreedy.DirectSlices.TwoDivOddCovered b
+'OddGreedy.Descent.refines_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddGreedy.Descent.regular : OddGreedy.Descent.Box → Bool
+'OddGreedy.Descent.regular' does not depend on any axioms
+@OddGreedy.Descent.regular_pos : ∀ {s : OddGreedy.Descent.Box},
+  OddGreedy.Descent.regular s = true → 0 < OddGreedy.Descent.period s
+'OddGreedy.Descent.regular_pos' depends on axioms: [propext, Quot.sound]
+OddGreedy.Descent.residues : OddGreedy.Descent.Box → Finset ℕ
+'OddGreedy.Descent.residues' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddGreedy.Descent.separated : OddGreedy.Descent.Box → OddGreedy.Descent.Box → Bool
+'OddGreedy.Descent.separated' depends on axioms: [propext]
+@OddGreedy.Descent.sieve2 : ∀ {b : ℕ}, Odd b → OddGreedy.Descent.Survives 2 b 22 → OddGreedy.Descent.Exceptional2 b
+'OddGreedy.Descent.sieve2' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OddGreedy.Descent.sieve3 : ∀ {b : ℕ}, Odd b → OddGreedy.Descent.Survives 3 b 21 → OddGreedy.Descent.Exceptional3 b
+'OddGreedy.Descent.sieve3' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OddGreedy.Descent.strict_descent : ∀ {a b c d j : ℕ},
+  0 < j →
+    0 < b →
+      a * d = b + c →
+        ¬j.Coprime d →
+          OddGreedy.Descent.weight j c (b * d) ∣ j * j →
+            OddGreedy.Descent.potential j c (b * d) < OddGreedy.Descent.potential j a b
+'OddGreedy.Descent.strict_descent' depends on axioms: [propext, Quot.sound]
+OddGreedy.Descent.three_count : ∀ (k : ℕ),
+  (Finset.filter OddGreedy.Descent.Exceptional3 (Finset.range (OddGreedy.Descent.M₃ * k))).card = 80125704960 * k
+'OddGreedy.Descent.three_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddGreedy.Descent.three_covered : ∀ (k : ℕ),
+  {b ∈ Finset.range (OddGreedy.Descent.M₃ * k) | Odd b ∧ ¬OddGreedy.Descent.Exceptional3 b}.card = 293022075561915 * k
+'OddGreedy.Descent.three_covered' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OddGreedy.Descent.three_domain : ∀ {b : ℕ}, OddGreedy.Descent.Exceptional3 b → Odd b ∧ b % 3 ≠ 0
+'OddGreedy.Descent.three_domain' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddGreedy.Descent.three_periodic : ∀ (b : ℕ),
+  OddGreedy.Descent.Exceptional3 (b % OddGreedy.Descent.M₃) ↔ OddGreedy.Descent.Exceptional3 b
+'OddGreedy.Descent.three_periodic' depends on axioms: [propext]
+OddGreedy.Descent.three_reduced_covered : ∀ (k : ℕ),
+  {b ∈ Finset.range (OddGreedy.Descent.M₃ * k) | (Odd b ∧ b % 3 ≠ 0) ∧ ¬OddGreedy.Descent.Exceptional3 b}.card =
+    195321341806290 * k
+'OddGreedy.Descent.three_reduced_covered' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OddGreedy.Descent.three_termination : ∀ {b : ℕ},
+  Odd b →
+    3 < b →
+      ¬OddGreedy.Descent.Exceptional3 b →
+        (∀ t ≥ 20, Erdos282.greedyUnitFractionRem {n | Odd n} (3 / ↑b) t = 0) ∧
+          Erdos282.greedyUnitFractionRem {n | Odd n} (3 / ↑b) =ᶠ[Filter.atTop] 0
+'OddGreedy.Descent.three_termination' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddGreedy.Descent.two_count : ∀ (k : ℕ),
+  (Finset.filter OddGreedy.Descent.Exceptional2 (Finset.range (OddGreedy.Descent.M₂ * k))).card = 154297664000 * k
+'OddGreedy.Descent.two_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddGreedy.Descent.two_covered : ∀ (k : ℕ),
+  {b ∈ Finset.range (OddGreedy.Descent.M₂ * k) | Odd b ∧ ¬OddGreedy.Descent.Exceptional2 b}.card = 586050104869750 * k
+'OddGreedy.Descent.two_covered' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OddGreedy.Descent.two_domain : ∀ {b : ℕ}, OddGreedy.Descent.Exceptional2 b → Odd b
+'OddGreedy.Descent.two_domain' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddGreedy.Descent.two_periodic : ∀ (b : ℕ),
+  OddGreedy.Descent.Exceptional2 (b % OddGreedy.Descent.M₂) ↔ OddGreedy.Descent.Exceptional2 b
+'OddGreedy.Descent.two_periodic' depends on axioms: [propext]
+@OddGreedy.Descent.two_termination : ∀ {b : ℕ},
+  Odd b →
+    2 < b →
+      ¬OddGreedy.Descent.Exceptional2 b →
+        (∀ t ≥ 21, Erdos282.greedyUnitFractionRem {n | Odd n} (2 / ↑b) t = 0) ∧
+          Erdos282.greedyUnitFractionRem {n | Odd n} (2 / ↑b) =ᶠ[Filter.atTop] 0
+'OddGreedy.Descent.two_termination' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OddGreedy.Descent.unbounded_exact : ∀ {a : ℕ},
+  2 ≤ a →
+    ∀ (H N B : ℕ),
+      0 < H →
+        ∃ b n, B < b ∧ 2 * a < b ∧ Odd b ∧ a.Coprime b ∧ H ∣ b + 1 ∧ N < n ∧ OddGreedy.Descent.Exact {m | Odd m} a b n
+'OddGreedy.Descent.unbounded_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddGreedy.Descent.volume : OddGreedy.Descent.Box → ℕ
+'OddGreedy.Descent.volume' does not depend on any axioms
+OddGreedy.Descent.weight : ℕ → ℕ → ℕ → ℕ
+'OddGreedy.Descent.weight' does not depend on any axioms
+@OddGreedy.Descent.weight_gain : ∀ {a b c d j : ℕ},
+  a * d = b + c → OddGreedy.Descent.weight j a b * j.gcd d ∣ OddGreedy.Descent.weight j c (b * d)
+'OddGreedy.Descent.weight_gain' depends on axioms: [propext, Quot.sound]
+@OddGreedy.Descent.weight_persists : ∀ {a b : ℕ → ℕ},
+  OddGreedy.PowerTest.Word a →
+    OddGreedy.PowerTest.Path a b →
+      ∀ (j : ℕ) {i k : ℕ}, i ≤ k → OddGreedy.Descent.weight j (a i) (b i) ∣ OddGreedy.Descent.weight j (a k) (b k)
+'OddGreedy.Descent.weight_persists' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked 164 named declarations including 125 theorems and lemmas
+Axiom union ['Classical.choice', 'Quot.sound', 'propext']
+PASS clean Lean build with warnings as errors

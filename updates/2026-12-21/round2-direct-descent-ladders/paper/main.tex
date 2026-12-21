@@ -1,0 +1,347 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=26mm,top=24mm,bottom=25mm,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype,xcolor,fancyhdr}
+\usepackage[pdfencoding=auto,hidelinks]{hyperref}
+\definecolor{ink}{RGB}{20,62,78}
+\definecolor{accent}{RGB}{14,99,99}
+\hypersetup{pdftitle={Long prefixes in the odd greedy algorithm},pdfauthor={Erdos 282 research notes}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Odd greedy Egyptian fractions}}
+\fancyhead[R]{\small\color{ink}Erd\H os 282}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\setlength{\emergencystretch}{1em}
+\newcommand{\head}[1]{\par\vspace{5pt}{\large\bfseries\color{ink}#1}\par\smallskip}
+\newcommand{\lean}[1]{\texttt{\small\detokenize{#1}}}
+\newcommand{\N}{\mathbb N}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\rem}{\operatorname{rem}}
+\newtheoremstyle{local}{4pt}{4pt}{\normalfont}{}{\bfseries\color{accent}}{.}{.5em}{}
+\theoremstyle{local}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\raggedbottom
+\begin{document}
+\thispagestyle{empty}
+{\color{accent}\small\textsc{Erd\H os problem 282 \quad / \quad Lean 4 research note}}\par
+\vspace{4pt}
+{\LARGE\bfseries\color{ink}Long prefixes in the odd greedy algorithm\par}
+\vspace{4pt}
+{\large Termination densities, exact lengths and a limit on modular descent\par}
+\vspace{3pt}
+\hrule
+\vspace{6pt}
+
+Given $0<x<1$ rational, take the least unused odd integer $d\ge 1/x$,
+replace $x$ by $x-1/d$, and stop at zero. Write $\rem_t(x)$ for the
+remainder after $t+1$ choices, with zero absorbing. This is
+\lean{Erdos282.greedyUnitFractionRem} on the set of odd naturals.
+The question is whether every rational with odd reduced denominator stops.
+
+\begin{thm}[Certified progressions]\label{t:main}
+For $a=2,3$ there is an explicit periodic exceptional set $E_a$ such
+that for every odd $b>a$ outside $E_a$, all remainders from choice
+$24-a$ onwards vanish. The exact relative densities of the covered
+congruence classes are as follows.
+\end{thm}
+\begin{center}
+\small
+\begin{tabular}{@{}llrr@{}}
+\toprule
+Input & Population & Covered fraction & Percentage \\
+\midrule
+$2/b$ & odd $b>2$ & $586050104869750/586204402533750$ & $99.9736785\%$ \\
+$3/b$ & odd $b>3$ & $293022075561915/293102201266875$ & $99.9726629\%$ \\
+$3/b$ & also $3\nmid b$ & $195321341806290/195401467511250$ & $99.9589943\%$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+These fractions are lower bounds on termination. Some inputs in $E_a$
+also terminate. In fact each $E_a$ contains terminating examples of
+arbitrarily large exact length in the class $-1$ modulo any prescribed
+positive integer. The full conjecture and complete termination on both
+slices remain unresolved.
+
+\head{1. A recurrence that respects deletion}
+Keep the positive state $(a,b)$ unreduced. Suppose $2a<b$ and the
+available set consists only of odds and contains all odds above $L$,
+where $aL<b$. The first choice is the unique odd $d$ satisfying
+\[
+ b\le ad<b+2a,\qquad c=ad-b,\qquad y=bd.
+\]
+Indeed $d>L$ and every smaller odd is too small. When $c>0$ the next
+state is $(c,y)$, with $cd<y$ and $2c<y$ since $c<2a<b$ and $d\ge3$.
+Thus erasing $d$ preserves the invariant with threshold $d$.
+If $c=0$ the fraction is a unit and the remainder stays zero.
+
+The positive steps therefore satisfy
+\begin{equation}\label{e:law}
+ 0<c<2a,\qquad b+c\equiv a\pmod{2a},\qquad ay=b(b+c).
+\end{equation}
+The proof in \lean{Orbit.lean} uses the deletion lemmas in
+\lean{UpstreamDirectSlices.lean}. It extracts $n$ positive steps whenever
+$\rem_t\ne0$ and $n\le t+1$. The only inputs in Theorem~\ref{t:main}
+outside $2a<b$ are $2/3$ and $3/5$. The same reference covers these
+by the choices $(3,5,9,45)$ and $(3,5,15)$ respectively.
+
+\newpage
+\head{2. What remains after the previous sieve}
+
+The given direct-slice predicates left the following products of
+residue sets. The entries refer to the \emph{initial} denominator $b$.
+The equivalences with the old predicates and the inclusion of $E_a$
+in these products are checked in \lean{Refinement.lean}.
+\begin{center}
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+$a$ & Dyadic condition & $b\bmod9$ & $b\bmod5$ & $b\bmod7$ \\
+\midrule
+2 & $3\pmod4$ & $7,8$ & $1,3,4$ & $1,2,3,5,6$ \\
+3 & $1\pmod2$ & $8$ & $2,4$ & $1,2,4,5,6$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+These products have relative sizes $1/21$ and $2/63$ among the odds.
+They describe a common initial path. Write $B_k$ for the denominator
+upon reaching $k$ by successive increases by one. A further such increase
+requires $2k\mid B_k+1$, and
+\begin{equation}\label{e:rise}
+ B_{k+1}=B_k\left(1+\frac{B_k+1}{k}\right).
+\end{equation}
+The old remainders reach 7 this way, with $7\nmid B_7$. Among these inputs for $2/b$ the
+class $b\equiv 2\pmod 7$ then takes the route $7,2,1,0$.
+For $3/b$ the same route occurs at $b\equiv5\pmod7$.
+All other entries in the last column continue to 8.
+These assertions can be checked by the preimage rule on page 3, ending at
+7 with the allowed nonzero residues, then testing each even output below
+14. The check is recorded in \lean{verification/independent.log}.
+
+\begin{lem}[Three necessary prefixes]\label{l:fork}
+For $a\in\{2,3\}$ and odd $b$, if the remainder after $24-a$ choices is nonzero and $2a<b$, one
+of the following lists begins the sequence of unreduced numerators.
+The initial $a$ is included. Dots indicate increments of one.
+\[
+\begin{array}{cll}
+ 0 & a,a+1,\ldots,23,24 & \\
+ 1 & a,a+1,\ldots,20,21,28 & \\
+ 2 & a,a+1,\ldots,16,17,26,51.&
+\end{array}
+\]
+\end{lem}
+
+\textit{Verification.}
+For a positive continuation enumerate $1\le c<2k$ by
+\eqref{e:law} at numerator $k$. Restrict the current denominator modulo
+each prime power in $2k$ using the previous steps. For example,
+the suffix $5,6,7,8$ forces $B_8\equiv15\pmod{16}$, hence $8\to9$.
+The suffix $9,10,\ldots,16$ forces $B_{16}\equiv31\pmod{32}$,
+hence $16\to17$. At 17, the possible residues modulo 17 are
+$0,8,16$, allowing only $18,26$ as positive even outputs.
+After $17,26$ the possibilities are $3,35,39,51$.
+The first three all terminate within the remaining budget.
+For instance the branch through 39 has $39,52,65,0$.
+The complete check comprises 58 implications in \lean{Branches.lean}.
+Each rule uses the positive output bounds and a certified modular
+implication for each selected suffix. The root result is
+\lean{fork_three}. For $2/b$ a first positive output of 1 forces immediate
+termination at the next choice, so \lean{fork_two} prepends 2 to the
+same tree. \hfill$\square$
+
+\newpage
+\head{3. Local arithmetic and exact counting}
+
+Here are two ways to reproduce the calculation. The Lean proof uses
+the first. The second independently recovers all six input products.
+
+\textbf{Pulling back an implication.}
+To test a condition on $y\bmod N$ in \eqref{e:law}, suppose
+$b\equiv x\pmod m$. Reject the class if
+$x+c\not\equiv a\pmod{\gcd(m,2a)}$. Otherwise choose integers $g>0,u\ge0$
+and check
+\[
+ ua\equiv g\pmod{gN},\qquad
+ gN\mid um^2,\qquad gN\mid um(2x+c),\qquad g\mid ux(x+c).
+\]
+Expanding at $b=x+mq$ gives $gy\equiv ux(x+c)\pmod{gN}$,
+so it suffices to test $ux(x+c)/g\bmod N$.
+The linear coefficient retains dyadic precision that would be lost
+by repeatedly dividing the modulus by the even part of $a$.
+The verifier \lean{pull_sound} checks this implication.
+\lean{Walk.check_sound} composes it and permits a condition on the
+original residue only when the check reaches the original input.
+
+\textbf{Exact preimages defining $E_a$.}
+For each row of Lemma~\ref{l:fork} and each prime $p\le 23$ start
+at the final numerator with $(N,R)=(1,\{0\})$, or $(2,\{1\})$ at 2.
+For every consecutive pair $(k,c)$ in reverse order put
+$g=p^{v_p(k)}$, $M=gN$, $e=2$ at 2 and $e=1$ elsewhere. Take
+\[
+ S=\left\{0\le x<M\ \middle|   x+c\equiv k\pmod{eg},\quad
+   x\frac{x+c}{g}(k/g)^{-1}\bmod N\in R\right\}.
+\]
+This follows by cancelling $g$ in $ky\equiv x(x+c)\pmod{gN}$
+on the indicated residue class. For $N=1$ the second condition is
+automatic when $R=\{0\}$.
+Replace $(N,R)$ by $(M,S)$ and divide the modulus by $p$ whenever
+$S$ is a union of whole fibers under that projection, projecting $S$ too.
+Every division here accounts for its full local precision loss.
+The product of the resulting local conditions defines a row. Take
+the union of the three rows for $E_a$. The explicit lists used in Lean
+are \lean{box2_0} through \lean{box3_2} in \lean{Masks.lean}.
+
+\begin{center}
+\small
+\begin{tabular}{@{}ccrrr@{}}
+\toprule
+$a$ & Row & Row period & Classes per period & Classes per common period \\
+\midrule
+2 & 0 & 90185292697500 & 839808000 & 10917504000 \\
+  & 1 & 356463607500 & 9676800 & 31826995200 \\
+  & 2 & 6968461500 & 663040 & 111553164800 \\
+\midrule
+3 & 0 & 45092646348750 & 511660800 & 6651590400 \\
+  & 1 & 178231803750 & 5053440 & 16620764160 \\
+  & 2 & 3484230750 & 337920 & 56853350400 \\
+\bottomrule
+\end{tabular}
+\end{center}
+Within each row the moduli are pairwise coprime. Rows 0 and 1
+are disjoint modulo 343, and row 2 is separated from both modulo 17.
+The common periods are $1172408805067500$ and $586204402533750$.
+CRT gives the indicated products of list sizes. Subtracting their
+sum from half the common period gives Theorem~\ref{t:main}. For the
+reduced population subtract from a third, since $E_3$ forces $b\equiv8$
+modulo 9. The counts hold over every whole number of periods by
+\lean{Counting.lean} and \lean{Density.lean}.
+
+\newpage
+\head{4. Why every fixed depth leaves genuine inputs}
+
+In \eqref{e:rise}, the formal value $B_k=-1$ maps to itself.
+The positive-integer approximation to this identity gives an exact
+length theorem for every starting numerator.
+
+\begin{thm}[Prescribed terminal prime]\label{t:length}
+Let $a\ge2$, let $p>a$ be prime and put
+$M=2\lcm(1,2,\ldots,p-1)$. Every $b>2a$ with
+\[
+ b\equiv-1\pmod{M^2},\qquad b\equiv0\pmod p
+\]
+is odd, coprime to $a$, and terminates in exactly $p-a+1$ choices.
+Such $b$ form an infinite progression after deleting an initial segment.
+\end{thm}
+
+\begin{proof}
+The congruences are compatible since $p\nmid M$.
+More generally, for a fixed positive jump $j<k$ let $B$ be the
+current denominator, $T=B+j$ and $Z=(k-j)T$.
+Suppose $M^2\mid Z$ and $k<p$. Since $k-j\mid M$, we have
+$M\mid T$, hence $2k\mid T$. The choice $d=1+T/k$ is odd and
+$kd-B=k+j<2k$. The next numerator is $k+j$ and the exact identity
+\[
+ k(Bd+j)=(k-j)(B+j)+(B+j)^2=Z+T^2
+\]
+preserves divisibility by $M^2$. Every denominator still contains
+the initial divisor $p$. Starting with $j=1$ proves all the positive
+steps up to $p$, where the remaining fraction is an odd unit
+fraction. Freshness follows from Section 1. The initial congruence
+modulo $2a$ gives oddness and coprimality.
+\end{proof}
+
+For every $H>0$ take $p>H$ as large as desired. The construction
+forces $H\mid b+1$ and gives arbitrarily long exact lengths there.
+For $a=2,3$ lengths exceeding the bounds in Theorem~\ref{t:main}
+must lie inside $E_a$. This is \lean{deep_exceptions}.
+The starting integer varies with the prescribed length. In particular
+every prime $p>23$ gives a whole progression of terminating inputs
+inside each $E_a$. Different primes give disjoint progressions for
+fixed $a$, since the lengths differ.
+
+\begin{thm}[An obstruction to modular descent]\label{t:rank}
+Let $R$ be any well-founded relation on potential values.
+Suppose for each $k\ge2$ there are $m_k>0$, $C_k$ and $\rho_k$
+such that $\Psi(k,B)=\rho_k$ whenever $B>C_k$ and $m_k\mid B+1$.
+For arbitrarily large fixed $a$, every finite horizon $N$ admits
+arbitrarily large coprime odd-denominator inputs $a/b$ that terminate
+later and for which none of the next $N$ reduced states has value
+$R$-below $\Psi(a,b)$.
+\end{thm}
+
+\begin{proof}
+Choose $a$ with $\rho_a$ minimal among all $\rho_k$ beyond the requested
+threshold. Realize the states $a,\ldots,a+N$ with their prescribed
+residues. Indeed, to require $r\mid B'+1$ at the next state, it suffices
+to impose $2kr\mid B+1$ at $k$ by \eqref{e:rise}. Working backwards,
+also impose $k\mid B+1$ and $m_k\mid B+1$ at each step. This gives one
+finite initial modulus $H$. Use Theorem~\ref{t:length} with $p>\max(H,a+N)$
+and $b$ beyond all cutoffs. Each state is reduced since $k\mid B+1$.
+Minimality now applies at every step. The formal statements are
+\lean{Stable.shadow} and \lean{no_modular_descent}.
+\end{proof}
+
+\newpage
+\head{5. A global restriction on infinite paths}
+
+The obstruction of Theorem~\ref{t:rank} allows potentials using
+unbounded information about the denominator. Here is a partial
+descent that uses a different modulus for each progression to be excluded.
+
+\begin{thm}[No infinite arithmetic progression in the range]\label{t:ap}
+On an infinite proper odd greedy path write $(a_i,b_i)$ for the
+unreduced states, with $b_{i+1}=b_i d_i$ and
+$a_i d_i=b_i+a_{i+1}$, $d_i>1$. For every $u\ge0$ and $j>0$
+there is an $n\ge0$ for which $u+nj$ never occurs among the $a_i$.
+No ordering of the proposed occurrences is assumed.
+\end{thm}
+
+\begin{proof}
+Fix $j$ and put $W_i=\gcd(b_i,ja_i)$. We have
+\begin{equation}\label{e:gain}
+ W_i\gcd(j,d_i)\mid W_{i+1}.
+\end{equation}
+Indeed the left side divides $b_i d_i$, $jb_i$, and $ja_i d_i$,
+hence also $ja_{i+1}$. In particular $W_i$ divides every later weight.
+
+Suppose the range contains the whole progression. Beyond any fixed
+index it still contains every sufficiently large term since a finite
+prefix has a maximum. Then $W_i$ divides $j$ times each of two
+consecutive such terms. Subtraction gives $W_i\mid j^2$ for all $i$.
+
+As long as $d_i$ shares a factor with $j$, \eqref{e:gain} strictly
+decreases $\Psi_j(a_i,b_i)=j^2-W_i$. A choice $d>1$ coprime to $j$
+must therefore occur, and it divides every denominator thereafter.
+By CRT there is an arbitrarily large term $u+nj$ divisible by $d$.
+At an occurrence $k$ after the choice, $d\mid W_k\mid j^2$, a
+contradiction.
+\end{proof}
+
+The Lean theorem \lean{escape} gives a bound of
+$1+\max(0,j^2-W_0)$ on reaching either a weight not dividing $j^2$
+or a denominator with a divisor $d>1$ coprime to $j$.
+The supplied \lean{OddGreedy.PowerTest.unrestricted} reduction
+represents failure of the upstream statement by a positive word and
+a passing real parameter. Its \lean{Hits.chain} supplies the exact path.
+Thus \lean{erdos_282_iff_progression_free} restricts the full search
+to words satisfying Theorem~\ref{t:ap}. Only the \emph{type} of the
+upstream open theorem enters the proof.
+
+\head{Scope and verification}
+A fixed endless climb by one is now impossible. The argument allows
+bounded words and unbounded words omitting terms of every progression.
+The weight can stop growing when choices are coprime to $j$.
+Beyond the three necessary prefixes no proof rules out every
+continuation from a positive integer. No counterexample is obtained.
+
+The Lean sources use namespace \lean{OddGreedy.Descent}.
+\lean{verification/verify.sh} rebuilds the proofs against Lean 4.33.1,
+checks the generated certificates and audits the axiom dependencies.
+The pinned target is \lean{FormalConjectures/ErdosProblems/282.lean}
+at revision \lean{9097e2f90e66d2f6244209cb1c07f7120d17ec53}.
+The local report identifies the read-only reference modules.
+\end{document}

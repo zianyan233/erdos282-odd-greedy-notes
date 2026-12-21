@@ -1,0 +1,232 @@
+Pinned upstream 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+4533688d6305f09fc60e33202f610d5ccc38b1cfcab7e52619b4f3bd43cae18a  $FORMAL_CONJECTURES_DIR/FormalConjectures/ErdosProblems/282.lean
+3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71  $FORMAL_CONJECTURES_DIR/lean-toolchain
+94e8e9396fb97f4caddf22b62229cb1be95662aa5afec1345bd56694299e1a2c  $FORMAL_CONJECTURES_DIR/lakefile.toml
+Lean is serialized with flock /tmp/math-sprint-lean-build.lock
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Direct dependency objects
+8382f5fd9f77b44b444363e97e1d68ab0a939a17f33240da27eaebdee30fd108  <PRIOR_WORK_ROOT>/wsl-codex-atg-20261221-odd-witt-carries/.build/Local.olean
+519fce0a93d14963d53aad074b4aaffbe696b51333157d0b682b2a38e0c16cc0  <PRIOR_WORK_ROOT>/wsl-codex-atg-20261221-odd-witt-carries/.build/Metric.olean
+5373392362b2a8ab38e59879c708554ee1de7cb16402f5add303dac867aba253  <PRIOR_WORK_ROOT>/wsl-codex-atg-20261221-odd-witt-carries/ref-synthesis-odd/.lean/BurnJoint.olean
+773ac67bc848e16fbe5445df63273332e9b734023e98dd5ce404efd973ba1b5e  <PRIOR_WORK_ROOT>/wsl-codex-atg-20261221-odd-witt-carries/ref-lane2-ceiling42/.lean/Classification.olean
+Local sources
+06765e3caa07591cea49b9cd6b9e54e2b8b2209a11c725838668f4965f0dd16f  lean/Alternative.lean
+ab784fcecfb5632ad80ccfa5aec5c1f66d05771f52d041f7c1f550fbd8809a6a  lean/Audit.lean
+21086efc579556dffdcdb569f1b406bf26e3b73b769e94e20551a8809b789a5a  lean/Branch.lean
+cda2f87f0749f8eaa7d47e7874333fb60f08b7386d0e28614077eecdce35ed95  lean/Characters.lean
+f4761fd9d3e24727e5cef227e2ad4e60ccf518939795d196ee5bd56791a61346  lean/Climb.lean
+2068e4d763077250abf5072efc5718b04ab1081caa44dae4d299c638e9384bf7  lean/Count.lean
+fedb78ba952bd94afa462e7f3d79d72a419d0ede4dcc5c9c84ca9b2770a154dc  lean/Observe.lean
+daabf23a2cec08a5de9debfd83bbc163e2f0cefdde720f6fcc7acca0a623b8f0  lean/Pairs.lean
+1fe688ff89f21c24f6429d66ae8894d1b7c77628a1cd5846a2a4b356d3d37aa4  lean/Precision.lean
+281c2c1a99cc0208314f5143adea44509996a3b4de6ee1c71e50e15578e52caf  lean/PrimeBands.lean
+76c95296cd63fba637ec2de98e91eb02bcfb4086d1d04ab6c7821816e1b06801  lean/Spacing.lean
+7125b91b0daf4d5e6e9d10379d1991a07ec257ecc8dd30e2819db241ad0bd125  lean/Stock.lean
+47bb97268e100f8ea02b8304369d12d6a335eb5ddf2c575ac8e43f6ebd9730f0  lean/Valleys.lean
+PASS. 12 modules, 97 named declarations including 68 lemmas/theorems. Source scan clean.
+Compiling Branch.lean with -DwarningAsError=true
+Compiling Precision.lean with -DwarningAsError=true
+Compiling Characters.lean with -DwarningAsError=true
+Compiling Climb.lean with -DwarningAsError=true
+Compiling Spacing.lean with -DwarningAsError=true
+Compiling Alternative.lean with -DwarningAsError=true
+Compiling Stock.lean with -DwarningAsError=true
+Compiling Count.lean with -DwarningAsError=true
+Compiling Pairs.lean with -DwarningAsError=true
+Compiling Valleys.lean with -DwarningAsError=true
+Compiling PrimeBands.lean with -DwarningAsError=true
+Compiling Observe.lean with -DwarningAsError=true
+Checking Audit.lean
+OddGreedy.PowerTest.Signal.read_iff_at {r n : ℕ} {b c : ℕ → ℕ} (hr : r < 5)
+  (hb : OddGreedy.PowerTest.Path (OddGreedy.Box42.cycle r) b)
+  (hc : OddGreedy.PowerTest.Path (OddGreedy.Box42.cycle r) c) (sel : OddGreedy.PowerTest.Signal.pick r n) (l : ℕ) :
+  b n ≡ c n [MOD OddGreedy.PowerTest.Signal.primeAt r ^ (OddGreedy.PowerTest.Signal.count r n l + 1)] ↔
+    ∀ (i : ℕ),
+      n ≤ i →
+        i < n + l →
+          OddGreedy.PowerTest.Signal.readout r b i ≡ OddGreedy.PowerTest.Signal.readout r c i [MOD
+            OddGreedy.PowerTest.Signal.primeAt r]
+OddGreedy.PowerTest.Signal.mismatch {r : ℕ} {b : ℕ → ℕ} (hr : r < 5)
+  (hb : OddGreedy.PowerTest.Path (OddGreedy.Box42.cycle r) b) (N u : ℕ) (hu : 0 < u) :
+  ∃ i ≥ N,
+    OddGreedy.PowerTest.Signal.pick r i ∧
+      ¬OddGreedy.PowerTest.Signal.choice r b i ^ OddGreedy.PowerTest.Signal.exponent r ≡
+          OddGreedy.PowerTest.Signal.choice r b (8 * u + i) ^ OddGreedy.PowerTest.Signal.exponent r [MOD
+          OddGreedy.PowerTest.Signal.primeAt r]
+OddGreedy.PowerTest.Signal.lag_prime {r : ℕ} {b : ℕ → ℕ} (hr : r < 5)
+  (hb : OddGreedy.PowerTest.Path (OddGreedy.Box42.cycle r) b) (N u : ℕ) (hu : 0 < u) :
+  ∃ i ≥ N,
+    OddGreedy.PowerTest.Signal.pick r i ∧
+      ¬OddGreedy.PowerTest.Signal.choice r b i ^ OddGreedy.PowerTest.Signal.exponent r ≡
+            OddGreedy.PowerTest.Signal.choice r b (8 * u + i) ^ OddGreedy.PowerTest.Signal.exponent r [MOD
+            OddGreedy.PowerTest.Signal.primeAt r] ∧
+        ∃ j q,
+          (j = i ∨ j = 8 * u + i) ∧
+            OddGreedy.PowerTest.Signal.Mark r (OddGreedy.PowerTest.Signal.choice r b j) q ∧
+              (∀ t ≤ j, ¬q ∣ b t) ∧ ∀ (t : ℕ), j < t → q ∣ b t
+OddGreedy.PowerTest.Signal.observe_42 {x : ℚ} (hx : x ∈ Set.Ioo 0 1) (ho : Odd x.den)
+  (hf : ¬Erdos282.greedyUnitFractionRem {n | Odd n} x =ᶠ[Filter.atTop] 0) {T : ℕ}
+  (ht : ∀ i ≥ T, OddGreedy.Forced.U x i ≤ 42) :
+  ∃ s ≥ T,
+    ∃ r < 5,
+      (∀ (i : ℕ), OddGreedy.Forced.U x (s + i) = OddGreedy.Box42.cycle r i) ∧
+        ∀ (S : Finset ℕ),
+          S.Nonempty →
+            ∀ (N t : ℕ),
+              0 < t →
+                ∃ i ≥ N,
+                  ¬OddGreedy.PowerTest.Signal.windowProd (OddProjective.label x s) S (i + t) ^
+                        OddGreedy.PowerTest.Signal.exponent r ≡
+                      OddGreedy.PowerTest.Signal.windowProd (OddProjective.label x s) S i ^
+                        OddGreedy.PowerTest.Signal.exponent r [MOD
+                      OddGreedy.PowerTest.Signal.primeAt r]
+OddGreedy.PowerTest.Signal.climb_prime {x : ℚ} {s : ℕ} (hx : x ∈ Set.Ioo 0 1) (ho : Odd x.den) (hs : 6 ≤ s)
+  (rise : ∀ (i : ℕ), OddAudit.A x s (i + 1) ≤ OddAudit.A x s i + 3) (hu : ¬∃ M, ∀ (i : ℕ), OddAudit.A x s i ≤ M)
+  (N L : ℕ) :
+  have D := OddProjective.label x s;
+  ∃ j q,
+    N + L ≤ j ∧
+      N ≤ OddAudit.A x s j ∧
+        (∀ (i : ℕ), j - L ≤ i → i < j → D i % 3 = 1) ∧
+          D j % 3 = 2 ∧
+            Nat.Prime q ∧ q ∣ D j ∧ q % 3 = 2 ∧ Odd ((D j).factorization q) ∧ N < q ∧ OddAudit.A x s j < 400 * q ^ 2
+OddGreedy.PowerTest.Signal.high_products {x : ℚ} {s : ℕ} (hx : x ∈ Set.Ioo 0 1) (ho : Odd x.den) (hs : 6 ≤ s)
+  (rise : ∀ (i : ℕ), OddAudit.A x s (i + 1) ≤ OddAudit.A x s i + 3) (hu : ¬∃ M, ∀ (i : ℕ), OddAudit.A x s i ≤ M)
+  (S : Finset ℕ) (ne : S.Nonempty) (N t : ℕ) (ht : 0 < t) :
+  have D := OddProjective.label x s;
+  ∃ n ≥ N,
+    (∀ (i : ℕ), n ≤ i → i ≤ n + t + S.max' ne → N ≤ OddAudit.A x s i) ∧
+      OddGreedy.PowerTest.Signal.windowProd D S n % 3 = 1 ∧ OddGreedy.PowerTest.Signal.windowProd D S (n + t) % 3 = 2
+OddGreedy.PowerTest.Signal.square_gap {a b d g : ℕ → ℕ} {p q n N C : ℕ} (h : OddAudit.Trace a b d g)
+  (rise : ∀ (j : ℕ), a (j + 1) ≤ a j + 3) (hu : ¬∃ M, ∀ (j : ℕ), a j ≤ M)
+  (hf : OddGreedy.PowerTest.Signal.FloorAt a b N C) (hn : N ≤ n) (hp : Nat.Prime p) (hq : Nat.Prime q) (lt : p < q)
+  (big : N + 5 ≤ p) (dp : p ∣ b n) (dq : q ∣ b n) (cut : a n ≤ 400 * p ^ 2) :
+  p ^ 2 < OddGreedy.PowerTest.Signal.gapK C * q
+OddGreedy.PowerTest.Signal.stock_lower {a b d g : ℕ → ℕ} {p n t : ℕ} (h : OddAudit.Trace a b d g) (hd : 5 ≤ d 0)
+  (pos : 0 < p) (pp : p ≤ 2 ^ t) (cap : ∀ i < n, a i ≤ p ^ 2) : n ≤ (b n).primeFactors.card + (4 * t + 1)
+OddGreedy.PowerTest.Signal.composite_bound {a b d g : ℕ → ℕ} {p l m N K : ℕ} (h : OddAudit.Trace a b d g)
+  (rise : ∀ (j : ℕ), a (j + 1) ≤ a j + 3) (hu : ¬∃ M, ∀ (j : ℕ), a j ≤ M)
+  (safe : OddGreedy.PowerTest.Signal.NoLow a b N) (blk : OddGreedy.Burn.Band a b d g p l m)
+  (sp : OddGreedy.PowerTest.Signal.Spaced a d p l m K) (lp : N + 300 ≤ p) (late : N ≤ l) {t : ℕ}
+  (sz : (OddGreedy.PowerTest.Signal.splitsOn d l m).card ≤ 4 * t + 2) :
+  (OddGreedy.PowerTest.Signal.composites d l m).card ≤ 8 * t + 5
+OddGreedy.PowerTest.Signal.prime_alternative {x : ℚ} (hx : x ∈ Set.Ioo 0 1) (ho : Odd x.den)
+  (rise : ∀ (j : ℕ), OddAudit.A x 8 (j + 1) ≤ OddAudit.A x 8 j + 3) (hu : ¬∃ M, ∀ (j : ℕ), OddAudit.A x 8 j ≤ M) :
+  OddGreedy.PowerTest.Signal.CubicLoss (OddAudit.A x 8) (OddAudit.B x 8) ∨
+    OddGreedy.PowerTest.Signal.LowLoss (OddAudit.A x 8) (OddAudit.B x 8) ∨
+      OddGreedy.PowerTest.Signal.PrimeBands (OddAudit.A x 8) (OddAudit.B x 8) (OddProjective.label x 8)
+OddGreedy.PowerTest.Signal.cubic_or_prime {x : ℚ} (hx : x ∈ Set.Ioo 0 1) (ho : Odd x.den)
+  (rise : ∀ (j : ℕ), OddAudit.A x 8 (j + 1) ≤ OddAudit.A x 8 j + 3) (hu : ¬∃ M, ∀ (j : ℕ), OddAudit.A x 8 j ≤ M) :
+  OddGreedy.PowerTest.Signal.DeepDrop (OddAudit.A x 8) ∨
+    OddGreedy.PowerTest.Signal.PrimeBands (OddAudit.A x 8) (OddAudit.B x 8) (OddProjective.label x 8)
+OddGreedy.PowerTest.Signal.bounded_of_no_prime_rise {x : ℚ} (hx : x ∈ Set.Ioo 0 1) (ho : Odd x.den)
+  (rise : ∀ (j : ℕ), OddAudit.A x 8 (j + 1) ≤ OddAudit.A x 8 j + 3) {N C L Y k c : ℕ}
+  (floor' : ∀ i ≥ N, OddAudit.A x 8 i ≤ C * OddAudit.A x 8 (i + 1) ^ 3) (cls : c = 1 ∨ c = 2)
+  (stop :
+    ∀ u ≥ N,
+      N ≤ OddAudit.A x 8 u →
+        OddAudit.A x 8 u % 3 = c →
+          (∀ (i : ℕ), u ≤ i → i ≤ u + L → OddGreedy.Burn.Rich (OddAudit.A x 8 i) Y k) →
+            (∀ (i : ℕ), u ≤ i → i < u + L → OddAudit.A x 8 (i + 1) = OddAudit.A x 8 i + 3) →
+              ∃ i, u ≤ i ∧ i < u + L ∧ ¬Nat.Prime (OddProjective.label x 8 i)) :
+  ∃ M, ∀ (j : ℕ), OddAudit.A x 8 j ≤ M
+'OddGreedy.PowerTest.Signal.primeAt' does not depend on any axioms
+'OddGreedy.PowerTest.Signal.exponent' does not depend on any axioms
+'OddGreedy.PowerTest.Signal.offset' does not depend on any axioms
+'OddGreedy.PowerTest.Signal.stride' does not depend on any axioms
+'OddGreedy.PowerTest.Signal.pick' depends on axioms: [propext]
+'OddGreedy.PowerTest.Signal.pickDecidable' depends on axioms: [propext]
+'OddGreedy.PowerTest.Signal.coeff' depends on axioms: [propext]
+'OddGreedy.PowerTest.Signal.mult' depends on axioms: [propext]
+'OddGreedy.PowerTest.Signal.choice' depends on axioms: [propext]
+'OddGreedy.PowerTest.Signal.readout' depends on axioms: [propext]
+'OddGreedy.PowerTest.Signal.count' depends on axioms: [propext]
+'OddGreedy.PowerTest.Signal.info' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.PowerTest.Signal.letter' depends on axioms: [propext, Quot.sound]
+'OddGreedy.PowerTest.Signal.selected' depends on axioms: [propext, Quot.sound]
+'OddGreedy.PowerTest.Signal.label' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.PowerTest.Signal.bpos' depends on axioms: [propext, Quot.sound]
+'OddGreedy.PowerTest.Signal.grows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.PowerTest.Signal.unitB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.PowerTest.Signal.unitD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.PowerTest.Signal.digits' does not depend on any axioms
+'OddGreedy.PowerTest.Signal.checkDigits' depends on axioms: [propext]
+'OddGreedy.PowerTest.Signal.checkedDigits' depends on axioms: [propext]
+'OddGreedy.PowerTest.Signal.member' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.PowerTest.Signal.sameBefore' depends on axioms: [propext]
+'OddGreedy.PowerTest.Signal.decode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.PowerTest.Signal.unitSlope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.PowerTest.Signal.scale_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.PowerTest.Signal.step_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.PowerTest.Signal.symbol_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.PowerTest.Signal.read_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.PowerTest.Signal.read_iff_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.PowerTest.Signal.many' depends on axioms: [propext, Quot.sound]
+'OddGreedy.PowerTest.Signal.separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.PowerTest.Signal.translate' depends on axioms: [propext, Quot.sound]
+'OddGreedy.PowerTest.Signal.mismatch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.PowerTest.Signal.Unpredictable' does not depend on any axioms
+'OddGreedy.PowerTest.Signal.collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.PowerTest.Signal.windowProd' depends on axioms: [propext, Quot.sound]
+'OddGreedy.PowerTest.Signal.distinguish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.PowerTest.Signal.detect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.PowerTest.Signal.odd_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.PowerTest.Signal.code' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.PowerTest.Signal.raw_code' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.PowerTest.Signal.fresh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.PowerTest.Signal.Mark' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.PowerTest.Signal.lag_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.PowerTest.Signal.transition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.PowerTest.Signal.mark_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.PowerTest.Signal.first_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.PowerTest.Signal.BreakAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.PowerTest.Signal.break_in_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.PowerTest.Signal.climb_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.PowerTest.Signal.FloorAt' depends on axioms: [propext]
+'OddGreedy.PowerTest.Signal.gapK' does not depend on any axioms
+'OddGreedy.PowerTest.Signal.price_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.PowerTest.Signal.square_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.PowerTest.Signal.InBand' depends on axioms: [propext]
+'OddGreedy.PowerTest.Signal.Spaced' depends on axioms: [propext]
+'OddGreedy.PowerTest.Signal.band_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.PowerTest.Signal.CubicLoss' depends on axioms: [propext]
+'OddGreedy.PowerTest.Signal.SparseIntervals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.PowerTest.Signal.alternative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.PowerTest.Signal.product_ones' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.PowerTest.Signal.high_products' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.PowerTest.Signal.carry_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.PowerTest.Signal.large_part' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.PowerTest.Signal.tall_part' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.PowerTest.Signal.small_fee' depends on axioms: [propext, Quot.sound]
+'OddGreedy.PowerTest.Signal.keep_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.PowerTest.Signal.no_repeat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.PowerTest.Signal.stock_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.PowerTest.Signal.splitsOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.PowerTest.Signal.add_factors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.PowerTest.Signal.stock_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.PowerTest.Signal.split_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.PowerTest.Signal.LowLoss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.PowerTest.Signal.NoLow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.PowerTest.Signal.single_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.PowerTest.Signal.carry_until' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.PowerTest.Signal.pair_barrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.PowerTest.Signal.pair_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.PowerTest.Signal.adjacent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.PowerTest.Signal.composites' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.PowerTest.Signal.composite_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.PowerTest.Signal.prefix_bands' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.PowerTest.Signal.costly_gains' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.PowerTest.Signal.room' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.PowerTest.Signal.prime_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.PowerTest.Signal.PrimeBands' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.PowerTest.Signal.prime_alternative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.PowerTest.Signal.DeepDrop' depends on axioms: [propext]
+'OddGreedy.PowerTest.Signal.deep_of_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.PowerTest.Signal.cubic_or_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.PowerTest.Signal.bounded_of_no_prime_rise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.PowerTest.Signal.product_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.PowerTest.Signal.observed_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddGreedy.PowerTest.Signal.observe_42' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS. Dependencies in all reports: Classical.choice, Quot.sound, propext
+PASS. 12 modules, 97 named declarations including 68 lemmas/theorems. Source scan clean.
+PASS. The pinned target still matches its commit.

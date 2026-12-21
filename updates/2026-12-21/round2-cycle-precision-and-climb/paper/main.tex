@@ -1,0 +1,466 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{22,64,87}
+\usepackage[colorlinks=true,linkcolor=ink,urlcolor=ink]{hyperref}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textcolor{ink}{Erd\H{o}s 282 \quad Odd greedy expansions}}
+\fancyhead[R]{\small\textcolor{ink}{Prime factors and power residues}}
+\fancyfoot[C]{\thepage}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{2pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\vp}{v_p}
+\newcommand{\band}{\mathcal I}
+\newcommand{\supp}{\operatorname{supp}}
+\title{\color{ink}Cubic drops and prime choices\\in the odd greedy algorithm}
+\author{A partial analysis of Erd\H{o}s problem 282}
+\date{21 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For unbounded reduced numerators with rises at most three from step eight,
+we prove an alternative at the exponent \(1/3\). Either the ratio of a numerator
+to the cube of its successor is unbounded on every tail, or some intervals
+of length at least \(p^2/36\) have at most \(8\lfloor\log_2 p\rfloor+13\)
+composite choices, for arbitrarily large primes \(p\). Each such interval
+contains a stretch of prime choices with large net gain and prescribed
+progressions of numerators. Independently, on each of the five possible
+tails through ceiling 42, selected power residues of the choices recover
+denominator precision exactly. Every nonempty finite product of translates
+has aperiodic power residues. Neither result rules out an infinite trajectory.
+\end{abstract}
+
+\section{Setting and conclusions}
+
+For \(x\in\mathbb Q\cap(0,1)\) with odd denominator, repeatedly subtract
+the reciprocal of the least unused positive odd integer whose reciprocal
+does not exceed the current remainder. The question is whether the remainder
+always becomes zero. Start indexing at a shift \(s\), and denote the reduced
+remainders by \(a_i/b_i\) and the selected odd integers by \(d_i\).
+The earlier reduction to the actual recursion with deletions gives, on survival
+and for \(s\ge6\), positive integers \(g_i\) such that
+\begin{equation}\label{step}
+ a_id_i=b_i+g_i a_{i+1},\qquad
+ b_id_i=g_i b_{i+1},\qquad g_i a_{i+1}<2a_i,
+ \qquad 2\le a_i<b_i.
+\end{equation}
+In particular \(g_i<a_i\). We write \(\omega(B)\) for the number of
+distinct prime divisors of \(B\), and \(v_q(B)\) for its valuation at \(q\).
+
+\begin{theorem}\label{main}
+Use \(s=8\). Suppose \(a_i\) is unbounded and \(a_{i+1}\le a_i+3\) for all
+\(i\). At least one of the following holds.
+\begin{enumerate}
+\item For every \(C,N\in\N\) there are \(i\ge N\) and a prime \(q\ge N\)
+with \(q\mid b_i,\ q\nmid b_{i+1}\) and \(C a_{i+1}^3<a_i\).
+\item For every \(N\) there are \(i\ge N\) and a prime \(q\ge N\) with
+\(v_q(b_{i+1})<v_q(b_i)\) and \(a_{i+1}<16\).
+\item The prime intervals described below exist.
+\end{enumerate}
+\end{theorem}
+
+\paragraph{Prime intervals.}
+There is a fixed \(K\) such that for every \(H,D,Y,k,L\in\N\) there are
+a prime \(p\ge H\) and an interval \(\band=[l,m)\), \(l\ge H\), with
+\begin{align}
+ 36(m-l)&\ge p^2, &
+ 12(a_m-a_l)&\ge p^2, \label{length}\\
+ \#\{j\in\band : d_j\text{ composite}\}&\le 8\lfloor\log_2 p\rfloor+13.
+ \label{count}
+\end{align}
+Every step on \(\band\) has \(g_j=1\). On the closed interval \([l,m]\)
+we have
+\begin{equation}\label{levels}
+ \tfrac34p^2-3\le a_j\le\tfrac56p^2+3,\qquad 3p\mid b_j .
+\end{equation}
+Let \(\mathcal P=\{p\}\cup\bigcup_{j\in\band}\supp(d_j)\), where support
+means prime support. Then
+\begin{equation}\label{spacing}
+ q,r\in\mathcal P,\ q<r\ \Longrightarrow\ q^2<Kr,\qquad
+ q\mid d_j,\ q\text{ prime},\ j\in\band\ \Longrightarrow\
+ q>p,\quad a_j<Kq .
+\end{equation}
+There is a subinterval \([u,v)\subseteq\band\) on which \emph{every}
+choice is prime, with \(a_v-a_u\ge D(p+1)\). Within it occur, in order,
+\(L\) consecutive rises by three in class \(1\bmod3\), a net fall of at
+least nine over one to three steps, and \(L\) consecutive rises by three
+in class \(2\bmod3\). Each of the \(L+1\) numerators of each progression
+has at least \(k\) distinct prime factors \(\ge Y\).
+
+\begin{corollary}\label{bounded}
+Under the rise bound, suppose \(a_i\le C a_{i+1}^3\) eventually for a
+fixed \(C\). Choose either class \(c\in\{1,2\}\) and fix \(Y,k,L\).
+If every sufficiently late, high progression of the indicated kind in
+class \(c\) contains a composite choice, the numerators are bounded.
+\end{corollary}
+\begin{proof}
+A valuation decrease at \(q\) requires \(q\mid g_i\) by \eqref{step}.
+In the second case of Theorem~\ref{main}, \(a_i>g_i\ge q\) can thus be
+made arbitrarily large with \(a_{i+1}<16\). Both loss cases violate the
+eventual inequality. The prime intervals violate the progression condition.
+\end{proof}
+See \code{prime_alternative}, \code{cubic_or_prime} and
+\code{bounded_of_no_prime_rise}. Termination for bounded trajectories
+remains a separate problem.
+
+\section{Proof of the prime interval alternative}
+
+\paragraph{Inputs from earlier work.}
+We use the existing Lean proofs for the following facts.
+The \code{Source.Prefix} lemmas give
+\(4\cdot 2^{2^{i-1}}\le d_i\) for \(i\ge1\) because \(d_0\ge5\)
+at shift eight. If \(q^e\) divides \(b_i\) or \(d_i\) and
+\(g_i<q^{e+1}\), then \(q^e\mid b_{i+1}\).
+The two-prime crossing argument in \code{Pressure.barrier} says
+that if \(3<q<r\) divide \(b_n\), one must disappear by a crossing of
+\(a_n+3qr\). Before the indicated disappearance the height is
+strictly below \(a_n+3qr\). The proof uses two consecutive forbidden
+integers whose predecessor is divisible by three. An advance of three
+across them would violate coprimality of adjacent numerators.
+
+The previous \code{Burn.band_until} constructs \eqref{length} and
+\eqref{levels} in the last ascent to \(p^2\) from a cut with \(p\mid b_n\),
+\(3a_n\le2p^2\), \(p\ge300\). It gives \(g_j=1\) there and shows that
+the only prime \(\le p/20\) in any \(b_j\) there is three.
+Every prime divisor of \(d_j\) exceeds \(p/20\).
+We use \code{Burn.aligned} and \code{Burn.Band.short} for the two
+progressions and the fall. The issue is to find all three on one stretch
+of prime choices.
+
+\subsection{A count independent of the duration of a prefix}
+
+\begin{lemma}\label{lower}
+If \(a_i\le p^2\) for \(0\le i<n\), \(0<p\le2^t\), and \(d_0\ge5\),
+then \(n\le\omega(b_n)+4t+1\).
+\end{lemma}
+\begin{proof}
+For \(i\ge4t+1\) the label growth bound gives
+\(d_i>(p^2)^{p^2}\). Indeed \(p^2\le 2^{2t}\) and
+\(2t\,p^2\le 2^{4t}\). If every maximal prime power of \(d_i\) were
+at most \(p^2\), there would be at most \(p^2\) such powers, a contradiction.
+Choose \(q^e\mid d_i\) with \(q^e>p^2\). All subsequent denominators through
+\(b_n\) contain this power since each intervening \(g_j<p^2\).
+
+Two indices cannot use the same prime. If they did, at the second index
+\(j\) the smaller of the two powers would divide both \(b_j\) and \(d_j\).
+By \eqref{step} it would divide \(g_j a_{j+1}\) and \(g_j b_{j+1}\),
+hence \(g_j\) itself by reducedness. This contradicts the height bound.
+This proves the injection in \code{stock_lower}.
+\end{proof}
+
+Choose an arbitrarily large \(U\ge 300+a_0\). Up to time \(10U\),
+the rise bound gives \(a_i\le31U\le U^2\).
+Lemma~\ref{lower} with \(p=t=U\) shows that some prime \(p\ge U\)
+divides \(b_{10U}\). The hypotheses of \code{band_until} hold at this cut.
+Choosing the interval before or at the first subsequent crossing of \(p^2\)
+gives \(a_i\le p^2\) for \emph{every} \(i\le m\), including the initial
+prefix. This is \code{prefix_bands}. In particular the lemma now applies
+at \(l\) with \(t=\lfloor\log_2 p\rfloor+1\), even if \(l\) is enormous.
+
+\subsection{The endpoint and the opposing count}
+
+Assume the first case of Theorem~\ref{main} fails, and fix \(C,N\)
+witnessing its failure. Put \(K=403(8C+1)\).
+For \(n\ge N\), let \(q<r\) be primes in \(b_n\), with \(q\ge N+5\)
+and \(a_n\le400q^2\). The first loss of one of them occurs at a step
+with input \(X\), successor \(Z\) and cancellation \(G\) satisfying
+\[
+ X<a_n+3qr\le403qr,\qquad G\ge q^2,\qquad q^2 Z<2X,\qquad X\le C Z^3.
+\]
+The bound on \(G\) follows from preservation with exponent one.
+Thus \(q^6<8CX^2\), which implies \(q^2<Kr\).
+This comparison, formalized in \code{square_gap}, uses the exponent
+three exactly.
+
+At \(m\), all primes in \(\mathcal P\) are present by persistence, and
+all exceed \(p/20\). The comparison applies to any ordered pair once \(p\)
+is sufficiently large. If a choice prime \(q\) were smaller than \(p\),
+then \(q^2<Kp<20Kq\), impossible for \(p\ge400K\).
+Equality is excluded by freshness on an uncancelled step. This proves
+\eqref{spacing}.
+
+In fact every prime of \(b_m\) other than three exceeds \(p/20\), so the
+same comparison bounds the whole support. Take \(B=b_0+1\) and \(p\)
+large enough that \(p/20\ge BK\). For the increasing list \(q_1,\ldots,q_h\)
+of those primes, \(q_{j+1}/K>(q_j/K)^2\), giving
+\(q_h\ge K B^{2^{h-1}}\) if \(h>0\). The elementary upper bound
+\(b_m+1\le B^{2^m}\) then gives \(h\le m\). This uses the earlier
+\code{Pressure.pack} lemma at the exact doubling rate.
+Consequently
+\[
+ l-4t-1\le\omega(b_l),\qquad \omega(b_m)\le m+1.
+\]
+Each uncancelled choice contributes at least one new prime. Hence at
+most \(4t+2\) indices of \(\band\) have choices with two or more distinct
+prime divisors. This is \code{split_bound}.
+
+\subsection{Why higher powers are exceptional}
+
+Suppose also that the second case fails. For sufficiently late indices
+and large primes, every decrease of valuation has successor at least 16.
+Take two consecutive choices \(d_i=q^e\), \(d_{i+1}=r^f\) on \(\band\)
+with \(q,r\) prime. They are distinct and exceed \(p\).
+From \eqref{levels} and \eqref{step},
+\[
+ d_i\le d_{i+1}\le4d_i^2.
+\]
+Indeed \(4a_{i+1}\le5a_i\) and \(d_i\ge3\) give \(a_{i+1}<b_i\).
+For the upper bound use \(b_{i+1}=b_id_i\le a_id_i^2\),
+\(a_i\le2a_{i+1}\), and \(a_{i+1}d_{i+1}<b_{i+1}+2a_{i+1}\).
+
+If \(f\ge2\), then \(r\le2q^e\) and \(q\le2r^f\). At \(n=i+2\),
+the denominator contains both powers and \(a_n\le p^2\le qr\).
+The two-prime barrier forces a disappearance while all earlier
+heights from \(n\) are below \(4qr\). A decrease below \(e\) at \(q\)
+requires \(G\ge q^{e+1}\ge qr/2\), and likewise at \(r\).
+With successor at least 16 this contradicts \(GZ<2X<8qr\).
+Therefore \(f=1\), as proved in \code{adjacent}.
+Every composite choice is the first choice, a choice with two distinct
+prime factors, or the successor of such a choice.
+This gives \(1+2(4t+2)=8\lfloor\log_2 p\rfloor+13\) in \eqref{count}.
+
+\subsection{Locating the two ascents}
+
+Given \(D'>0\), suppose every subinterval of gain \(D'(p+1)\) or more
+contains a composite choice. Starting from \(l\), cut at the first such
+gain, and iterate. Each cut costs at most \(D'(p+1)+2\) in gain by the
+rise bound. For sufficiently large \(p\),
+\[
+ 12(8t+6)\bigl(D'(p+1)+2\bigr)\le p^2.
+\]
+In \code{room} it suffices that \(p\ge2^{1000(D'+2)}\).
+By \eqref{length} this would produce \(8t+6\) disjoint intervals with
+composite choices. Thus some interval of the required gain has only
+prime choices. For the requested \(Y,k,L\), let \(E\ge300\) be the
+constant in \code{Burn.aligned}. Take \(D'=D+2E+40\).
+Two gains of \(E(p+1)\), separated by a gain of \(12p+26\), fit inside
+this interval even with overshoots. Apply the two alignment tests and
+the short fall test there. This completes Theorem~\ref{main}.
+
+\paragraph{A related residue consequence.}
+On a band, \(a_i d_i\equiv a_{i+1}\pmod 3\) and neither numerator
+is zero modulo three. After \(L\) rises by three in class one, the first
+change to class two gives \(L\) choices equal to one modulo three
+followed by a two. This holds under unboundedness and the rise bound
+alone, for \(s\ge6\), using the earlier ordered progressions. The breaking
+choice has a prime factor \(q\equiv2\bmod3\) of odd valuation, with
+\(a_i<400q^2\), and \(q\) can be forced above any cutoff.
+For any nonempty finite set \(S\subset\N\) and any lag \(t>0\), take a run
+of length \(t+\max S\) before the break. The products over \(n+S\)
+and \(n+t+S\) are respectively one and two modulo three for a suitable
+\(n\), arbitrarily late and high. These are \code{climb_prime} and
+\code{high_products}.
+
+\section{Power residues on the five cycles}
+
+The earlier ceiling-42 classification places every surviving tail under
+that ceiling, after a shift, on one of the following uncancelled words.
+We use zero-based indices. The last column gives the positions in a turn
+where \(p\) divides \(a_i\).
+\begin{center}
+\begin{tabular}{clrrl}
+\toprule
+\(r\)& Word & \(p\)& \(e\)& Positions\\
+\midrule
+0 & \(8,11,16,13,16,11,8,13\)& 13&6&\(3,7\)\\
+1 & \(19,20,29,20,19,34,25,34\)&29&14&\(2\)\\
+2 & \(16,19,32,29,26,23,34,29\)&29&14&\(3,7\)\\
+3 & \(23,24,25,36,23,30,37,30\)&23&2&\(0,4\)\\
+4 & \(24,35,36,37,40,27,32,37\)&37&2&\(3,7\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Fix one row. An integer path has \(a_i<b_i\), \(b_i\) odd,
+\(d_i=(b_i+a_{i+1})/a_i\) integral and \(b_{i+1}=b_id_i\) at every
+index. Write \(X_i=d_i^e\bmod p\) at the selected positions and \(X_i=1\)
+elsewhere. Let \(c(n,L)\) count selected positions in \([n,n+L)\).
+
+\begin{theorem}\label{precision}
+For any two paths \(b,b'\) on the same word, if \(b_n\equiv b'_n\bmod p\),
+then
+\[
+ b_n\equiv b'_n\pmod{p^{1+c(n,L)}}\quad\Longleftrightarrow\quad
+ X_i=X'_i\quad(n\le i<n+L).
+\]
+The initial congruence is automatic when \(n\) is selected.
+\end{theorem}
+
+\begin{proof}
+Earlier local results give units \(b_i,d_i,2b_i+a_{i+1}\) modulo \(p\)
+on each path. At a selected position \(j\), \(b_j\equiv-a_{j+1}\bmod p\).
+The following lists contain all possible \(b_{j+1}\bmod p\), in the
+order of the selected positions in the table above.
+\begin{center}
+\begin{tabular}{cll}
+\toprule
+\(r\)& First position & Second position\\
+\midrule
+0 & \(6,9\)&\(4,11\)\\
+1 & \(14,25\)&\\
+2 & \(9,26\)&\(14,25\)\\
+3 & \(1,9,12,20\)&\(2,7\)\\
+4 & \(4,6,13,34\)&\(17,22\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+The kernel check \code{checkedDigits} runs the earlier necessary
+congruence test \code{Returns.probe} from position \(j+1\) with precision
+\(p\) for 16 steps. It checks inclusion of the passing residues in the
+displayed lists and injectivity of \(x\mapsto x^e\bmod p\) on each list.
+It makes no assertion of realizability. Since \(b_{j+1}=b_jd_j\),
+the selected symbol determines \(b_{j+1}\bmod p\) and conversely.
+
+Whenever \(b_i\equiv b'_i\bmod p\), the second factor on the right in
+\[
+ a_i(b_{i+1}-b'_{i+1})=
+ (b_i-b'_i)(b_i+b'_i+a_{i+1})
+\]
+is a unit. Thus congruence at precision \(p^h\) at \(i+1\) is equivalent
+to precision \(p^{h+v_p(a_i)}\) at \(i\).
+Here \(v_p(a_i)\) is one at selected positions and zero elsewhere.
+Induct over the interval, using the digit test at selected positions.
+See \code{read_iff} and \code{read_iff_at}.
+\end{proof}
+
+\begin{corollary}\label{aperiodic}
+For every nonempty finite \(S\subset\N\), every \(t>0\) and every \(N\),
+there exists \(i\ge N\) such that
+\[
+ \left(\prod_{k\in S}d_{i+k}\right)^e
+ \not\equiv
+ \left(\prod_{k\in S}d_{i+t+k}\right)^e\pmod p .
+\]
+The same conclusion holds for products of the selected symbols \(X_i\)
+without the outer exponent.
+\end{corollary}
+\begin{proof}
+First compare a path with its translate by \(8u\), \(u>0\).
+The denominators are strictly increasing. At any selected \(n\),
+agreement of all future selected symbols would force the nonzero
+difference \(b_{8u+n}-b_n\) to be divisible by unbounded powers of \(p\).
+This proves arbitrarily late disagreements for the selected symbols and
+also for the full sequence \(d_i^e\bmod p\).
+
+For either sequence \(W\) and any \(M\), two arbitrarily late
+length-\(M\) windows beginning in the same phase agree but have different
+next symbols. Otherwise equality of one pair of windows in the same
+phase, obtained by pigeonhole, would propagate forever. Now set
+\(M=t+\max S\). If the claimed products always agreed on a tail, the value
+at offset \(M\) could be solved from earlier symbols by unit cancellation.
+The same proof rules out an eventual identity between two products up to
+a fixed multiplier whenever the largest offset occurs on one side alone.
+See \code{collision}, \code{distinguish} and \code{product_change}.
+The theorem \code{observe_42} applies the full product result to the
+observed choices in the original recursion through ceiling 42.
+\end{proof}
+
+At every lag \(8u\) the disagreement occurs at arbitrarily late selected
+positions. At one of the two positions the power residue differs from
+one. There must be a prime \(q\) dividing that choice \(d\) with
+\((q^{v_q(d)})^e\not\equiv1\bmod p\). On the first three words this
+implies odd valuation and \(q^e\not\equiv1\bmod p\) since \(2e=p-1\).
+On the last two words the full prime power is outside \(\{1,-1\}\).
+Reducedness and \(g_i=1\) imply that \(q\) is absent from all earlier
+denominators through the input of that step and present in every later
+one. This is \code{lag_prime} with \code{odd_power}.
+
+\section{Why the exclusions remain open}
+
+\paragraph{Real growth and local accuracy.}
+The following height comparison explains the gap. It is an analytic
+calculation, separate from the Lean statements. For a fixed word let
+\(M=\max a_i\), \(B_0=X\), \(B_{i+1}=B_i(B_i+a_{i+1})/a_i\),
+and \(F=B_8\), of degree \(256\). On a path put
+\[
+ \kappa=\log b_0+
+ \sum_{i\ge0}2^{-i-1}
+ \left(\log(1+a_{i+1}/b_i)-\log a_i\right).
+\]
+The summands inside parentheses are bounded. Telescoping gives
+\(\log b_i=2^i\kappa+O_M(1)\), with \(\kappa>0\) since \(b_i\to\infty\).
+In particular \(\log F^j(b_0)=256^j\kappa+O_M(1)\).
+For the first word the local slopes of \(F^j\) along a path have
+valuations \(-10j,-2j,-2j\) at \(2,11,13\), respectively, by the
+earlier derivative test. The selected symbols at 13 recover two further
+digits per turn. The prior joint congruence test has a precision factor
+\(2^{10}11^2 13^2\) per turn. Its logarithm after \(j\) turns is linear in
+\(j\). Comparing these quantities at a moving endpoint gives no
+contradiction with the real height.
+
+For a fixed start, Theorem~\ref{precision} still requires a global reason
+why the observed symbols cannot continue. An ordinary integer has
+eventually vanishing base-\(p\) digits, but the symbols in that theorem
+are obtained after iterated squaring, translation and division. No
+eventual periodicity of those symbols follows from the ordinary digit
+expansion. At any prime away from the letters the recurrence modulo that
+prime, with phase included, is a map of a finite set and hence eventually
+periodic. The selected primes divide letters, so that argument does not
+apply to them.
+
+\paragraph{Auxiliary forms and prime support.}
+The earlier wave normalization uses \(Q_0=1\), \(Q_{i+1}=2a_iQ_i^2\)
+and \(Z_i=t^{2^i}/Q_i\) close to \(2b_i+a_{i+1}\). Thus
+\(\log t=\kappa+\sum_{i\ge0}2^{-i-1}\log(2a_i)\).
+The prior transcendence theorem rules out an algebraic \(t\) on a passing
+word. A field norm or a fixed algebraic target estimate cannot simply
+be applied to this \(t\). Substituting a rational approximation \(h/k\)
+introduces a denominator \(k^{2^i}Q_i\) before reduction. The residue
+observations above give no compensating estimate on a nonzero auxiliary
+form at that height. The new prime witnesses also preclude restricting
+all choices to the units of a single fixed finite set of primes. There
+is no resulting bound on the time to the first failed return.
+
+\paragraph{Unbounded heights.}
+The proof of Theorem~\ref{main} needs the bound on individual rises to use
+the forbidden pair and the final ascent. At larger rises those barriers
+can be skipped. Even with the bound, cubic drops may be followed by long
+recoveries. The prime alternative calls for prime values at many related
+integers, and no contradiction to those primality conditions is proved.
+For example, on any prescribed finite run \(a_{i+1}=a_i+3\), the formal
+solution \(b_i=-3,\ d_i=1\) satisfies the uncancelled equations.
+Positivity excludes this solution. Its reductions illustrate why congruences
+for an isolated rising run need not force a small divisor of a choice. The five periodic paths and unrestricted survival both remain
+unresolved.
+
+\section{Verification and computation}
+
+The checked proofs are in \code{lean/}, in namespace
+\code{OddGreedy.PowerTest.Signal}. They reuse the ceiling classification,
+the local regularity and probe lemmas, and the earlier crossing and ascent
+lemmas from the supplied workspaces. The script \code{verification/verify.sh}
+rebuilds the twelve local modules in a fresh directory, checks the pinned
+upstream target and runs \code{Audit.lean}. The log records the dependencies
+of all 97 named declarations. The only logical axioms reported are
+\code{propext}, \code{Classical.choice} and \code{Quot.sound} or subsets.
+The open upstream statement supplies no proof.
+
+A separate counterexample search tested closed words for a sufficient
+local trapping condition. For a prescribed cancellation \(g\) the map
+is \(x\mapsto x(x+g a')/(ag)\). A perturbation by \(h\) changes its
+numerator by \(h(2x+g a'+h)\). The program keeps the extra precision
+from the second factor before accounting for the division. It looks for
+unit balls that map into themselves after one circuit. The search restricts
+letters, their prime factors, period, cancellations and starting precision.
+It also imposes coprimality of cancellations with all letters.
+In the run with letters at most 120, period eight and \(g=1\), the program
+counted \(31\,970\,897\) completed branches after pruning. Of these, 289
+passed a critical-residue screen, and none passed the odd-prime ball
+test. The other five runs also yielded no candidate. These counts are
+exploratory, may include repeats and have no role in the proofs.
+The search gives no exclusion of paths outside the tested balls.
+
+\paragraph{Reused work.}
+See \code{verification/README.md} for the supplied projects and modules.
+The earlier ceiling and transcendence
+results, the derivative test and all finite start bounds belong to those
+projects. No increase in a finite start bound is claimed here.
+\end{document}
