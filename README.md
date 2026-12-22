@@ -1,6 +1,6 @@
 # Erdős Problem #282 (Odd Greedy): Structural Obstructions, Window Cutoff & Valuation-Ratchet Notes
 
-> **Status: `OPEN_PARTIAL` (Updated 2026-12-21).** [Erdős Problem #282](https://www.erdosproblems.com/282) (`Erdos282.erdos_282`, Stein's odd greedy Egyptian fraction conjecture) is **not solved** here. This repository records unconditional core reductions, transcendence theorems, Lean 4 formalizations, Python verification scripts, and structural research notes.
+> **Status: `OPEN_PARTIAL` (Updated 2026-12-22).** [Erdős Problem #282](https://www.erdosproblems.com/282) (`Erdos282.erdos_282`, Stein's odd greedy Egyptian fraction conjecture) is **not solved** here. This repository records unconditional core reductions, transcendence theorems, Lean 4 formalizations, Python verification scripts, and structural research notes.
 
 ## Summary of Results
 
@@ -62,3 +62,11 @@ An additional **2,072 audited Lean 4 declarations** (`0 sorry`, `0 native_decide
 An additional **261 audited local Lean 4 declarations** (`193` theorems/lemmas across `23` proof modules + `Audit.lean`, `0 sorry`, `0 native_decide`, standard axioms `[propext, Classical.choice, Quot.sound]`) are archived under `updates/2026-12-21/`:
 - [`round2-direct-descent-ladders/`](updates/2026-12-21/round2-direct-descent-ladders/) (`11` Lean files, `164` declarations, `125` theorems/lemmas): lifts zero-exception direct upstream termination coverage to **`99.9736785%`** (`586,050,104,869,750 / 586,204,402,533,750`, ≤ 22 choices) for odd `2/b` (`b > 2`), **`99.9726629%`** (`293,022,075,561,915 / 293,102,201,266,875`, ≤ 21 choices) for odd `3/b` (`b > 3`), and **`99.9589943%`** for reduced `3/b` (`3 ∤ b`); proves exact-length ladder obstruction (`Ladder.lean`, `Obstruction.lean`) ruling out fixed-depth sieves, and proves no infinite unreduced numerator range contains an infinite arithmetic progression (`Progression.lean`).
 - [`round2-cycle-precision-and-climb/`](updates/2026-12-21/round2-cycle-precision-and-climb/) (`12` proof modules + `Audit.lean`, `97` declarations, `68` theorems/lemmas): prime-choice vs. cubic-drop trichotomy under rises ≤ 3 (`PrimeBands.lean`, `Spacing.lean`, `Stock.lean`, `Count.lean`, `Pairs.lean`, `Valleys.lean`), exact sparse-power `p`-adic digit recovery across all 5 ceiling-42 candidate cycles (`Branch.lean`, `Precision.lean`), and unconditional non-periodicity of `(∏ d_{i+k})^e mod p` for every finite nonempty offset set `S` (`Characters.lean`, `Observe.lean`). Erdős #282 remains open.
+
+
+## 2026-12-22 — additional partial results
+
+- [Carried fees, parity transfer, and fixed-height obstruction](updates/2026-12-22/carried-fee-connectors/): paper-level arithmetic results and three exact standalone replays.
+- [p=317 band duration, corridor trapping and finite recrossings](updates/2026-12-22/p317-band-and-corridor/): scoped duration lower bounds, conditional trapping and eight exact replays.
+
+These updates do not solve HighExclusion or Erdős #282. No new Lean verification is claimed.
