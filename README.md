@@ -68,5 +68,6 @@ An additional **261 audited local Lean 4 declarations** (`193` theorems/lemmas a
 
 - [Carried fees, parity transfer, and fixed-height obstruction](updates/2026-12-22/carried-fee-connectors/): paper-level arithmetic results and three exact standalone replays.
 - [p=317 band duration, corridor trapping and finite recrossings](updates/2026-12-22/p317-band-and-corridor/): scoped duration lower bounds, conditional trapping and eight exact replays.
+- [Global prime-inventory bounds and direct core-wall post-mortems](updates/2026-12-22/global-prime-inventory-and-attacks/): paper-level unrestricted `W(T)/T^{3/2}` inventory bound, rise-capped prime-factorization rigidity, and two global-rigidity post-mortems.
 
 These updates do not solve HighExclusion or Erdős #282. No new Lean verification is claimed.
